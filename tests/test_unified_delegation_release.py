@@ -285,10 +285,10 @@ class UnifiedInstallerAndRetirementTests(unittest.TestCase):
                 '[agents.ui_researcher]\ndescription = "legacy"\nconfig_file = "agents/ui_researcher.toml"\n'
                 "# <<< UI Spec Studio managed role registrations <<<\n"
             )
-            edited_cfg = 'model = "user"\n' + orig_block.replace("legacy", "user-edited")
-            (codex_dir / "config.toml").write_text(edited_cfg, encoding="utf-8")
+            edited_cfg = ('model = "user"\n' + orig_block.replace("legacy", "user-edited")).encode("utf-8")
+            (codex_dir / "config.toml").write_bytes(edited_cfg)
             (codex_dir / "ui-spec-studio").mkdir(parents=True)
-            (codex_dir / "ui-spec-studio/installation.json").write_text(
+            (codex_dir / "ui-spec-studio/installation.json").write_bytes(
                 json.dumps(
                     {
                         "schema_version": 1,
@@ -302,8 +302,7 @@ class UnifiedInstallerAndRetirementTests(unittest.TestCase):
                             "created_file": False,
                         },
                     }
-                ),
-                encoding="utf-8",
+                ).encode("utf-8")
             )
             proc = subprocess.run(
                 ["node", str(cli), "install", "--agent", "codex", "--project", str(project)],
@@ -319,7 +318,7 @@ class UnifiedInstallerAndRetirementTests(unittest.TestCase):
             self.assertEqual(cleanup["removed"], [])
             retained_paths = {item["path"] for item in cleanup["retained"]}
             self.assertEqual(retained_paths, {"config.toml", "agents/ui_researcher.toml"})
-            self.assertEqual((codex_dir / "config.toml").read_text(encoding="utf-8"), edited_cfg)
+            self.assertEqual((codex_dir / "config.toml").read_bytes(), edited_cfg)
             self.assertEqual((codex_dir / "agents/ui_researcher.toml").read_bytes(), role_bytes)
 
     def test_antigravity_shadow_symlink_unlinks_leaf_without_touching_target(self):
