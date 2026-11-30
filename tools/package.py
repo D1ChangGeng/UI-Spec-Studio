@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = {"README.md", "README.zh-CN.md", "LICENSE", "VERSION", "AGENTS.md", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", ".gitattributes"}
-DIRS = {"skills", "docs", "examples", "tools", "tests", ".github", "integrations", "installer"}
+DIRS = {"skills", "docs", "examples", "tools", "tests", ".github", "installer"}
 SUFFIXES = {".toml", ".md", ".py", ".json", ".yml", ".yaml", ".txt", ".svg", ".html", ".css", ".js", ".png", ".mp4"}
 # Preserve declared study inputs and local replay assets in the full source package.
 # This does not enlarge the portable Skill's asset policy.
@@ -70,14 +70,6 @@ def build(root: Path = ROOT, output_dir: Path | None = None, *, include_evidence
     archive(skill_zip, [("ui-spec/" + p.relative_to(skill_root).as_posix(), p.read_bytes())
                         for p in files if p.is_relative_to(skill_root)])
     archives = [repo_zip, skill_zip]
-    adapter_root = root / "integrations/codex"
-    if (adapter_root / "manifest.json").is_file():
-        adapter_zip = output / f"ui-spec-codex-{version}.zip"
-        items = [("ui-spec-codex/" + p.relative_to(adapter_root).as_posix(), p.read_bytes())
-                 for p in files if p.is_relative_to(adapter_root)]
-        items.append(("ui-spec-codex/LICENSE", (root / "LICENSE").read_bytes()))
-        archive(adapter_zip, items)
-        archives.append(adapter_zip)
     if (root / "installer/package.json").is_file():
         spec = importlib.util.spec_from_file_location("ui_spec_installer_packager", Path(__file__).resolve().parent / "package_installer.py")
         if spec is None or spec.loader is None:

@@ -24,8 +24,8 @@ python -m unittest discover -s tests -v
 python tools/package.py
 ```
 
-The build produces a full source ZIP, standalone skill ZIP, Codex adapter ZIP,
-portable npm installer tarball, per-file inventory and SHA-256 checksums in `dist/`.
+The build produces a full source ZIP, standalone 42-file skill ZIP,
+portable zero-Python npm installer tarball, per-file inventory and SHA-256 checksums in `dist/`.
 The installer tarball uses sorted fixed-metadata gzip/tar entries with an internal
 SHA-256 file manifest. ZIP entries use fixed timestamps,
 permissions, order and stored bytes; `.gitattributes` keeps source line endings
@@ -124,8 +124,9 @@ existing release before retrying.
 ## Verify what users receive
 
 ```bash
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-installer.tgz install --agent codex
-npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-1.22.0.zip --skill ui-spec -a codex
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent codex
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent antigravity --global
+npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-1.23.0.zip --skill ui-spec -a codex
 ```
 
 Read back the repository commit, tag, Actions result and release assets. Keep

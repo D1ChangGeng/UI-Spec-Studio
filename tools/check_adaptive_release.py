@@ -48,7 +48,9 @@ def artifact(root:Path,row:dict)->bytes:
 def candidate_files(root:Path)->dict[str,str]:
     files={}
     for prefix in ('skills/ui-spec','integrations/codex','tools','tests','.github/workflows'):
-        for p in sorted((root/prefix).rglob('*')):
+        base = root/prefix
+        if not base.is_dir(): continue
+        for p in sorted(base.rglob('*')):
             if any(x in EXCLUDED for x in p.relative_to(root).parts): continue
             if p.is_symlink(): raise EvidenceError('Candidate contains a symlink')
             if p.is_file() and p.suffix in {'.py','.md','.json','.toml','.yml','.yaml','.txt','.svg','.html','.css','.js'}:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.23.0 — 2026-11-30
+
+- Unify multi-agent delegation across all hosts around **host built-in subagents reading Skill reference files directly from disk**, eliminating custom subagent definitions (`integrations/codex/` and `ui-spec-codex-*.zip`) to avoid host custom-agent quota multipliers and multi-adapter maintenance drift.
+- Split delegation guidance by reader for sharper prompt leverage and clean context: refocus `skills/ui-spec/references/delegation.md` for main-agent orchestration with natural, host-neutral causal reasoning, and add four focused second-person worker playbooks under `skills/ui-spec/references/roles/{researcher,integrator,challenger,experience-observer}.md` (expanding the portable Skill from 38 to 42 files while preserving unconditional full reading of all eight common references for both main agent and delegated workers).
+- Update `skills/ui-spec/SKILL.md` (version `1.23.0`, Invariant 5 and conditional table) and `skills/ui-spec/references/integration.md` to remove custom agent identifiers (`ui_researcher`, `ui_integrator`, `ui_challenger`, `ui_experience_observer`); keep all eight common references, all six Python helpers, all four JSON assets, all seven templates and `references/resource-catalog.md` **100% byte-identical** to `v1.22.0`.
+- Align Antigravity's `--global` skill directory in `installer/harnesses.json` with `~/.agents/skills/ui-spec` (matching Antigravity App `v2.36.0+` discovery and project `.agents/skills/ui-spec`), with `status` shadow reporting, `--dry-run` preview and automatic removal of legacy `~/.gemini/config/skills/ui-spec` shadow copies on global install/uninstall (guarded against linked ancestors and path traversal).
+- Remove Python 3.11+ and child-process execution from `installer/bin/ui-spec.mjs` (Node.js 20+ only across all five tools) and add pure-Node, receipt-verified safe cleanup of obsolete managed Codex custom roles (`.codex/agents/ui_*.toml` and `.codex/config.toml` managed block) preserving user-edited files and unrelated settings byte-for-byte.
+- Add 10-hop inverse continuity (`docs/evidence/v1.23.0/continuity.json` with 19 frozen historical evidence digests), `docs/REVIEW-v1.23.0.md`, `docs/releases/v1.23.0.md`, permanent release tests (`tests/test_unified_delegation_release.py`), updated offline installer smoke tests (`tools/installer_smoke.py`), and synchronized maintainer/user documentation.
+
 ## 1.22.0 — 2026-11-21
 
 - Strengthen the `ui-spec` iterative loop (`init`, optional `shape`, `iterate`, `audit`, `finish`) for sustainable multi-session, multi-month brownfield product development without adding new workflow phases, ticket state machines, fixed quotas, staleness timers or extra routine approval gates—while preserving 100% of `v1.21.0` wide high-craft discovery, 80-entry catalog, deep-reuse operations, operational taste calibration and centralized `references/delegation.md`.

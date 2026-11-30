@@ -2,7 +2,6 @@
 // Self-contained distribution installer: never clones or downloads a source repository.
 import { readFile, writeFile, readdir, mkdir, mkdtemp, rename, rm, rmdir, lstat, readlink, open } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { dirname, join, resolve, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +11,19 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const payload = join(root, 'payload');
 const receiptFile = '.ui-spec-install.json';
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+const LEGACY_CODEX_ROLES = new Set([
+  'agents/ui_researcher.toml',
+  'agents/ui_integrator.toml',
+  'agents/ui_challenger.toml',
+  'agents/ui_experience_observer.toml',
+]);
+const LEGACY_CODEX_RECEIPT = 'ui-spec-studio/installation.json';
+const LEGACY_CODEX_LOCK = 'ui-spec-studio/install.lock';
+const LEGACY_CODEX_CONFIG = 'config.toml';
+const CODEX_CONFIG_BEGIN = '# >>> UI Spec Studio managed role registrations >>>\n';
+const CODEX_CONFIG_END = '# <<< UI Spec Studio managed role registrations <<<\n';
+
 function helpText(lang) {
   const chinese = (lang || Intl.DateTimeFormat().resolvedOptions().locale).toLowerCase().startsWith('zh');
   return (chinese ? [
@@ -107,10 +119,28 @@ async function isLinked(path, stat) {
   }
   return false;
 }
+async function assertSafeAncestors(path, boundary) {
+  const abs = resolve(path);
+  const guard = resolve(boundary);
+  const sep = process.platform === 'win32' ? '\\' : '/';
+  if (abs !== guard && !abs.startsWith(guard + sep))
+    fail('Skill path must stay inside the explicitly selected Harness scope');
+  let current = abs;
+  while (true) {
+    try {
+      const st = await lstat(current);
+      if (await isLinked(current, st)) fail('Refusing linked destination ancestor: ' + current);
+      if (!st.isDirectory()) fail('Refusing non-directory Skill destination: ' + current);
+    } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    if (current === guard) break;
+    current = dirname(current);
+  }
+}
 async function assertSafeDestination(path, boundary, allowLeafLink = false) {
   const abs = resolve(path);
   const guard = resolve(boundary);
-  if (abs !== guard && !abs.startsWith(guard + (process.platform === 'win32' ? '\\' : '/')))
+  const sep = process.platform === 'win32' ? '\\' : '/';
+  if (abs !== guard && !abs.startsWith(guard + sep))
     fail('Skill path must stay inside the explicitly selected Harness scope');
   let current = abs;
   // Check the user-selected project/Harness root and every child path, but not
@@ -208,32 +238,6 @@ async function inspectTarget(target, next) {
     migration: receipt.migration || null, adopted: receipt.adopted === true,
   };
 }
-function findPython() {
-  for (const cmd of (process.platform === 'win32' ? ['py', 'python', 'python3'] : ['python3', 'python'])) {
-    const prefix = cmd === 'py' ? ['-3'] : [];
-    const test = spawnSync(cmd, [...prefix, '-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)'], { encoding: 'utf8' });
-    if (test.status === 0) return { cmd, prefix };
-  }
-  fail('Codex adapter requires Python 3.11+; no files changed');
-}
-function runAdapter(config, action, options, preflight = false) {
-  if (!config.adapter) return;
-  const entry = safeRelative(config.adapter.entry);
-  if (!entry.startsWith('adapters/')) fail('Invalid adapter entry');
-  const flags = options.global ? ['--user'] : ['--project', options.projectRoot];
-  const runtime = config.adapter.runtime === 'python'
-    ? findPython()
-    : config.adapter.runtime === 'node'
-      ? { cmd: process.execPath, prefix: [] }
-      : fail(`Unsupported adapter runtime: ${config.adapter.runtime}`);
-  const args = [...runtime.prefix, join(payload, ...entry.split('/')), action, ...flags];
-  if (action === 'install' && options.upgrade) args.push('--upgrade');
-  if (preflight) args.push('--dry-run');
-  const result = spawnSync(runtime.cmd, args, { encoding: 'utf8', maxBuffer: 1024 * 1024 * 5 });
-  if (result.status !== 0) fail(`Harness adapter ${action} failed (no Skill changes retained):\n${result.stderr || result.stdout || result.error}`);
-  if (preflight) return;
-  try { return JSON.parse(result.stdout); } catch { return { output: result.stdout.trim() }; }
-}
 function skillDirectory(spec, options) {
   const home = homedir();
   if (!options.global) return { target: resolve(options.projectRoot, ...safeRelative(spec.project_skill_dir).split('/')), boundary: options.projectRoot };
@@ -244,6 +248,252 @@ function skillDirectory(spec, options) {
     base = process.env[spec.user_env] || join(home, safeRelative(spec.user_fallback));
   else fail('Invalid Harness user-scope configuration');
   return { target: resolve(base, ...safeRelative(spec.user_skill_dir).split('/')), boundary: base };
+}
+async function inspectLegacyShadow(spec, options, boundary) {
+  if (!options.global || !spec.legacy_user_shadow_dir) return null;
+  const shadowPath = resolve(boundary, ...safeRelative(spec.legacy_user_shadow_dir).split('/'));
+  const guard = resolve(boundary);
+  const sep = process.platform === 'win32' ? '\\' : '/';
+  if (shadowPath !== guard && !shadowPath.startsWith(guard + sep))
+    fail('Legacy shadow path must stay inside the selected user scope');
+  await assertSafeAncestors(dirname(shadowPath), guard);
+  let st;
+  try { st = await lstat(shadowPath); }
+  catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+  return { path: shadowPath, linked: await isLinked(shadowPath, st) };
+}
+async function removeLegacyShadow(shadow, boundary) {
+  if (!shadow) return null;
+  const guard = resolve(boundary);
+  await assertSafeAncestors(dirname(shadow.path), guard);
+  let st;
+  try { st = await lstat(shadow.path); }
+  catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+  if (await isLinked(shadow.path, st)) {
+    if (st.isSymbolicLink()) await rm(shadow.path);
+    else await rmdir(shadow.path);
+  } else {
+    await rm(shadow.path, { recursive: true, force: true });
+  }
+  return shadow.path;
+}
+function codexScopeRoot(options) {
+  if (options.global) return resolve(process.env.CODEX_HOME || join(homedir(), '.codex'));
+  return resolve(options.projectRoot, '.codex');
+}
+async function safeCodexChild(codexDir, rel) {
+  safeRelative(rel);
+  let cur = codexDir;
+  for (const part of rel.split('/')) {
+    cur = join(cur, part);
+    try {
+      const st = await lstat(cur);
+      if (await isLinked(cur, st)) fail('Refusing linked legacy Codex path: ' + cur);
+    } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
+  return cur;
+}
+function countBufferOccurrences(haystack, needle) {
+  if (!needle.length) return 0;
+  let count = 0;
+  let idx = -1;
+  let first = -1;
+  let pos = 0;
+  while (pos <= haystack.length - needle.length) {
+    idx = haystack.indexOf(needle, pos);
+    if (idx === -1) break;
+    if (first === -1) first = idx;
+    count += 1;
+    pos = idx + needle.length;
+  }
+  return { count, first };
+}
+async function inspectLegacyCodex(options) {
+  if (options.agent !== 'codex') return null;
+  const codexDir = codexScopeRoot(options);
+  let rootStat;
+  try { rootStat = await lstat(codexDir); }
+  catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+  if (await isLinked(codexDir, rootStat) || !rootStat.isDirectory()) {
+    return {
+      root: codexDir, present: true, removable: [],
+      retained: [{ path: codexDir, reason: 'linked or non-directory legacy .codex root; preserved' }],
+      blocked: true,
+    };
+  }
+  let receiptPath;
+  try { receiptPath = await safeCodexChild(codexDir, LEGACY_CODEX_RECEIPT); }
+  catch (err) {
+    return {
+      root: codexDir, present: true, removable: [],
+      retained: [{ path: LEGACY_CODEX_RECEIPT, reason: err.message }],
+      blocked: true,
+    };
+  }
+  let rawReceipt;
+  try { rawReceipt = await regular(receiptPath); }
+  catch (err) {
+    return {
+      root: codexDir, present: true, removable: [],
+      retained: [{ path: LEGACY_CODEX_RECEIPT, reason: err.message }],
+      blocked: true,
+    };
+  }
+  if (!rawReceipt) return null;
+  let data;
+  try { data = JSON.parse(rawReceipt.toString('utf8')); }
+  catch {
+    return {
+      root: codexDir, present: true, removable: [],
+      retained: [{ path: LEGACY_CODEX_RECEIPT, reason: 'unreadable legacy receipt; preserved' }],
+      blocked: true,
+    };
+  }
+  const validReceipt = Boolean(
+    data && typeof data === 'object' && !Array.isArray(data) &&
+    data.schema_version === 1 &&
+    typeof data.version === 'string' && /^\d+\.\d+\.\d+$/.test(data.version) &&
+    data.files && typeof data.files === 'object' && !Array.isArray(data.files) &&
+    Object.keys(data.files).every((k) => LEGACY_CODEX_ROLES.has(k) &&
+      data.files[k] && typeof data.files[k].sha256 === 'string' && /^[a-f0-9]{64}$/.test(data.files[k].sha256))
+  );
+  let validReg = data?.registration === null || data?.registration === undefined;
+  if (!validReg && data?.registration && typeof data.registration === 'object') {
+    const reg = data.registration;
+    if (typeof reg.block === 'string' && typeof reg.created_file === 'boolean' &&
+      typeof reg.sha256 === 'string' && /^[a-f0-9]{64}$/.test(reg.sha256) &&
+      reg.block.replace(/^\n+/, '').startsWith(CODEX_CONFIG_BEGIN) &&
+      reg.block.endsWith(CODEX_CONFIG_END) &&
+      sha(Buffer.from(reg.block, 'utf8')) === reg.sha256) {
+      validReg = true;
+    }
+  }
+  if (!validReceipt || !validReg) {
+    return {
+      root: codexDir, present: true, removable: [],
+      retained: [{ path: LEGACY_CODEX_RECEIPT, reason: 'unrecognized legacy receipt format; preserved' }],
+      blocked: true,
+    };
+  }
+  const retained = [];
+  const removable = [];
+  let configState = 'none';
+  let configRemaining = null;
+  let deleteConfig = false;
+  if (data.registration) {
+    try {
+      const cfgPath = await safeCodexChild(codexDir, LEGACY_CODEX_CONFIG);
+      const rawCfg = await regular(cfgPath);
+      if (!rawCfg) {
+        configState = 'forget_missing';
+      } else {
+        const blockBuf = Buffer.from(data.registration.block, 'utf8');
+        const { count, first } = countBufferOccurrences(rawCfg, blockBuf);
+        if (count === 1) {
+          configState = 'remove_block';
+          configRemaining = Buffer.concat([rawCfg.subarray(0, first), rawCfg.subarray(first + blockBuf.length)]);
+          deleteConfig = configRemaining.length === 0 && data.registration.created_file === true;
+          removable.push(LEGACY_CODEX_CONFIG);
+        } else {
+          configState = 'modified_retained';
+          retained.push({ path: LEGACY_CODEX_CONFIG, reason: 'managed registration block was modified; preserved with referenced roles' });
+        }
+      }
+    } catch (err) {
+      configState = 'modified_retained';
+      retained.push({ path: LEGACY_CODEX_CONFIG, reason: err.message });
+    }
+  }
+  if (configState === 'modified_retained') {
+    for (const rel of Object.keys(data.files).sort()) {
+      retained.push({ path: rel, reason: 'referenced by modified config.toml registration; preserved' });
+    }
+    return { root: codexDir, present: true, version: data.version, removable: [], retained, blocked: true };
+  }
+  const removableRoles = [];
+  const retainedRoles = {};
+  for (const rel of Object.keys(data.files).sort()) {
+    const row = data.files[rel];
+    try {
+      const rolePath = await safeCodexChild(codexDir, rel);
+      const rawRole = await regular(rolePath);
+      if (!rawRole) continue;
+      if (sha(rawRole) === row.sha256) {
+        removableRoles.push(rel);
+        removable.push(rel);
+      } else {
+        retainedRoles[rel] = row;
+        retained.push({ path: rel, reason: 'modified; preserved' });
+      }
+    } catch (err) {
+      retainedRoles[rel] = row;
+      retained.push({ path: rel, reason: err.message });
+    }
+  }
+  return {
+    root: codexDir, present: true, version: data.version,
+    removable, retained, blocked: false,
+    configState, configRemaining, deleteConfig,
+    removableRoles, retainedRoles,
+  };
+}
+async function tryPruneEmptyDir(dirPath) {
+  try { await rmdir(dirPath); }
+  catch (e) { if (!['ENOTEMPTY', 'EEXIST', 'ENOENT', 'EPERM', 'EACCES'].includes(e.code)) throw e; }
+}
+async function cleanLegacyCodex(options) {
+  const initial = await inspectLegacyCodex(options);
+  if (!initial) return null;
+  if (initial.blocked) return { removed: [], retained: initial.retained };
+  const lockPath = await safeCodexChild(initial.root, LEGACY_CODEX_LOCK);
+  await mkdir(dirname(lockPath), { recursive: true });
+  let lockFile;
+  try { lockFile = await open(lockPath, 'wx', 0o600); }
+  catch (e) {
+    if (e.code === 'EEXIST') fail('Another installation may be running. Inspect the lock file: ' + lockPath);
+    throw e;
+  }
+  let removedReceipt = false;
+  try {
+    await lockFile.writeFile(JSON.stringify({ pid: process.pid }) + '\n');
+    const fresh = await inspectLegacyCodex(options);
+    if (!fresh) return null;
+    if (fresh.blocked) return { removed: [], retained: fresh.retained };
+    const removed = [];
+    if (fresh.configState === 'remove_block') {
+      const cfgPath = await safeCodexChild(fresh.root, LEGACY_CODEX_CONFIG);
+      if (fresh.deleteConfig) await rm(cfgPath);
+      else await writeFile(cfgPath, fresh.configRemaining);
+      removed.push(LEGACY_CODEX_CONFIG);
+    }
+    for (const rel of fresh.removableRoles) {
+      const rolePath = await safeCodexChild(fresh.root, rel);
+      await rm(rolePath);
+      removed.push(rel);
+    }
+    const receiptPath = await safeCodexChild(fresh.root, LEGACY_CODEX_RECEIPT);
+    if (Object.keys(fresh.retainedRoles).length > 0) {
+      const updated = JSON.stringify({
+        files: fresh.retainedRoles,
+        registration: null,
+        schema_version: 1,
+        version: fresh.version,
+      }, null, 2) + '\n';
+      await writeFile(receiptPath, updated);
+    } else {
+      await rm(receiptPath, { force: true });
+      removedReceipt = true;
+    }
+    return { removed, retained: fresh.retained };
+  } finally {
+    await lockFile.close();
+    await rm(lockPath, { force: true });
+    if (removedReceipt) {
+      await tryPruneEmptyDir(join(initial.root, 'ui-spec-studio'));
+      await tryPruneEmptyDir(join(initial.root, 'agents'));
+      await tryPruneEmptyDir(initial.root);
+    }
+  }
 }
 function receiptBytes(version, files, extra = {}) {
   return JSON.stringify({ schema_version: 2, version, files, ...extra }, null, 2) + '\n';
@@ -265,7 +515,7 @@ async function exclusive(target, fn) {
   finally { await file.close(); await rm(lockName, { force: true }); }
 }
 async function safeBackup(target, boundary) {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '').replace('.000','');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '').replace('.000', '');
   const backupName = 'ui-spec-' + stamp + '-' + randomUUID().replace(/-/g, '').slice(0, 8);
   const destination = backupLocation(target, backupName);
   await assertSafeDestination(dirname(destination), boundary);
@@ -312,10 +562,36 @@ function actionLabel(ui, decision) {
     migrate: ui.tr('Back up and update', '备份并更新'),
     adopt: ui.tr('Keep existing files', '使用现有文件'),
     upgrade: ui.tr('Update', '更新'),
+    uninstall: ui.tr('Uninstall', '卸载'),
     'migration-required': ui.tr('Backup and update required', '需先备份并更新'),
     'upgrade-required': ui.tr('Update required', '需要更新'),
   };
   return names[decision] || decision;
+}
+function cleanupSummaryLines(ui, result) {
+  const tr = ui.tr;
+  const extra = [];
+  if (result.legacy_shadow_path) {
+    extra.push(tr(
+      'Older Antigravity folder will shadow this installation: ',
+      '旧版 Antigravity 目录会遮蔽此安装，请重新运行安装命令清理：'
+    ) + result.legacy_shadow_path);
+  }
+  if (result.legacy_shadow_removed) {
+    extra.push(tr('Removed older Antigravity folder: ', '已清理旧版 Antigravity 目录：') + result.legacy_shadow_removed);
+  }
+  if (result.legacy_codex_cleanup) {
+    const removed = result.legacy_codex_cleanup.removed || [];
+    const retained = result.legacy_codex_cleanup.retained || [];
+    if (removed.length) {
+      extra.push(tr('Removed obsolete Codex custom role entries: ', '已清理旧版 Codex 自定义角色项：') + removed.join(', '));
+    }
+    if (retained.length) {
+      extra.push(tr('Preserved modified legacy Codex files: ', '已保留修改过的旧版 Codex 文件：') +
+        retained.map((item) => item.path).join(', '));
+    }
+  }
+  return extra;
 }
 function show(ui, options, result) {
   if (!ui.active || options.json) {
@@ -329,6 +605,7 @@ function show(ui, options, result) {
     tr('Install for', '安装范围') + ': ' + scopeLabel(ui, result.scope),
     location,
   ];
+  const extras = cleanupSummaryLines(ui, result);
   let title, lines, ending;
   switch (result.result) {
     case 'status':
@@ -337,6 +614,7 @@ function show(ui, options, result) {
         tr('Status', '状态') + ': ' + statusLabel(ui, result.status),
         ...(result.installed_version ? [tr('Version', '版本') + ': ' + result.installed_version] : []),
         ...context,
+        ...extras,
       ];
       ending = tr('Checked', '查询完成');
       break;
@@ -346,33 +624,33 @@ function show(ui, options, result) {
         ? tr('Installed ' + result.version, '已安装 ' + result.version)
         : tr('Updated to ' + result.version, '已更新到 ' + result.version);
       lines = [...context, ...(result.backup
-        ? [tr('Previous version backed up', '旧版备份位置') + ': ' + result.backup] : [])];
+        ? [tr('Previous version backed up', '旧版备份位置') + ': ' + result.backup] : []), ...extras];
       ending = tr('Restart ' + ui.name(result.agent) + ' if it is already open',
         '如 ' + ui.name(result.agent) + ' 已打开，请重新启动后使用');
       break;
     case 'already-current':
       title = tr('Already up to date', '已是当前版本');
-      lines = context;
+      lines = [...context, ...extras];
       ending = tr('Ready to use', '可以直接使用');
       break;
     case 'adopted-without-replacement':
       title = tr('Existing files are ready to use', '现有文件已可使用');
-      lines = context;
+      lines = [...context, ...extras];
       ending = tr('Original files were kept', '保留了原有文件');
       break;
     case 'original-restored':
       title = tr('Previous installation restored', '已恢复原安装');
-      lines = [location];
+      lines = [location, ...extras];
       ending = tr('Done', '完成');
       break;
     case 'uninstalled':
       title = tr('UI Spec Studio uninstalled', '已卸载 UI Spec Studio');
-      lines = [location];
+      lines = [location, ...extras];
       ending = tr('Done', '完成');
       break;
     case 'adopted-copy-preserved':
       title = tr('Existing files kept', '已保留原有文件');
-      lines = [location];
+      lines = [location, ...extras];
       ending = tr('Done', '完成');
       break;
     case 'unmanaged-preserved':
@@ -381,12 +659,13 @@ function show(ui, options, result) {
         tr('This installation was created by another installer and was not removed.',
           '此版本由其他安装方式创建，本次未卸载。'),
         location,
+        ...extras,
       ];
       ending = tr('No files changed', '未修改文件');
       break;
     case 'not-installed':
       title = tr('Not installed', '未找到安装');
-      lines = [location];
+      lines = [location, ...extras];
       ending = tr('No files changed', '未修改文件');
       break;
     case 'cancelled':
@@ -396,7 +675,7 @@ function show(ui, options, result) {
       break;
     default:
       title = tr('Completed', '已完成');
-      lines = context;
+      lines = [...context, ...extras];
       ending = tr('Done', '完成');
   }
   ui.summary(lines.join('\n'), title);
@@ -436,10 +715,12 @@ async function main() {
       .map(([name, hash]) => [name.slice(6), hash])
   );
   const installed = await inspectTarget(target, { version: manifest.version, files });
+  const legacyShadow = await inspectLegacyShadow(spec, options, boundary);
+  const legacyCodex = await inspectLegacyCodex(options);
   const plan = {
     action: options.action, version: manifest.version, agent: options.agent,
     scope: options.global ? 'user' : 'project', skill: target, skill_files: Object.keys(files).length,
-    adapter: spec.adapter?.entry || null, previously_installed: installed.exists,
+    adapter: null, previously_installed: installed.exists,
   };
   if (options.action === 'install' && !options.global && options.projectRoot === resolve(homedir())) {
     ui.warning(ui.tr(
@@ -450,14 +731,50 @@ async function main() {
   if (options.action === 'status') {
     const status = !installed.exists ? 'absent' : installed.kind === 'managed'
       ? (installed.identical ? 'current' : 'outdated') : installed.kind;
-    show(ui, options, { ...plan, status, installed_version: installed.version || null, result: 'status' });
+    show(ui, options, {
+      ...plan, status, installed_version: installed.version || null,
+      ...(legacyShadow ? { legacy_shadow_path: legacyShadow.path } : {}),
+      ...(legacyCodex ? { legacy_codex_cleanup: { removable: legacyCodex.removable, retained: legacyCodex.retained } } : {}),
+      result: 'status',
+    });
     return;
   }
   if (options.action === 'uninstall' && installed.kind !== 'managed') {
-    show(ui, options, { ...plan, result: installed.exists ? 'unmanaged-preserved' : 'not-installed' });
+    if (options.dryRun) {
+      const preview = {
+        ...plan, dry_run: true,
+        decision: installed.exists ? 'unmanaged-preserved' : (legacyShadow || legacyCodex ? 'uninstall' : 'not-installed'),
+        installed_version: installed.version || null,
+        ...(legacyShadow ? { legacy_shadow_cleanup: { path: legacyShadow.path, action: 'remove' } } : {}),
+        ...(legacyCodex ? { legacy_codex_cleanup: { removable: legacyCodex.removable, retained: legacyCodex.retained } } : {}),
+      };
+      if (!ui.active || options.json) console.log(JSON.stringify(preview, null, 2));
+      else {
+        const previewLines = [
+          ui.tr('Action', '操作') + ': ' + actionLabel(ui, preview.decision),
+          ui.tr('Tool', '工具') + ': ' + ui.name(preview.agent),
+          ui.tr('Install for', '安装范围') + ': ' + scopeLabel(ui, preview.scope),
+          ui.tr('Location', '位置') + ': ' + preview.skill,
+          ...(legacyShadow ? [ui.tr('Will remove older Antigravity folder', '将清理旧版 Antigravity 目录') + ': ' + legacyShadow.path] : []),
+          ...(legacyCodex?.removable?.length ? [ui.tr('Will remove obsolete Codex roles', '将清理旧版 Codex 角色') + ': ' + legacyCodex.removable.join(', ')] : []),
+        ];
+        ui.summary(previewLines.join('\n'), ui.tr('Preview', '预览'));
+        ui.end(ui.tr('No files changed', '未修改文件'));
+      }
+      return;
+    }
+    const shadowRemoved = legacyShadow ? await removeLegacyShadow(legacyShadow, boundary) : null;
+    const codexCleaned = legacyCodex ? await cleanLegacyCodex(options) : null;
+    const cleanedAnything = Boolean(shadowRemoved || codexCleaned?.removed?.length);
+    show(ui, options, {
+      ...plan,
+      ...(shadowRemoved ? { legacy_shadow_removed: shadowRemoved } : {}),
+      ...(codexCleaned ? { legacy_codex_cleanup: codexCleaned } : {}),
+      result: installed.exists ? 'unmanaged-preserved' : (cleanedAnything ? 'uninstalled' : 'not-installed'),
+    });
     return;
   }
-  let decision = 'install';
+  let decision = options.action === 'uninstall' ? 'uninstall' : 'install';
   if (options.action === 'install' && installed.kind !== 'managed' && installed.exists) {
     if (options.adopt) {
       if (!installed.identical || installed.kind !== 'legacy') fail('--adopt requires an unmodified byte-identical legacy Skill; use --migrate for other installations');
@@ -484,27 +801,27 @@ async function main() {
     return;
   }
   if (options.dryRun) {
-    if (options.action === 'install' && spec.adapter) {
-      await ui.step(ui.tr('Checking Codex setup', '检查 Codex 环境'),
-        () => runAdapter(spec, 'install', options, true), ui.tr('Codex ready', 'Codex 已就绪'));
-    }
-    const result = { ...plan, dry_run: true, decision, installed_version: installed.version || null };
+    const result = {
+      ...plan, dry_run: true, decision, installed_version: installed.version || null,
+      ...(legacyShadow ? { legacy_shadow_cleanup: { path: legacyShadow.path, action: 'remove' } } : {}),
+      ...(legacyCodex ? { legacy_codex_cleanup: { removable: legacyCodex.removable, retained: legacyCodex.retained } } : {}),
+    };
     if (!ui.active || options.json) console.log(JSON.stringify(result, null, 2));
     else {
-      ui.summary([
+      const previewLines = [
         ui.tr('Action', '操作') + ': ' + actionLabel(ui, decision),
         ui.tr('Tool', '工具') + ': ' + ui.name(result.agent),
         ui.tr('Install for', '安装范围') + ': ' + scopeLabel(ui, result.scope),
         ui.tr('Location', '位置') + ': ' + result.skill,
-      ].join('\n'), ui.tr('Preview', '预览'));
+        ...(legacyShadow ? [ui.tr('Will remove older Antigravity folder', '将清理旧版 Antigravity 目录') + ': ' + legacyShadow.path] : []),
+        ...(legacyCodex?.removable?.length ? [ui.tr('Will remove obsolete Codex roles', '将清理旧版 Codex 角色') + ': ' + legacyCodex.removable.join(', ')] : []),
+        ...(legacyCodex?.retained?.length ? [ui.tr('Will preserve modified legacy Codex files', '将保留修改过的旧版 Codex 文件') + ': ' + legacyCodex.retained.map(i => i.path).join(', ')] : []),
+      ];
+      ui.summary(previewLines.join('\n'), ui.tr('Preview', '预览'));
       ui.end(ui.tr('No files changed', '未修改文件'));
     }
     return;
   }
-  if (options.action === 'install' && spec.adapter) await ui.step(
-    ui.tr('Checking Codex setup', '检查 Codex 环境'),
-    () => runAdapter(spec, 'install', options, true), ui.tr('Codex ready', 'Codex 已就绪')
-  );
   const outcome = await exclusive(target, async () => {
     // Refresh managed and legacy identity inside the lock.
     const current = await inspectTarget(target, { version: manifest.version, files });
@@ -517,8 +834,6 @@ async function main() {
         await assertSafeDestination(dirname(recovered), boundary);
         if (!await exists(recovered)) fail('Original backup is missing; refusing uninstall: ' + recovered);
       }
-      if (spec.adapter) await ui.step(ui.tr('Removing Codex roles', '移除 Codex 角色'),
-        () => runAdapter(spec, 'uninstall', options), ui.tr('Codex roles removed', 'Codex 角色已移除'));
       if (current.adopted) {
         await rm(join(target, receiptFile));
         return { ...plan, result: 'adopted-copy-preserved' };
@@ -540,17 +855,11 @@ async function main() {
     if (decision === 'migration-required' || decision === 'upgrade-required')
       fail('Explicit migration or upgrade required');
     if (current.kind === 'managed' && current.identical) {
-      if (spec.adapter) await ui.step(ui.tr('Checking Codex roles', '检查 Codex 角色'),
-        () => runAdapter(spec, 'install', options), ui.tr('Roles ready', '角色已就绪'));
       return { ...plan, result: 'already-current' };
     }
     if (decision === 'adopt') {
       if (!current.identical || current.kind !== 'legacy') fail('Adoption identity changed; no files written');
       await writeFile(join(target, receiptFile), receiptBytes(manifest.version, files, { adopted: true }), { flag: 'wx' });
-      try {
-        if (spec.adapter) await ui.step(ui.tr('Setting up Codex roles', '配置 Codex 角色'),
-          () => runAdapter(spec, 'install', options), ui.tr('Codex roles ready', 'Codex 角色已就绪'));
-      } catch (err) { await rm(join(target, receiptFile), { force: true }); throw err; }
       return { ...plan, result: 'adopted-without-replacement' };
     }
     let migration = current.migration || null;
@@ -578,8 +887,6 @@ async function main() {
       }
       await rename(staging, target);
       swapped = true;
-      if (spec.adapter) await ui.step(ui.tr('Setting up Codex roles', '配置 Codex 角色'),
-        () => runAdapter(spec, 'install', options), ui.tr('Codex roles ready', 'Codex 角色已就绪'));
       if (backup && temporaryBackup) await rm(backup, { recursive: true });
       return { ...plan, result: current.exists ? 'upgraded' : 'installed',
         ...(migration ? { backup: backupLocation(target, migration.backupName) } : {}) };
@@ -589,13 +896,16 @@ async function main() {
       throw err;
     } finally { await rm(staging, { recursive: true, force: true }); }
   });
-  show(ui, options, outcome);
+  const shadowRemoved = legacyShadow ? await removeLegacyShadow(legacyShadow, boundary) : null;
+  const codexCleaned = legacyCodex ? await cleanLegacyCodex(options) : null;
+  show(ui, options, {
+    ...outcome,
+    ...(shadowRemoved ? { legacy_shadow_removed: shadowRemoved } : {}),
+    ...(codexCleaned ? { legacy_codex_cleanup: codexCleaned } : {}),
+  });
 }
 function userError(ui, message) {
   const tr = ui.tr;
-  if (message.startsWith('Codex adapter requires Python 3.11+'))
-    return tr('Codex requires Python 3.11 or newer. No Skill files changed.',
-      'Codex 角色需要 Python 3.11 或更新版本，未修改 Skill 文件。');
   if (message.startsWith('Unsupported Harness:'))
     return tr('Unsupported tool. Choose Codex, Claude Code, Cursor, OpenCode or Antigravity.',
       '不支持此工具，请选择 Codex、Claude Code、Cursor、OpenCode 或 Antigravity。');

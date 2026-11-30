@@ -192,8 +192,10 @@ def run(*, require_published: bool = False) -> dict:
             raise RuntimeError(f"Clean npm installation did not finish: {installation}")
         root = clean / ".agents/skills/ui-spec"
         original = root / "SKILL.md"
-        if not original.is_file() or not (clean / ".codex/agents/ui_researcher.toml").is_file():
-            raise RuntimeError("Official npm package omitted the Skill or native Codex adapter")
+        if not original.is_file() or not (root / "references/roles/researcher.md").is_file():
+            raise RuntimeError("Official npm package omitted the Skill or portable specialist role references")
+        if (clean / ".codex/agents").exists():
+            raise RuntimeError("Official npm package unexpectedly created retired custom Codex agents")
         expected_skill_files = sum(
             1 for p in (ROOT / "skills/ui-spec").rglob("*")
             if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
@@ -231,7 +233,7 @@ def run(*, require_published: bool = False) -> dict:
             "release_tarball_sha512_match": True,
             "public_cli": "npx --yes ui-spec-studio@latest",
             "skill_files": installation["skill_files"],
-            "native_codex": True,
+            "builtin_subagent_roles": True,
             "old_skill_migration": "verified",
             "uninstall_original_restored": True,
         }

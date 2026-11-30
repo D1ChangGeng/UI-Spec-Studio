@@ -24,6 +24,7 @@ from source_continuity import (
     runtime_v119,
     runtime_v120,
     runtime_v121,
+    runtime_v122,
 )
 from test_tools import ROOT, package
 
@@ -85,7 +86,7 @@ class SustainableLoopContinuityTests(unittest.TestCase):
             (ROOT / "docs/evidence/v1.22.0/continuity.json").read_text(encoding="utf-8")
         )
 
-    def test_exact_38_file_inventory_and_dispositions(self):
+    def test_exact_38_file_v122_inventory_and_dispositions(self):
         current = {
             p.relative_to(ROOT).as_posix()
             for p in package.source_files(ROOT)
@@ -94,7 +95,7 @@ class SustainableLoopContinuityTests(unittest.TestCase):
         declared = [row["path"] for row in self.ledger["files"]]
         self.assertEqual(len(declared), 38)
         self.assertEqual(len(declared), len(set(declared)))
-        self.assertEqual(current, set(declared))
+        self.assertTrue(set(declared).issubset(current))
         modified = [row for row in self.ledger["files"] if row["disposition"] != "unchanged"]
         unchanged = [row for row in self.ledger["files"] if row["disposition"] == "unchanged"]
         self.assertEqual(len(modified), 15)
@@ -117,16 +118,16 @@ class SustainableLoopContinuityTests(unittest.TestCase):
         for row in self.ledger["files"]:
             rel = row["path"]
             with self.subTest(path=rel):
-                live = (ROOT / rel).read_bytes()
-                self.assertEqual(sha256_bytes(live), row["current_sha256"])
-                self.assertEqual(len(live), row["current_bytes"])
+                v122_bytes = runtime_v122(ROOT, rel)
+                self.assertEqual(sha256_bytes(v122_bytes), row["current_sha256"])
+                self.assertEqual(len(v122_bytes), row["current_bytes"])
                 prior_v121 = runtime_v121(ROOT, rel)
                 self.assertEqual(sha256_bytes(prior_v121), row["prior_sha256"])
                 self.assertEqual(len(prior_v121), row["prior_bytes"])
                 if rel == "skills/ui-spec/references/delegation.md":
                     # delegation.md was introduced in v1.21.0 and has no pre-v1.21 predecessor.
                     continue
-                # Walk every predecessor hop down to v1.15.0 in memory (9-hop chain).
+                # Walk every predecessor hop down to v1.15.0 in memory.
                 for fn in (
                     runtime_v120,
                     runtime_v119,
@@ -140,13 +141,13 @@ class SustainableLoopContinuityTests(unittest.TestCase):
                     self.assertIsInstance(restored, bytes)
                     self.assertGreater(len(restored), 0)
 
-    def test_twelve_byte_locked_files_match_v121(self):
+    def test_twelve_byte_locked_v122_files_match_v121(self):
         by_path = {row["path"]: row for row in self.ledger["files"]}
         self.assertEqual(len(TWELVE_BYTE_LOCKED_FILES), 12)
         for rel in sorted(TWELVE_BYTE_LOCKED_FILES):
             row = by_path[rel]
             with self.subTest(path=rel):
-                self.assertEqual((ROOT / rel).read_bytes(), runtime_v121(ROOT, rel))
+                self.assertEqual(runtime_v122(ROOT, rel), runtime_v121(ROOT, rel))
                 self.assertEqual(row["disposition"], "unchanged")
                 self.assertEqual(row["inverse_edits"], [])
 
@@ -169,7 +170,7 @@ class SustainableLoopRuntimeContractTests(unittest.TestCase):
         parts = skill_text.split("---", 2)
         self.assertEqual(len(parts), 3)
         frontmatter, body = parts[1], parts[2]
-        self.assertIn('version: "1.22.0"', frontmatter)
+        self.assertRegex(frontmatter, r'version:\s*"1\.2[23]\.\d+"')
         body_norm = norm_ws(body)
         self.assertIn("read all eight common references in full", body)
         self.assertLess(
@@ -287,51 +288,22 @@ class SustainableLoopRuntimeContractTests(unittest.TestCase):
                 self.assertRegex(text, pat)
 
 
-class SustainableLoopCodexAndDocsSyncTests(unittest.TestCase):
-    def test_codex_adapter_v122_manifest_hashes_and_schema(self):
-        manifest = json.loads((ROOT / "integrations/codex/manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "1.22.0")
-        expected_roles = {
-            "ui_researcher",
-            "ui_integrator",
-            "ui_challenger",
-            "ui_experience_observer",
+class SustainableLoopDocsAndHarnessSyncTests(unittest.TestCase):
+    def test_portable_roles_retain_long_term_loop_responsibilities(self):
+        roles_dir = ROOT / "skills/ui-spec/references/roles"
+        expected_patterns = {
+            "researcher": r"settled product foundations.*staged migration compatibility",
+            "integrator": r"brownfield|hotfix.*coexistence bridges",
+            "challenger": r"settled product commitments.*stale assumptions.*open design debt",
+            "experience-observer": r"migration seams.*hotfix visual regressions.*retired-surface",
         }
-        self.assertEqual(set(manifest["roles"]), expected_roles)
-        for role_name in sorted(expected_roles):
-            entry = manifest["roles"][role_name]
-            role_path = ROOT / "integrations/codex" / entry["path"]
-            raw = role_path.read_bytes()
+        for role_name, pat in expected_patterns.items():
+            text = norm_ws((roles_dir / f"{role_name}.md").read_text(encoding="utf-8"))
             with self.subTest(role=role_name):
-                self.assertRegex(entry["sha256"], r"^[0-9a-f]{64}$")
-                self.assertEqual(sha256_bytes(raw), entry["sha256"])
-                decoded = raw.decode("utf-8")
-                if tomllib is not None:
-                    parsed = tomllib.loads(decoded)
-                    self.assertEqual(set(parsed.keys()), {"name", "description", "developer_instructions"})
-                    self.assertEqual(parsed["name"], role_name)
-                    instructions = parsed["developer_instructions"]
-                else:
-                    # Python 3.10 stdlib fallback: verify exact 3 top-level keys outside triple-quoted block.
-                    stripped_block = re.sub(r'"""[\s\S]*?"""', '""', decoded)
-                    top_keys = re.findall(r"(?m)^([A-Za-z0-9_-]+)\s*=", stripped_block)
-                    self.assertEqual(set(top_keys), {"name", "description", "developer_instructions"})
-                    self.assertEqual(len(top_keys), 3)
-                    name_match = re.search(r'(?m)^name\s*=\s*"([^"]+)"\s*$', stripped_block)
-                    self.assertIsNotNone(name_match)
-                    self.assertEqual(name_match.group(1), role_name)
-                    inst_match = re.search(
-                        r'developer_instructions\s*=\s*"""([\s\S]*?)"""', decoded
-                    )
-                    self.assertIsNotNone(inst_match)
-                    instructions = inst_match.group(1)
-                lower = instructions.casefold()
-                self.assertIn("main agent", lower)
-                self.assertTrue(
-                    "all eight common references" in lower or "full eight-reference foundation" in lower,
-                    role_name,
-                )
-                self.assertIn("delegation.md", instructions)
+                self.assertIn("main agent", text)
+                self.assertIn("all eight common references in full", text)
+                self.assertIn("../delegation.md", text)
+                self.assertRegex(text, pat)
 
     def test_maintainer_docs_and_release_surfaces_are_synchronized(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
@@ -340,7 +312,7 @@ class SustainableLoopCodexAndDocsSyncTests(unittest.TestCase):
         self.assertIn("## Version 1.22: sustainable long-term product and engineering loop", agents)
 
         model = (ROOT / "docs/MODEL.md").read_text(encoding="utf-8")
-        self.assertIn("UI Spec Studio 1.22", model)
+        self.assertRegex(model, r"UI Spec Studio 1\.2[23]")
         self.assertRegex(model, r"(?m)^##\s+28\.")
 
         writing = (ROOT / "docs/WRITING.md").read_text(encoding="utf-8")
@@ -375,8 +347,9 @@ class SustainableLoopCodexAndDocsSyncTests(unittest.TestCase):
         self.assertIn("antigravity", registry["harnesses"])
         antigravity = registry["harnesses"]["antigravity"]
         self.assertEqual(antigravity["project_skill_dir"], ".agents/skills/ui-spec")
-        self.assertEqual(antigravity["user_skill_dir"], ".gemini/config/skills/ui-spec")
+        self.assertEqual(antigravity["user_skill_dir"], ".agents/skills/ui-spec")
         self.assertEqual(antigravity["user_base"], "home")
+        self.assertEqual(antigravity["legacy_user_shadow_dir"], ".gemini/config/skills/ui-spec")
 
         experience = (ROOT / "installer/lib/experience.mjs").read_text(encoding="utf-8")
         self.assertIn("antigravity: 'Antigravity'", experience)

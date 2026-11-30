@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "71676f4f18671fe35d190012c241aff67380265c",
+  "prior_runtime_version": "1.22.0",
+  "baseline_runtime_release": "v1.22.0",
+  "candidate_version": "1.23.0",
+  "limits": "Exact source identity and reversible history only; semantic policy continuity, Agent behavior and perceived UI quality require their separate review and observed evidence.",
+  "files": [
+    {
+      "path": "skills/ui-spec/LICENSE",
+      "prior_sha256": "31300adb6a91bd114f05e26cb1a1e15a4d39c5e00ad039d624d8d615baf377db",
+      "current_sha256": "31300adb6a91bd114f05e26cb1a1e15a4d39c5e00ad039d624d8d615baf377db",
+      "prior_bytes": 1068,
+      "current_bytes": 1068,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/SKILL.md",
+      "prior_sha256": "c5caf4da11bd202f73770af2934e47b99827194b6b8ee41aac71417b9353bace",
+      "current_sha256": "b0a270f23cd39d1a297dbc406e24a870ac0ab961145d6550a71965658f973e25",
+      "prior_bytes": 23932,
+      "current_bytes": 24412,
+      "disposition": "scoped-revision",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": [
+        {
+          "current_start_line": 7,
+          "current_end_line": 8,
+          "current_fragment_sha256": "ee4597bc2bd5ab8da38ea4a4a5cb69e844d6bee195b04953db1897ae19a3c391",
+          "prior_text": "  version: \"1.22.0\"\n"
+        },
+        {
+          "current_start_line": 61,
+          "current_end_line": 62,
+          "current_fragment_sha256": "55512d3323e4d71c9aeccf12e5b2be2c50fe68b5b322fe47a0213a2ae0567c75",
+          "prior_text": "| [Delegation](references/delegation.md) | When delegating independent research, bounded integration, craft challenge or complex GUI observation to auxiliary roles |\n"
+        },
+        {
+          "current_start_line": 114,
+          "current_end_line": 115,
+          "current_fragment_sha256": "13d942cd76d896d9845804aa3f7d1cc4180453f9e79e9b2604c7850278d2dc1b",
+          "prior_text": "5. **Main-agent authority governs delegated work.** When using auxiliary specialists (`ui_researcher`, `ui_integrator`, `ui_challenger`, `ui_experience_observer`), the main agent retains the complete product goal, formal SPEC, pivotal visual judgment, final mature-resource selection, whole-product integration and acceptance (`references/delegation.md`). Delegate complete questions in natural language, directly view pivotal returned evidence, enforce non-overlapping writes and GUI isolation, and absorb findings into one Current Design Model. Without compatible subagents, execute the exact same method directly.\n"
+        }
+      ]
+    },
+    {
+      "path": "skills/ui-spec/assets/design-coverage-categories.json",
+      "prior_sha256": "c4a1bc4057cccf573dce57df39e4ec4d68f1af2c2186e3fcbcf92dfc8211c3e6",
+      "current_sha256": "c4a1bc4057cccf573dce57df39e4ec4d68f1af2c2186e3fcbcf92dfc8211c3e6",
+      "prior_bytes": 2281,
+      "current_bytes": 2281,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/resource-catalog.json",
+      "prior_sha256": "c650eea55d5d52cd7335b21bd2eb5881a4f3b575d4e67cc76aafa75583eac674",
+      "current_sha256": "c650eea55d5d52cd7335b21bd2eb5881a4f3b575d4e67cc76aafa75583eac674",
+      "prior_bytes": 138947,
+      "current_bytes": 138947,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/asset-record.md",
+      "prior_sha256": "332c2c32a829e1c2b616b21569932ee0e0ae6872b503b85d019fc69e53cd65ab",
+      "current_sha256": "332c2c32a829e1c2b616b21569932ee0e0ae6872b503b85d019fc69e53cd65ab",
+      "prior_bytes": 3323,
+      "current_bytes": 3323,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/brief.md",
+      "prior_sha256": "ff5dc20faf9ea1d1d710b32aad763a62102cd6f14cdf0c5fb0eaad3909d034a8",
+      "current_sha256": "ff5dc20faf9ea1d1d710b32aad763a62102cd6f14cdf0c5fb0eaad3909d034a8",
+      "prior_bytes": 5545,
+      "current_bytes": 5545,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/content-decisions.md",
+      "prior_sha256": "7f0102f03ae268541f2a6a3f9017e7445f0162022ab57486171397825c2b1ccd",
+      "current_sha256": "7f0102f03ae268541f2a6a3f9017e7445f0162022ab57486171397825c2b1ccd",
+      "prior_bytes": 2057,
+      "current_bytes": 2057,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/design-decisions.md",
+      "prior_sha256": "ce23a0be8b20d4a4f9969bee9ea48341231a8b6eb44c917886c0851736e3dd9f",
+      "current_sha256": "ce23a0be8b20d4a4f9969bee9ea48341231a8b6eb44c917886c0851736e3dd9f",
+      "prior_bytes": 17697,
+      "current_bytes": 17697,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/design-evidence.json",
+      "prior_sha256": "a47fa907d4d3ff4851748c9ec8585510aceaf232c14b39e45212dbece72a303f",
+      "current_sha256": "a47fa907d4d3ff4851748c9ec8585510aceaf232c14b39e45212dbece72a303f",
+      "prior_bytes": 352,
+      "current_bytes": 352,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/design-system.md",
+      "prior_sha256": "6084633eb1167535b61621d9032be20033560e4c7541863b1e48c56dcee12374",
+      "current_sha256": "6084633eb1167535b61621d9032be20033560e4c7541863b1e48c56dcee12374",
+      "prior_bytes": 3643,
+      "current_bytes": 3643,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/manifest.json",
+      "prior_sha256": "882275fee230397d8491d65fbf3d7a69f39814583f4a7b7cc71a3e2b8b9e49ca",
+      "current_sha256": "882275fee230397d8491d65fbf3d7a69f39814583f4a7b7cc71a3e2b8b9e49ca",
+      "prior_bytes": 360,
+      "current_bytes": 360,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/resource-adoption.md",
+      "prior_sha256": "a427d45b449353a877f22d736cfca79d958c79adabf9dad1b8bbef0dd44c9b16",
+      "current_sha256": "a427d45b449353a877f22d736cfca79d958c79adabf9dad1b8bbef0dd44c9b16",
+      "prior_bytes": 4450,
+      "current_bytes": 4450,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/assets/templates/review.md",
+      "prior_sha256": "233bb96f02113dae8986355371efa58283f3fe967e831b833863a7562ed3c0a6",
+      "current_sha256": "233bb96f02113dae8986355371efa58283f3fe967e831b833863a7562ed3c0a6",
+      "prior_bytes": 7641,
+      "current_bytes": 7641,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/analysis.md",
+      "prior_sha256": "f78b067aa0da1b5f48405058d45c0256688daeb859fcab25ac933c9092a4e77f",
+      "current_sha256": "f78b067aa0da1b5f48405058d45c0256688daeb859fcab25ac933c9092a4e77f",
+      "prior_bytes": 36203,
+      "current_bytes": 36203,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/asset-sources.md",
+      "prior_sha256": "e3c8a81fc7b9d111610ce5d288b3abcdfa0f5045b164bf7f4f2e5adf95f5aee4",
+      "current_sha256": "e3c8a81fc7b9d111610ce5d288b3abcdfa0f5045b164bf7f4f2e5adf95f5aee4",
+      "prior_bytes": 9483,
+      "current_bytes": 9483,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/component-sourcing.md",
+      "prior_sha256": "e297e4eade0a6cbb33f6c41e7bdc47328d05c273ace41e76a37c8a58caf44a11",
+      "current_sha256": "e297e4eade0a6cbb33f6c41e7bdc47328d05c273ace41e76a37c8a58caf44a11",
+      "prior_bytes": 58095,
+      "current_bytes": 58095,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/content-design.md",
+      "prior_sha256": "e0219fdd904417d0fac9be26c0fb7da588f7eca5ae3b800c771e6a5c9966f1f1",
+      "current_sha256": "e0219fdd904417d0fac9be26c0fb7da588f7eca5ae3b800c771e6a5c9966f1f1",
+      "prior_bytes": 26308,
+      "current_bytes": 26308,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/content-sources.md",
+      "prior_sha256": "968c2fa6b75e90b83027cca2bb7fabd50cfb2dfdc396aed738ce3cc4a2e7cd45",
+      "current_sha256": "968c2fa6b75e90b83027cca2bb7fabd50cfb2dfdc396aed738ce3cc4a2e7cd45",
+      "prior_bytes": 5465,
+      "current_bytes": 5465,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/delegation.md",
+      "prior_sha256": "19fdebd857c953f520eaecccabcd930f42347b48c245c235f7be48de5bfa1bfe",
+      "current_sha256": "9fc71f6c68fcc6a5cbe86a0127b7705650a4357c15763f915f63f1d4dfcff22a",
+      "prior_bytes": 17387,
+      "current_bytes": 12321,
+      "disposition": "relocated-and-refocused",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": [
+        {
+          "current_start_line": 0,
+          "current_end_line": 1,
+          "current_fragment_sha256": "afd52463ac61965379f3d205f368ab28d60238039888fe957e7f156a805800c1",
+          "prior_text": "# Delegation: main-agent authority and specialist collaboration\n"
+        },
+        {
+          "current_start_line": 2,
+          "current_end_line": 3,
+          "current_fragment_sha256": "b2aa62dd4528306fe2bf100cf404a09721c558171ef5ab1201ce6589762c7e78",
+          "prior_text": "Use **Main-Agent-Centered Adaptive Research & Integration** when independent inquiry, bounded source integration, adversarial craft critique or complex episode capture can improve the current design decision. Auxiliary roles are optional capacity inside `init`, optional `shape`, `iterate`, `audit` and `finish`\u2014never a second workflow, a design committee or a mandatory stage. Every delegated task remains internal work under the active formal SPEC and honors the eight-reference reading contract and [default-deny original construction](component-sourcing.md#default-deny-original-ui-construction) boundary.\n"
+        },
+        {
+          "current_start_line": 7,
+          "current_end_line": 11,
+          "current_fragment_sha256": "cc0458e33499bbd73b3cc1d6f69b48e09af21c5582b59a9b916a1c242fc4a084",
+          "prior_text": "- [Choose when and how to delegate](#choose-when-and-how-to-delegate)\n- [Natural research delegation with ui_researcher](#natural-research-delegation-with-ui_researcher)\n- [Bounded deep-reuse integration with ui_integrator](#bounded-deep-reuse-integration-with-ui_integrator)\n- [High-taste craft challenge with ui_challenger](#high-taste-craft-challenge-with-ui_challenger)\n- [Targeted capture and GUI isolation with ui_experience_observer](#targeted-capture-and-gui-isolation-with-ui_experience_observer)\n"
+        },
+        {
+          "current_start_line": 16,
+          "current_end_line": 17,
+          "current_fragment_sha256": "fa1154b9447614a67c077f9c6e29a598d07c6ec61b91100fed84df5ffdf5f97c",
+          "prior_text": "The main agent remains the active designer, decision-maker and whole-product integration owner. Never transfer any of the following responsibilities to an auxiliary role:\n"
+        },
+        {
+          "current_start_line": 23,
+          "current_end_line": 24,
+          "current_fragment_sha256": "a17682f1ea37723c3149a2438b4dcf6265da975f659f71fdbd2df19484505c31",
+          "prior_text": "Specialists investigate, critique, capture or integrate within explicit boundaries and return inspectable evidence. A subordinate's recommendation is an input to judgment, never the judgment itself.\n"
+        },
+        {
+          "current_start_line": 25,
+          "current_end_line": 26,
+          "current_fragment_sha256": "f0dc0bd7b5ac5e9090d099dfd1dc8527490953ab7488779acea0bc24f5a1eac7",
+          "prior_text": "## Choose when and how to delegate\n"
+        },
+        {
+          "current_start_line": 27,
+          "current_end_line": 28,
+          "current_fragment_sha256": "a10f6b3527bce31b380946ecedb795e2ca763e6023fffd31fc4e59fe67f09093",
+          "prior_text": "Decide whether to delegate by weighing **design impact, evidence uncertainty, plausible craft improvement, independence of the inquiry and coordination cost** together. A routine adjustment inside an already inspected mature system rarely needs delegation; a small identity-bearing hero surface, typography pairing or signature motion episode can warrant sustained independent exploration. These factors guide professional judgment rather than a fixed score or minimum agent count.\n"
+        },
+        {
+          "current_start_line": 29,
+          "current_end_line": 30,
+          "current_fragment_sha256": "df6f4e1155251859e8eaaeed17098af2fb33137b08ca342cdf6f398f3af142ee",
+          "prior_text": "Frame each delegation as a **complete, coherent question** that the specialist can pursue through its own search \u2192 observation \u2192 analysis \u2192 comparison loop. Do not split search, viewing and comparison into a rigid multi-agent assembly line. Protect coupled experience relationships\u2014for example, composer growth, reading measure, scroll following and adjacent workspace panes should be studied together even when their implementation files differ. Multiple inquiries may overlap when they gather independent evidence or materially different alternatives; partition by design question or exploration direction rather than mechanically by website, page, DOM element or visual discipline.\n"
+        },
+        {
+          "current_start_line": 31,
+          "current_end_line": 33,
+          "current_fragment_sha256": "c86a7fad3d2628aac529152dc88a447f3f7787c5e8b22dfe6703be5cfa221954",
+          "prior_text": "Provide concise natural-language intent and authoritative project references instead of a compulsory delegation schema:\n"
+        },
+        {
+          "current_start_line": 34,
+          "current_end_line": 35,
+          "current_fragment_sha256": "475583b955fb13aa93b10f702d98201cc66322f4d714b25dd84ec87695c10ad0",
+          "prior_text": "1. **Intended quality and product context** \u2014 what the user is doing, the target aesthetic/experience bar and existing constraints.\n2. **Known facts and consequential unknown** \u2014 what is already established and what observation could confirm or overturn the next choice.\n3. **Permitted scope and boundaries** \u2014 read-only research vs. allowed write modules, shared contracts, tools and real host permissions.\n"
+        },
+        {
+          "current_start_line": 36,
+          "current_end_line": 37,
+          "current_fragment_sha256": "d01599d877d09a89608936b225873e413d0881cc5503b319370cf603a467e034",
+          "prior_text": "Stable role instructions already carry the professional method, so the main agent need not retype it. By default, proposed additional investigators return to the main agent rather than recursively spawning an unmanaged team. While an inquiry runs, advance **independent, supported work** (inspecting current content and dependencies, preparing a representative trial harness, verifying an established region or integrating already selected work). Never hand-build a provisional visual foundation to fill an open source gap merely to stay busy.\n"
+        },
+        {
+          "current_start_line": 38,
+          "current_end_line": 39,
+          "current_fragment_sha256": "110f965470b65972d4a84fc2db089f22760b1ee1af552eab0f14b473a214afa1",
+          "prior_text": "If a delegated agent or tool fails or is unavailable, keep the underlying quality responsibility visible: retry with a sharper question, switch to another authorized evidence route or investigate directly. Keep user-facing conversation output focused on consequential discoveries, resource choices, first actual results and remaining gaps\u2014do not stream internal delegation chatter.\n"
+        },
+        {
+          "current_start_line": 40,
+          "current_end_line": 46,
+          "current_fragment_sha256": "6da880c4c8d8e9c0bfcdd7f1f04612d389c5b4aa22beae32ce8171eb88a62b03",
+          "prior_text": "## Natural research delegation with ui_researcher\n"
+        },
+        {
+          "current_start_line": 47,
+          "current_end_line": 48,
+          "current_fragment_sha256": "b2e550dd88eda41e557c504b2de288d1374879ab78dcc13b79460ce2eb4c1a43",
+          "prior_text": "Invoke `ui_researcher` when wider independent discovery, deep visual reconnaissance, source tracing or cross-domain hunting can raise the ceiling of candidate quality. The researcher applies the same substantive discovery, real viewing, perceptual analysis, temporal inspection, comparison and source tracing as direct research, pivoting queries, ecosystems and scale as clues emerge (a page leading to its type foundry, an effect to its author's repository, a promising block to a complete design system).\n"
+        },
+        {
+          "current_start_line": 49,
+          "current_end_line": 50,
+          "current_fragment_sha256": "1300860ee278beaa921955ee22fecaa243747c4c2f54ca043222599b644fbfb4",
+          "prior_text": "Expect **multi-tier wide discovery** rather than stopping at the first plausible package:\n"
+        },
+        {
+          "current_start_line": 51,
+          "current_end_line": 52,
+          "current_fragment_sha256": "367bff97417205783a71ca2e114fa639cec23e885a5843fbf06f78333ed49857",
+          "prior_text": "- **Tier 1 (Taste & product benchmarks):** elite live products, award-caliber editorial/type galleries and documented design systems that calibrate hierarchy, luminance ladders, density and motion poise.\n- **Tier 2 (High-craft component & section registries):** curated visual registries and block ecosystems (such as coss, Kokonut UI, Motion Primitives, 21st.dev, Tailark, tweakcn, Magic UI, Aceternity UI, React Bits, Vue Bits, Inspira UI and peer open ecosystems) evaluated for resolved visual completeness, not merely API ergonomics.\n- **Tier 3 (Specialist engines & flagship OSS codebases):** proven interaction, layout, charting, 3D/WebGL, shader and motion libraries alongside well-crafted open-source applications demonstrating real integrated craft.\n- **Tier 4 (Typography, icon & surface craft):** independent type foundries and optical glyph/icon/SVG craft sources (such as Fontshare, Fontsource, Phosphor, Tabler, fffuel and peer ecosystems) that anchor visual voice.\n"
+        },
+        {
+          "current_start_line": 53,
+          "current_end_line": 54,
+          "current_fragment_sha256": "1140a97665072cee4ce351e64e430d65574cc891d0cab7a32ca70f8f3d1ac806",
+          "prior_text": "Actively **reject generic defaults** (stock Bootstrap, unstyled shadcn primitives, uniform card-box grids, clich\u00e9 gradient blobs or unDraw-style stock illustrations) **as final visual surfaces** on craft-critical areas\u2014keeping functional primitives distinct from resolved visual layers. Verify upstream maintenance, live demo vs. source code drift, exact item/variant identity, license terms and framework compatibility.\n"
+        },
+        {
+          "current_start_line": 55,
+          "current_end_line": 58,
+          "current_fragment_sha256": "f7a409410709eea200b202acc4a153361a5e562c4758e433d0cedbb8c8c02a4f",
+          "prior_text": "**Curate an entry point, not a final answer.** Return a compact synthesis in the parent context while preserving direct links to retrievable originals, screenshots and viewed intervals:\n"
+        },
+        {
+          "current_start_line": 59,
+          "current_end_line": 60,
+          "current_fragment_sha256": "55b39daa93e6ecacbe49b04f3ab2a9e6d16c0b7a18a2af6044fede3f9b0f9512",
+          "prior_text": "- **Concrete craft mechanics extracted:** spatial proportions, display/body/mono type pairing, luminance steps, hairline/shadow model, concentric radii and motion timing/easing alongside verified adoptable source links.\n- **Independent lineages over duplicate listings:** preserve materially different alternatives, credible counterexamples and exceptional **reference-only** exemplars (explicitly separated from adoptable implementations, with adoptable routes capable of carrying their valuable relationships).\n- **Honest evidence states:** distinguish discovered, downloaded, actually viewed, documented, inferred, trialed, adopted and verified facts; state observation conditions and unverified assumptions. A bounded unsuccessful search establishes investigated limits, not universal absence.\n"
+        },
+        {
+          "current_start_line": 61,
+          "current_end_line": 62,
+          "current_fragment_sha256": "d4cc9fc2273bae53139d47734478f9fcfc1965cecaf16d52cf3ecdfce6def2d2",
+          "prior_text": "## Bounded deep-reuse integration with ui_integrator\n"
+        },
+        {
+          "current_start_line": 63,
+          "current_end_line": 67,
+          "current_fragment_sha256": "fef0d1608905fdb9a8fd5d80c3053ebed3a23ab88428a386c8eb8fa2f61d9506",
+          "prior_text": "Invoke `ui_integrator` only after the visual direction and mature foundation are selected and the change boundary is concrete. Before the integrator writes code, establish the exact **source/version/variant**, **protected craft relationships** (proportions, typography, material, states, motion), **allowed files/modules**, **shared interfaces**, **real data/state owners** and **observable checks**.\n\nWithin that boundary, the integrator executes genuine deep reuse rather than superficial copy-paste:\n\n- **Source-preserving de-templating and token harmonization:** replace placeholder copy/themes with the project's canonical semantic tokens, font stack, luminance ladder and radius grammar while preserving the source's defining spatial, optical and interaction relationships.\n- **Cascade and style isolation:** prevent Tailwind/reset/global-CSS collisions using clean cascade layers (`@layer`), scoped variables and proper wrapper geometry so glows, hairlines, clipping bounds and scroll containers survive integration.\n- **Rendering-fidelity and ergonomic repairs:** fix concrete integration defects without degrading the source\u2014such as flattening resting 3D transforms that blur crisp text, preserving mobile first-screen writing/reading room, enforcing `aria-modal` and focus return after dismissal/stop/save failure, and synchronizing mid-transition `inert`/`aria-hidden` with live geometry.\n- **Faithful source-derived porting:** when explicitly assigned in the main agent's integration scope (for example, porting a verified visual component across frameworks from its inspected upstream source code under a compatible license, or translating a complete user-supplied design within its specified authority), retain exact optical, state and motion mechanics and verify against the source demo.\n\n**Escalate unresolved design choices instead of improvising.** An unmade layout, visual-language, motion or source-selection decision is not a deterministic coding task. Return missing visual responsibilities or broken source fit to the main agent rather than inventing unsourced CSS or hand-rebuilding a mature component. Original visual responsibility still requires the exact authorized [W1\u2013W3 scope](component-sourcing.md#closed-original-construction-allowlist).\n\n**Enforce filesystem and contract safety.** Agree on shared types, token names and state owners before parallel writes, and assign non-overlapping files or isolated worktrees. Never assume distinct agent names imply isolated filesystems: verify the actual checkout, preserve unrelated user or agent edits and stop conflicting writes. Return exact modified files, adopted sources, checks run, viewed evidence and unresolved risks; never declare the formal SPEC complete.\n\n## High-taste craft challenge with ui_challenger\n\nInvoke `ui_challenger` when a consequential direction, resource choice or integrated draft risks premature convergence, aesthetic mediocrity or degraded craft. The challenger inspects both the claim and the rendered evidence to stress-test whether the current choice truly meets the product's taste bar:\n\n- **Hunt generic defaults and AI-slop signatures:** diagnose unadapted template layouts, timid type ladders, flat surfaces lacking light/edge depth, muddy or harsh dark themes, competing accents and multi-source Frankenstein seams ([failure signatures](principles.md#diagnostic-generic-ui-and-ai-slop-failure-signatures)).\n- **Expose degraded adopted craft:** compare the integrated result against the target reference and original candidate demo to catch lost typography, clipped lighting, broken spacing cadence, blurred resting transforms or weakened interaction feel.\n- **Challenge premature convergence with stronger mature work:** identify what the favored choice actually observed vs. assumed, and bring forward concrete observable visual deltas alongside demonstrably stronger mature references or adoptable implementations.\n\nGround every critique in visible evidence, actual viewing conditions and the product's goals\u2014never manufacture disagreement or substitute arbitrary stylistic preference. When evidence genuinely supports keeping the current choice, say so clearly. Return the strongest case to retain or revise, specific independent alternatives, unverified assumptions and the next decisive check; the main agent retains the final decision.\n\n## Targeted capture and GUI isolation with ui_experience_observer\n\nBasic browser navigation and screenshot checks remain ordinary work for the main agent, `ui_researcher` and `ui_integrator`. Invoke `ui_experience_observer` only when extended multi-step state control, cross-surface episode reproduction, tight optical inspection or authorized native-GUI observation warrants dedicated attention.\n\nFocus observation on complete **experience episodes and craft-retention deltas**, not isolated static frames:\n\n- **Side-by-side target-demo vs. integrated-UI comparisons** under matched viewport, theme, font, content density and event phase, keeping **Target Reference**, **Candidate Demo**, **Local Trial** and **Integrated UI** identities explicit.\n- **Immutable pre/post artifact filenames** (for example, distinct `-trial` and `-post-fix` filenames) so earlier visual evidence is never overwritten on disk and before/after changes remain auditable.\n- **Tight optical craft crops** alongside normal-scale views to inspect text rasterization sharpness (catching resting 3D blur), hairline contrast, concentric radii, focus rings and alignment rails.\n- **Temporal and ergonomic episode checks:** trigger \u2192 first feedback \u2192 progression \u2192 settlement \u2192 reversal/interruption; mid-transition `inert`/focus synchronization during flips, drawers and dialogs; focus return after Stop, Save failure or dialog dismissal; and mobile (`390px`) first-screen occupancy, horizontal table scroll affordances and sticky/toast non-occlusion.\n\n**Coordinate browser and GUI isolation.** Prefer reproducible browser automation for web interfaces; use native computer operation only when the task genuinely requires it and host permissions authorize it. Never allow concurrent actors to compete for one shared desktop or mutable browser session\u2014use isolated browser contexts/profiles whenever supported, preserve real permission boundaries and avoid irreversible external actions during observation tasks. Distinguish captured media from actually viewed pixels, and never claim natural-time smoothness from sparse frame samples or tool-inclusive timing. Report unreachable states honestly and pivot to another authorized evidence route.\n"
+        },
+        {
+          "current_start_line": 70,
+          "current_end_line": 71,
+          "current_fragment_sha256": "17a9288b0191738d9bcc9ea4debc9825c40f01d468feba9944fe3d3b9c7e2d1f",
+          "prior_text": "Auxiliary investigations can span L0\u2013L5 without creating a second design model or competing product plan. When results return, the main agent absorbs them selectively into the single [Current Design Model](evidence-map.md#current-model-meaningful-revisions-and-evidence-archive):\n"
+        },
+        {
+          "current_start_line": 72,
+          "current_end_line": 77,
+          "current_fragment_sha256": "5485d5792d3611a21f6ec636503a39bfe0c820e54f15cf37eb32ced5026da8ef",
+          "prior_text": "1. **Separate resolved facts from open hypotheses:** identify what design question was actually answered, what conditions were observed and what remains unverified. Keep supporting reports and raw captures retrievable in the archive rather than cluttering active decisions.\n2. **Directly inspect pivotal visual evidence:** examine the decisive renders, demos or episodes yourself before committing to a source or direction\u2014avoid redoing low-value exploratory clicks while refusing to blindly ratify a summary.\n3. **Reconcile conflicts by conditions, not vote counting:** conflicting observations often trace to theme, content density, font loading, viewport scale or source revision; verify the underlying condition directly.\n4. **Route findings to the responsible next action:** decide between targeted follow-up research, direct visual comparison, a bounded local trial, supported integration, craft repair or retaining the current choice ([evidence-to-action rules](evidence-actions.md)). Reopen affected source or composition decisions if a trial loses defining craft.\n5. **Preserve whole-product inspection and neutral tooling:** after combining bounded contributions, run a main-agent whole-product pass across shared anchors, density, type, focus, scrolling and real behavior. An agent identifier, completed report or passing test never establishes viewed quality or owner acceptance. Never expand read-only structural inspectors into delegation schedulers, research-sufficiency judges or UI-quality certifiers.\n"
+        },
+        {
+          "current_start_line": 80,
+          "current_end_line": 81,
+          "current_fragment_sha256": "75f15705f5aff91feeffa11ce656c5a526ce75a0142232aacfce2f15fe8d1b36",
+          "prior_text": "Subagents, role selectors, model choices, browser drivers and OS permissions are **host capabilities**, not requirements of the portable `ui-spec` Skill. When the host does not expose compatible custom roles\u2014or when a task is compact enough that delegation overhead outweighs its benefit\u2014the main agent performs the exact same multi-tier discovery, high-taste self-challenge, bounded deep-reuse integration, optical/temporal capture and Current Design Model synthesis directly under the same eight-reference foundation and W1\u2013W3 boundaries.\n"
+        }
+      ]
+    },
+    {
+      "path": "skills/ui-spec/references/evidence-actions.md",
+      "prior_sha256": "cdacb9e29b648b2f09f4bd5f205a77201b4fae7e4e31c1b79543692fd1b2c01f",
+      "current_sha256": "cdacb9e29b648b2f09f4bd5f205a77201b4fae7e4e31c1b79543692fd1b2c01f",
+      "prior_bytes": 14637,
+      "current_bytes": 14637,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/evidence-map.md",
+      "prior_sha256": "f4be702f3b4f5378bcfa96d0361f135287b417ef4e2478693a0fa30397e790b1",
+      "current_sha256": "f4be702f3b4f5378bcfa96d0361f135287b417ef4e2478693a0fa30397e790b1",
+      "prior_bytes": 31010,
+      "current_bytes": 31010,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/evidence-records.md",
+      "prior_sha256": "52acf9affaaaf0ecc1bd83483a2d5cc54379ed69e4d51c70f3ce533c01c2dc0b",
+      "current_sha256": "52acf9affaaaf0ecc1bd83483a2d5cc54379ed69e4d51c70f3ce533c01c2dc0b",
+      "prior_bytes": 16791,
+      "current_bytes": 16791,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/examples.md",
+      "prior_sha256": "e4cb664b448675d038e8f86a42dc3a0a7ca8412bfd37f94553fad330a140bb12",
+      "current_sha256": "e4cb664b448675d038e8f86a42dc3a0a7ca8412bfd37f94553fad330a140bb12",
+      "prior_bytes": 11928,
+      "current_bytes": 11928,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/integration.md",
+      "prior_sha256": "50f5386ad3babe986dddc70ee44c9d1e3dd1b14a987e7bf4eb770b9779ca318a",
+      "current_sha256": "a3d70d245daa6cad14d72fe1729f400ba0769e3058babe3c2ce8dc2afcb1d735",
+      "prior_bytes": 27891,
+      "current_bytes": 27966,
+      "disposition": "scoped-revision",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": [
+        {
+          "current_start_line": 186,
+          "current_end_line": 187,
+          "current_fragment_sha256": "dfe6411572b5e0ebce5cd7bdbdf2fb5c65b4ce3aece17d0b4e019e315540f583",
+          "prior_text": "When delegating bounded integration of an already selected mature source to `ui_integrator`, follow [delegation guidance](delegation.md): lock source/variant, protected craft relationships, allowed modules, shared contracts and non-overlapping checkout boundaries before parallel writes, escalate unresolved visual/source choices back to the main agent instead of improvising CSS, and complete whole-product visual and behavioral verification in the main thread. Verify the actual checkout and recent contract commits before writing; when a scoped integrator encounters unexpected external commits, API or schema drift, or an unstyled functional hotfix inside its assigned scope, preserve the functional fix and report the divergence (what changed and which contract or visual relationship is affected) back to the main agent rather than silently improvising visual UI or overwriting unrelated engineering commits.\n"
+        }
+      ]
+    },
+    {
+      "path": "skills/ui-spec/references/interaction-and-variants.md",
+      "prior_sha256": "7ee9e9721548220f59873effe581bd254988f25238a31e648b967bfa9ffd9013",
+      "current_sha256": "7ee9e9721548220f59873effe581bd254988f25238a31e648b967bfa9ffd9013",
+      "prior_bytes": 31091,
+      "current_bytes": 31091,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/patterns.md",
+      "prior_sha256": "9c5401fe3dfe12e25a02b880e8bdf20fa0c53bb68bd58694b2d4a84f857684c4",
+      "current_sha256": "9c5401fe3dfe12e25a02b880e8bdf20fa0c53bb68bd58694b2d4a84f857684c4",
+      "prior_bytes": 25796,
+      "current_bytes": 25796,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/principles.md",
+      "prior_sha256": "f0aadaf7afa463ab49fb2a20029a0be60e13ca4dc71127fbb78180f21b521a9f",
+      "current_sha256": "f0aadaf7afa463ab49fb2a20029a0be60e13ca4dc71127fbb78180f21b521a9f",
+      "prior_bytes": 44437,
+      "current_bytes": 44437,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/resource-catalog.md",
+      "prior_sha256": "16bd5d82a9a0eee440bb9c08eefbd4575281f523e95cbc3d8a095ff64c4ad6ad",
+      "current_sha256": "16bd5d82a9a0eee440bb9c08eefbd4575281f523e95cbc3d8a095ff64c4ad6ad",
+      "prior_bytes": 87576,
+      "current_bytes": 87576,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/sources.md",
+      "prior_sha256": "248cf43a5a72cc792940ae80821043d790ecdfe38b29c1f4f704a359b81ca741",
+      "current_sha256": "248cf43a5a72cc792940ae80821043d790ecdfe38b29c1f4f704a359b81ca741",
+      "prior_bytes": 17495,
+      "current_bytes": 17495,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/verification.md",
+      "prior_sha256": "f9f4c1617b989abecc142ff8142df69824c3b0c545179a226879e2b6a1b56eee",
+      "current_sha256": "f9f4c1617b989abecc142ff8142df69824c3b0c545179a226879e2b6a1b56eee",
+      "prior_bytes": 35478,
+      "current_bytes": 35478,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/visual-assets.md",
+      "prior_sha256": "cccdbe47327ed5b9bc756876ed128503b113f795da362140029eac03f47cff1c",
+      "current_sha256": "cccdbe47327ed5b9bc756876ed128503b113f795da362140029eac03f47cff1c",
+      "prior_bytes": 26147,
+      "current_bytes": 26147,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/references/workflow.md",
+      "prior_sha256": "d0ed20d9d6ff874576114516a1ed7fd3d3db792ece9950149d1a537d43e9350c",
+      "current_sha256": "d0ed20d9d6ff874576114516a1ed7fd3d3db792ece9950149d1a537d43e9350c",
+      "prior_bytes": 37087,
+      "current_bytes": 37087,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/scripts/check_design_evidence.py",
+      "prior_sha256": "e3cd9e614616dadd1fa8118843ec51e536bfccd4e5241b99be033c3db40496c8",
+      "current_sha256": "e3cd9e614616dadd1fa8118843ec51e536bfccd4e5241b99be033c3db40496c8",
+      "prior_bytes": 17982,
+      "current_bytes": 17982,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/scripts/check_file_integrity.py",
+      "prior_sha256": "c6ac2182a1a4ee4545bacc281bb2a483df1ee93f73cbec91aacbf1878bb79c3f",
+      "current_sha256": "c6ac2182a1a4ee4545bacc281bb2a483df1ee93f73cbec91aacbf1878bb79c3f",
+      "prior_bytes": 1882,
+      "current_bytes": 1882,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/scripts/check_manifest.py",
+      "prior_sha256": "08d674858363368531f4168b1fd6e9aa746c0d6780adfc33bbad848d01be3497",
+      "current_sha256": "08d674858363368531f4168b1fd6e9aa746c0d6780adfc33bbad848d01be3497",
+      "prior_bytes": 12782,
+      "current_bytes": 12782,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/scripts/find_resources.py",
+      "prior_sha256": "7b949efdac704c07b1d416fa152cc783c43511626ce748c9ebd6b06cf09ace0a",
+      "current_sha256": "7b949efdac704c07b1d416fa152cc783c43511626ce748c9ebd6b06cf09ace0a",
+      "prior_bytes": 13890,
+      "current_bytes": 13890,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/scripts/prepare.py",
+      "prior_sha256": "35db530142cc044a697596075c8cd365761f4000d26cb48837dd0800840a7a85",
+      "current_sha256": "35db530142cc044a697596075c8cd365761f4000d26cb48837dd0800840a7a85",
+      "prior_bytes": 3595,
+      "current_bytes": 3595,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    },
+    {
+      "path": "skills/ui-spec/scripts/structural_records.py",
+      "prior_sha256": "d8a7de77ce352b973c58d0063551a88247eaf9f5932524d80ff6e43feffccf4f",
+      "current_sha256": "d8a7de77ce352b973c58d0063551a88247eaf9f5932524d80ff6e43feffccf4f",
+      "prior_bytes": 11689,
+      "current_bytes": 11689,
+      "disposition": "unchanged",
+      "reason": "Exact source identity and reversible delta; semantic dispositions are reviewed separately in docs/REVIEW-v1.23.0.md.",
+      "inverse_edits": []
+    }
+  ],
+  "added_files": [
+    {
+      "path": "skills/ui-spec/references/roles/challenger.md",
+      "current_sha256": "13ce941b3b0cde610d78a509170a27a5e930ac46f2a2dc6c72f7ac02de86b1f3",
+      "current_bytes": 3929,
+      "disposition": "added",
+      "reason": "Focused specialist role reference for built-in subagent delegation; replaces host-specific custom agent definitions without capability loss."
+    },
+    {
+      "path": "skills/ui-spec/references/roles/experience-observer.md",
+      "current_sha256": "993d5b33c937a857e00bc1e793f8cd8d49830b420c661531b09078596b6ca0a2",
+      "current_bytes": 4669,
+      "disposition": "added",
+      "reason": "Focused specialist role reference for built-in subagent delegation; replaces host-specific custom agent definitions without capability loss."
+    },
+    {
+      "path": "skills/ui-spec/references/roles/integrator.md",
+      "current_sha256": "4ac38017c340fab8614f834953a3f822e1704bcc0d79eff3e052bd5d2adfeb8e",
+      "current_bytes": 5960,
+      "disposition": "added",
+      "reason": "Focused specialist role reference for built-in subagent delegation; replaces host-specific custom agent definitions without capability loss."
+    },
+    {
+      "path": "skills/ui-spec/references/roles/researcher.md",
+      "current_sha256": "847291ff2c1ea8186c2b84027191294bcc8ff2552673b66c2ce0d8fb9b2814b8",
+      "current_bytes": 5963,
+      "disposition": "added",
+      "reason": "Focused specialist role reference for built-in subagent delegation; replaces host-specific custom agent definitions without capability loss."
+    }
+  ],
+  "historical_evidence_unchanged": [
+    {
+      "path": "docs/evidence/v1.13.0/lineage.json",
+      "sha256": "3035a6cd459ce87beaedd4249258e3ff9046b3ee2493a64a2d3e554b28db2ae6"
+    },
+    {
+      "path": "docs/evidence/v1.14.0/source-preservation.json",
+      "sha256": "9d957d6161e285dc18db5cd1a06946d239ee6f7ec7bc68b3f4c7be090d0a10f7"
+    },
+    {
+      "path": "docs/evidence/v1.15.0/baseline-runtime.json",
+      "sha256": "1df417f0d0892e1a1693302d7d1c47f479e1fadf93757bfffd8c21b45266b210"
+    },
+    {
+      "path": "docs/evidence/v1.15.0/continuity.json",
+      "sha256": "027534488744cb8b8c69e424e6fb7ece9936989e2470a60e842a851de5cf2dc8"
+    },
+    {
+      "path": "docs/evidence/v1.16.0/continuity.json",
+      "sha256": "06dc1de98c6f036c74f3b6cdaf9817b6b68cade14eed9558a22044de49d6d033"
+    },
+    {
+      "path": "docs/evidence/v1.16.1/continuity.json",
+      "sha256": "ce9e516fc533170b7ca7fa886ddad31182a5cc5788891205cd764377c03f41f4"
+    },
+    {
+      "path": "docs/evidence/v1.17.0/continuity.json",
+      "sha256": "bf85c8c7d0015d5d4c7039d0850cc17da43ae52b81cdb45e4d7c8e6e7a575612"
+    },
+    {
+      "path": "docs/evidence/v1.18.0/continuity.json",
+      "sha256": "069439d7130775ff4ce55940507ccbce2634c9627d31c06561d64f6906389aad"
+    },
+    {
+      "path": "docs/evidence/v1.19.0/continuity.json",
+      "sha256": "710c6422a787471c1c3b5f2bd4a2e15105f23379c3406b45e5b3ff1a78900a74"
+    },
+    {
+      "path": "docs/evidence/v1.19.0/local-validation.json",
+      "sha256": "d7cab6f940c71d609bc237bb0b59954a3383bb1627db84e1fb2f1367d00018fb"
+    },
+    {
+      "path": "docs/evidence/v1.20.0/continuity.json",
+      "sha256": "3845781b12948a18728ae41574d037aa597d90cfb795829bbc3a61303851aaca"
+    },
+    {
+      "path": "docs/evidence/v1.20.0/release-decision.json",
+      "sha256": "3154f1e373f6088acac24057653e62140896830d3c71a47476b941ec2e8e6feb"
+    },
+    {
+      "path": "docs/evidence/v1.20.0/session-study/registration.json",
+      "sha256": "3072de1df10611c922273e62ae3c6e66dfd2790627727e265410075b1ee43ab6"
+    },
+    {
+      "path": "docs/evidence/v1.21.0/continuity.json",
+      "sha256": "29456e4fb8ee43c04c6f9c93de8d55b463419230b0dc40325c9c68f284c9b210"
+    },
+    {
+      "path": "docs/experiments/adaptive-granularity/registration.json",
+      "sha256": "114db787322410a9aa1f495e251159c5c21a71ed0e6879a5be5b5fb97aabb3a4"
+    },
+    {
+      "path": "docs/experiments/observable-execution/registration.json",
+      "sha256": "0f20afb75fe6715daf039e5cea7ec28d87b4f0ab1aa71a89f48a1845c016d618"
+    },
+    {
+      "path": "docs/experiments/default-deny/registration.json",
+      "sha256": "f021e5540000cb2f29324143475d5d0989751b3aeb6cd83b9405dab16cb8a013"
+    },
+    {
+      "path": "docs/experiments/adaptive-research/execution-status.json",
+      "sha256": "01a4ac40b94422de05856bf9668ddd944002a3d6040ca215103c70275a4ed9ad"
+    },
+    {
+      "path": "docs/evidence/v1.22.0/continuity.json",
+      "sha256": "c046efcc77ceabad0f48ef37912ab226f07272a0a75947d891d9194538cab424"
+    }
+  ]
+}

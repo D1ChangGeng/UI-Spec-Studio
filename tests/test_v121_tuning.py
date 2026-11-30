@@ -18,7 +18,7 @@ try:
 except ModuleNotFoundError:
     tomllib = None
 
-from source_continuity import runtime_v120
+from source_continuity import runtime_v120, runtime_v121
 from test_tools import ROOT, load, package, validator
 
 finder = load("find_resources_v121", ROOT / "skills/ui-spec/scripts/find_resources.py")
@@ -44,7 +44,7 @@ class V121ContinuityTests(unittest.TestCase):
         added = [row["path"] for row in ledger["added_files"]]
         self.assertEqual(added, ["skills/ui-spec/references/delegation.md"])
         for row in ledger["added_files"]:
-            actual = (ROOT / row["path"]).read_bytes()
+            actual = runtime_v121(ROOT, row["path"])
             self.assertEqual(hashlib.sha256(actual).hexdigest(), row["current_sha256"])
             self.assertEqual(len(actual), row["current_bytes"])
 
@@ -175,18 +175,20 @@ class V121CatalogAndLookupTests(unittest.TestCase):
 
 
 class V121SkillConsolidationAndGuidanceTests(unittest.TestCase):
-    def test_portable_skill_has_38_files_and_delegation_in_zip(self):
+    def test_portable_skill_has_42_files_and_delegation_in_zip(self):
         portable = [
             p for p in (ROOT / "skills/ui-spec").rglob("*")
             if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
         ]
-        self.assertEqual(len(portable), 38)
+        self.assertEqual(len(portable), 42)
         with tempfile.TemporaryDirectory() as td:
             outputs = package.build(ROOT, Path(td), include_evidence=False)
             with zipfile.ZipFile(outputs[1]) as archive:
                 names = set(archive.namelist())
-                self.assertEqual(len(names), 38)
+                self.assertEqual(len(names), 42)
                 self.assertIn("ui-spec/references/delegation.md", names)
+                for role in ("researcher", "integrator", "challenger", "experience-observer"):
+                    self.assertIn(f"ui-spec/references/roles/{role}.md", names)
                 self.assertFalse(any("__pycache__" in n or n.endswith(".pyc") for n in names))
 
     def test_all_local_links_and_anchors_in_skill_resolve(self):
@@ -249,32 +251,21 @@ class V121SkillConsolidationAndGuidanceTests(unittest.TestCase):
         for leaked in ("three-arm", "blind cohort", "preregistration"):
             self.assertNotIn(leaked, verification.casefold())
 
-        delegation = (ROOT / "skills/ui-spec/references/delegation.md").read_text(encoding="utf-8")
-        self.assertIn("as final visual surfaces", delegation)
-        self.assertIn("inspected upstream source code", delegation)
+        researcher = (ROOT / "skills/ui-spec/references/roles/researcher.md").read_text(encoding="utf-8")
+        integrator = (ROOT / "skills/ui-spec/references/roles/integrator.md").read_text(encoding="utf-8")
+        self.assertIn("as final visual surfaces", researcher)
+        self.assertIn("inspected upstream source code", integrator)
 
 
-class V121CodexAdapterTests(unittest.TestCase):
-    def test_codex_manifest_hashes_and_unconditional_eight_reference_contract(self):
-        codex_dir = ROOT / "integrations/codex"
-        manifest = json.loads((codex_dir / "manifest.json").read_text(encoding="utf-8"))
-        self.assertRegex(manifest["version"], r"^1\.(?:21|22)\.\d+$")
-        self.assertEqual(
-            set(manifest["roles"].keys()),
-            {"ui_researcher", "ui_integrator", "ui_challenger", "ui_experience_observer"},
-        )
-        for role_name, meta in manifest["roles"].items():
-            role_path = codex_dir / meta["path"]
-            raw = role_path.read_bytes()
-            self.assertEqual(hashlib.sha256(raw).hexdigest(), meta["sha256"], role_name)
-            decoded = raw.decode("utf-8")
-            instructions = tomllib.loads(decoded)["developer_instructions"] if tomllib is not None else decoded
-            lower = instructions.casefold()
-            self.assertTrue(
-                "all eight common references" in lower or "full eight-reference foundation" in lower,
-                role_name,
-            )
-            self.assertIn("delegation.md", instructions, role_name)
+class V121RoleFoundationParityTests(unittest.TestCase):
+    def test_all_four_portable_roles_preserve_unconditional_eight_reference_contract(self):
+        roles_dir = ROOT / "skills/ui-spec/references/roles"
+        for role_name in ("researcher", "integrator", "challenger", "experience-observer"):
+            text = (roles_dir / f"{role_name}.md").read_text(encoding="utf-8")
+            lower = text.casefold()
+            with self.subTest(role=role_name):
+                self.assertIn("all eight common references in full", lower)
+                self.assertIn("../delegation.md", text)
 
 
 if __name__ == "__main__":

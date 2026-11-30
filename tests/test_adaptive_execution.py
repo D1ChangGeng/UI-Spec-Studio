@@ -37,7 +37,13 @@ class StudyMechanicsTests(unittest.TestCase):
         self.row={'id':'T1-C-r1','task':'T1','condition':'C','main_model':'test-model','subagent_model':'test-model',
                   'main_effort':'high','subagent_effort':'medium','timeout_seconds':10,'max_subagents':2}
         self.plan.write_text(json.dumps({'cells':[self.row]}))
-    def prepare(self):return runner.prepare(baseline_skill=self.base,candidate_skill=self.candidate,starters=self.starters,plan=self.plan,output=self.out,roles=ROOT/'integrations/codex/agents')
+        self.roles=self.r/'roles';self.roles.mkdir()
+        for role in ('ui_researcher','ui_integrator','ui_challenger','ui_experience_observer'):
+            (self.roles/f'{role}.toml').write_text(
+                f'name = "{role}"\ndescription = "Mechanical fixture role"\ndeveloper_instructions = "Mechanical fixture only."\n',
+                encoding='utf-8',
+            )
+    def prepare(self):return runner.prepare(baseline_skill=self.base,candidate_skill=self.candidate,starters=self.starters,plan=self.plan,output=self.out,roles=self.roles)
     def test_freeze_records_exact_inputs(self):
         result=self.prepare();cell=result['cells'][0];w=self.out/'cells/T1-C-r1/workspace'
         self.assertEqual(runner.describe(runner.public_files_including_methods(w)),cell['workspace_files'])

@@ -350,4 +350,35 @@ through `docs/evidence/v1.22.0/continuity.json`, synchronized Codex `1.22.0`
 specialist SHA-256 digests, and strict separation between local deterministic/fixture
 checks and unexecuted independent Agent comparisons or Chromium browser runs.
 
+## Version 1.23: unified built-in subagent delegation and Antigravity .agents alignment
+
+Unify distribution and multi-agent collaboration across Codex, Claude Code, Cursor,
+OpenCode and Antigravity around one pure portable Skill (42 files: 35 unchanged from
+`v1.22.0`, 3 updated in `SKILL.md` / `references/delegation.md` / `references/integration.md`,
+and 4 added focused specialist playbooks under `skills/ui-spec/references/roles/`).
+Keep all eight common references, all six Python helpers, all four JSON assets, all
+seven Markdown templates and `references/resource-catalog.md` 100% byte-identical to
+`v1.22.0`, and retain unconditional full reading of all eight common references for
+both the main agent and every delegated built-in subagent.
+
+Frame delegation naturally and host-neutrally in `references/delegation.md` (main-agent
+orchestration) and `references/roles/{researcher,integrator,challenger,experience-observer}.md`
+(second-person worker playbooks) so the main agent delegates through the host's existing
+built-in subagents reading Skill files directly from disk—never registering or dynamically
+defining custom agent types, avoiding host custom-agent quota multipliers and multi-adapter
+maintenance drift while preserving direct single-agent equivalence.
+
+Retire `integrations/codex/` and `ui-spec-codex-*.zip` completely; keep the unified
+`ui-spec-studio` CLI pure Node.js 20+ with zero Python or child-process dependencies.
+Align Antigravity to `.agents/skills/ui-spec` (project) and `~/.agents/skills/ui-spec`
+(`--global`), automatically detecting and removing legacy `~/.gemini/config/skills/ui-spec`
+shadow copies on global install/uninstall (previewed in `--dry-run`, guarded against
+linked ancestors), and provide pure-Node receipt-verified safe cleanup of legacy
+managed Codex custom roles (preserving user edits and unrelated `config.toml` settings
+byte-for-byte). Maintain 10-hop inverse continuity through
+`docs/evidence/v1.23.0/continuity.json` with all 19 frozen historical evidence digests
+intact, and keep local deterministic verification strictly separate from live host
+session trials and post-merge public release readback.
+
+
 

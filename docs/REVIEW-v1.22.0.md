@@ -18,7 +18,7 @@ independent Agent comparisons or Chromium browser runs.
 All operative long-term loop instructions live inside the portable 38-file
 [Skill bundle](../skills/ui-spec/SKILL.md) (15 updated Markdown files, 23
 unchanged files) plus synchronized host-adapter alignment in
-[integrations/codex/manifest.json](../integrations/codex/manifest.json). None of
+`integrations/codex/manifest.json` (retired in `v1.23.0`). None of
 the runtime rules depend on maintainer-only documentation.
 
 | Long-term loop goal | Responsible installed guidance (`skills/ui-spec/`) | Optional Codex specialist alignment (`integrations/codex/`) |
@@ -68,7 +68,7 @@ including all `v1.21.0` wide-discovery, deep-reuse and taste-calibration rules).
 - **All 11 tracked restoration sites (`H01`–`H11`)** in [docs/evidence/v1.13.0/lineage.json](evidence/v1.13.0/lineage.json) remain intact at their exact section headings and heading levels (`H01` in `analysis.md`; `H02`–`H04` in `principles.md`; `H05`–`H06` in `workflow.md`; `H07`–`H09` in `component-sourcing.md`; `H10` in `interaction-and-variants.md`; `H11` in `verification.md`), with all 33 `required_details` substrings verified inside each heading's scope by `tests/test_content_integrity.py`.
 - **v1.15 four-responsibility boundary and 12-file `v1.21.0` byte lock**: All six installed Python helpers (`prepare.py`, `structural_records.py`, `check_manifest.py`, `check_design_evidence.py`, `check_file_integrity.py`, `find_resources.py`), all four installed JSON assets (`design-coverage-categories.json`, `resource-catalog.json`, `assets/templates/manifest.json`, `assets/templates/design-evidence.json`), `references/delegation.md` and `references/resource-catalog.md` remain **100% byte-identical** to `v1.21.0` (`disposition: "unchanged"`, `inverse_edits: []`). Structural inspectors emit zero aggregate `ok`/`PASS`/`satisfied`/`ready`/`complete`/`stale`/`veto` keys.
 - **Exact 23 unchanged portable skill files**: `LICENSE` (1), all `scripts/*.py` (6), all `assets/**/*.json` (4), `assets/templates/*.md` (`asset-record.md`, `content-decisions.md`, `resource-adoption.md`, 3), and `references/*.md` (`asset-sources.md`, `content-design.md`, `content-sources.md`, `delegation.md`, `examples.md`, `patterns.md`, `resource-catalog.md`, `sources.md`, `visual-assets.md`, 9).
-- **Codex `1.22.0` alignment**: All four specialist role prompts in [integrations/codex/manifest.json](../integrations/codex/manifest.json) retain their exact 3-key TOML schema (`name`, `description`, `developer_instructions`), unconditional eight-common-reference reading, `references/delegation.md` citation, `main agent` ownership boundary and recomputed 64-hex SHA-256 digests, while appending concise long-term continuation, brownfield drift, migration-seam and debt-audit guidance.
+- **Codex `1.22.0` alignment**: All four specialist role prompts in `integrations/codex/manifest.json` retain their exact 3-key TOML schema (`name`, `description`, `developer_instructions`), unconditional eight-common-reference reading, `references/delegation.md` citation, `main agent` ownership boundary and recomputed 64-hex SHA-256 digests, while appending concise long-term continuation, brownfield drift, migration-seam and debt-audit guidance.
 
 ## Exact `v1.22.0/continuity.json` accounting
 

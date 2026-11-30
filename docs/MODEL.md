@@ -1,6 +1,6 @@
 # 理解模型：低指导成本的设计与工程交付
 
-本文是 UI Spec Studio 1.22 的维护者设计依据。Agent 运行时以 `SKILL.md` 和其参考文件为工作指令；本文解释这些文件为何这样组织。
+本文是 UI Spec Studio 1.23 的维护者设计依据。Agent 运行时以 `SKILL.md` 和其参考文件为工作指令；本文解释这些文件为何这样组织。
 
 ## 1. 产品目标
 
@@ -267,3 +267,13 @@ Agent 内部专业工作形成实际证据，当前有效设计模型维护相�
 5. **`O(active product)` 有限体量收敛与四类债务防蒸发**：`Current Design Model` 的阅读成本必须与“当前活跃产品加未结义务”成正比，而非随历史轮次无限膨胀。按信噪比与状态过时触发收敛（而非按固定轮次、行数或字节上限），把已关闭增量的落选候选比较、阶段性试装偏差与已退役页面细节提炼为简洁的 `Meaningful Revisions`，保留原始截图与日志在按需查阅的冷 `Evidence Archive`。同时严格执行**债务防蒸发不变量**，在既有设计决策与 SPEC 记录中显式追踪四类未结义务：**视觉与工艺债（Visual & Craft Debt）**、**临时探针与迁移桥接债（Provisional Probe & Migration Bridge Debt）**、**接线与契约债（Integration & Contract Debt）**、**验证范围债（Verification Scope Debt）**。记录收敛、SPEC 拆并重划或新开编号都不得静默丢弃未结义务——必须以实测证据验证关闭、绑定重开触发条件转交责任对象，或在修订记录中以明确产品原因退役。
 
 以上五项机制全部落位于现有 38 文件便携 Skill（15 份受审 Markdown 文档与 23 份逐字节不变文件），并与 4 个可选 Codex 角色说明保持同步；全部结构检查器继续只读、无聚合 `ok/PASS/veto` 字段且逐字节冻结；源血统审查与确定性检查边界见 [v1.22.0 审查记录](REVIEW-v1.22.0.md)。
+
+## 29. 跨宿主统一内置子 Agent 委派与纯 Skill 分发
+
+多宿主协作的核心价值在于干净的独立上下文、并行探索与无锚定批判，而不在于维护一套绑定特定宿主的自定义子 Agent 文件。实践表明，宿主侧的自定义 Agent 定义不仅带来跨工具配置分支、多套文本同步漂移和额外运行时依赖，而且在部分宿主还会触发显著高于基线的自定义 Agent 额度倍率；相比之下，各宿主既有的内置/通用子 Agent 天然复用原生工具集、沙箱边界与标准计费基线。
+
+为此，1.23 在保持全部八份通用参考、六个只读辅助脚本、四份 JSON 资产与七份模板逐字节不变的前提下，将委派架构彻底统一回单一便携 Skill（42 个文件）：
+
+1. **按阅读对象拆分编排与执行文档**：`references/delegation.md` 聚焦主 Agent 的编排判断——用自然、宿主中立的因果逻辑说明何时委派、为何调用宿主内置子 Agent 而不定义自定义子 Agent、如何按任务能力类别匹配内置角色以及如何向干净上下文的子 Agent 传递已安装 Skill 路径与核心问题；四份独立角色参考（`references/roles/{researcher,integrator,challenger,experience-observer}.md`）以直接面向被委派内置子 Agent 的第二人称视角写作，既避免无关角色污染上下文，又保持主 Agent 与全部被委派子 Agent 一律完整阅读八份通用参考的专业基线。
+2. **全宿主纯 Skill 统一安装与零 Python 依赖**：彻底退役 `integrations/codex/` 适配器与 `ui-spec-codex-*.zip`，统一安装器 `ui-spec-studio` 回归纯 Node.js 20+ 无子进程分发。Antigravity 项目级与全局级同步对齐 `.agents/skills/ui-spec`（与 `~/.agents/skills/ui-spec`），并在全局安装/卸载时自动清理更高优先级的旧版 `~/.gemini/config/skills/ui-spec` 防遮蔽目录；针对老版本 Codex 安装，提供纯 Node 的收据核验安全清理，仅移除未改动的旧托管角色与 `config.toml` 注册块并逐字节保留用户配置。完整内容完整性审定与 10 跳逆向连续性账本见 [v1.23.0 审查记录](REVIEW-v1.23.0.md)。
+

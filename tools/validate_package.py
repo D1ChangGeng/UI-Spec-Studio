@@ -60,6 +60,13 @@ REQUIRED += ["skills/ui-spec/references/delegation.md",
 REQUIRED += ["docs/REVIEW-v1.22.0.md",
              "docs/evidence/v1.22.0/continuity.json",
              "tests/test_sustainable_loop_release.py"]
+REQUIRED += ["skills/ui-spec/references/roles/researcher.md",
+             "skills/ui-spec/references/roles/integrator.md",
+             "skills/ui-spec/references/roles/challenger.md",
+             "skills/ui-spec/references/roles/experience-observer.md",
+             "docs/REVIEW-v1.23.0.md",
+             "docs/evidence/v1.23.0/continuity.json",
+             "tests/test_unified_delegation_release.py"]
 IGNORED = {".git", "dist", "node_modules", "__pycache__", ".pytest_cache"}
 
 

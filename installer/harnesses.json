@@ -4,10 +4,6 @@
     "codex": {
       "project_skill_dir": ".agents/skills/ui-spec",
       "user_skill_dir": ".agents/skills/ui-spec",
-      "adapter": {
-        "runtime": "python",
-        "entry": "adapters/codex/install.py"
-      },
       "user_base": "home"
     },
     "claude-code": {
@@ -29,8 +25,9 @@
     },
     "antigravity": {
       "project_skill_dir": ".agents/skills/ui-spec",
-      "user_skill_dir": ".gemini/config/skills/ui-spec",
-      "user_base": "home"
+      "user_skill_dir": ".agents/skills/ui-spec",
+      "user_base": "home",
+      "legacy_user_shadow_dir": ".gemini/config/skills/ui-spec"
     }
   }
 }
