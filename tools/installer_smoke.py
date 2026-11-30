@@ -44,10 +44,10 @@ def run() -> dict[str, object]:
         package = base / 'unpacked/package'
         cli = package / 'bin/ui-spec.mjs'
         manifest = json.loads((package / 'payload/manifest.json').read_text())
-        if set(manifest['files']) != set('skill/' + name for name in expected) | {
-            p.relative_to(package / 'payload').as_posix() for p in (package / 'payload/adapters').rglob('*') if p.is_file()
-        }:
-            raise AssertionError('Unexpected payload inventory')
+        if set(manifest['files']) != set('skill/' + name for name in expected):
+            raise AssertionError('Unexpected payload inventory (expected pure Skill only)')
+        if (package / 'payload/adapters').exists():
+            raise AssertionError('Retired custom-agent adapters must not be bundled')
         command(['node', str(cli), '--help'], base)
         version = json.loads((package / 'package.json').read_text())['version']
         pkg = json.loads((package / 'package.json').read_text())
@@ -94,6 +94,8 @@ def run() -> dict[str, object]:
                          for p in target.rglob('*') if p.is_file() and p.name != '.ui-spec-install.json'}
             if installed != expected:
                 raise AssertionError(f'{agent} installed wrong files')
+            if agent == 'codex' and (project / '.codex/agents').exists():
+                raise AssertionError('Codex install must not create custom .codex/agents/ files')
             entry = target / 'SKILL.md'
             original = entry.read_bytes()
             entry.write_bytes(original + b'\nlocally modified')
@@ -107,23 +109,77 @@ def run() -> dict[str, object]:
             if agent == 'codex':
                 if config.read_text(encoding='utf-8') != 'model = "existing-user-setting"\n':
                     raise AssertionError('Codex user configuration was not preserved')
-                # An independent native adapter registration is not owned by an
-                # absent unified Skill receipt; do not delete it on uninstall.
-                native = package / 'payload/adapters/codex/install.py'
-                command([sys.executable, str(native), 'install', '--project', str(project)], project)
-                native_role = project / '.codex/agents/ui_researcher.toml'
-                if not native_role.is_file():
-                    raise AssertionError('Independent native Codex adapter fixture did not install')
+                # Verify pure-Node safe cleanup of legacy managed Codex custom roles:
+                # unmodified owned roles + managed config block are removed, modified owned role
+                # and user settings are preserved byte-for-byte, unmanaged files stay untouched.
+                codex_dir = project / '.codex'
+                agents_dir = codex_dir / 'agents'
+                agents_dir.mkdir(parents=True, exist_ok=True)
+                unmod_role = b'name = "ui_researcher"\ndescription = "legacy"\n'
+                mod_role_orig = b'name = "ui_integrator"\ndescription = "legacy"\n'
+                mod_role_edited = b'name = "ui_integrator"\ndescription = "user-edited"\n'
+                (agents_dir / 'ui_researcher.toml').write_bytes(unmod_role)
+                (agents_dir / 'ui_integrator.toml').write_bytes(mod_role_edited)
+                (agents_dir / 'personal.toml').write_text('name = "personal"\n', encoding='utf-8')
+                managed_block = (
+                    '\n# >>> UI Spec Studio managed role registrations >>>\n'
+                    '[agents.ui_researcher]\ndescription = "legacy"\nconfig_file = "agents/ui_researcher.toml"\n'
+                    '# <<< UI Spec Studio managed role registrations <<<\n'
+                )
+                config.write_text('model = "existing-user-setting"\n' + managed_block, encoding='utf-8')
+                receipt_path = codex_dir / 'ui-spec-studio/installation.json'
+                receipt_path.parent.mkdir(parents=True, exist_ok=True)
+                receipt_path.write_text(json.dumps({
+                    'schema_version': 1,
+                    'version': '1.22.0',
+                    'files': {
+                        'agents/ui_researcher.toml': {'sha256': hashlib.sha256(unmod_role).hexdigest()},
+                        'agents/ui_integrator.toml': {'sha256': hashlib.sha256(mod_role_orig).hexdigest()},
+                    },
+                    'registration': {
+                        'block': managed_block,
+                        'sha256': hashlib.sha256(managed_block.encode('utf-8')).hexdigest(),
+                        'created_file': False,
+                    },
+                }), encoding='utf-8')
+                dry_codex = json.loads(command(prefix + ['install', *flags, '--dry-run'], project).stdout)
+                if 'agents/ui_researcher.toml' not in dry_codex.get('legacy_codex_cleanup', {}).get('removable', []):
+                    raise AssertionError('Codex dry-run did not preview removable legacy role')
+                if not (agents_dir / 'ui_researcher.toml').is_file():
+                    raise AssertionError('Codex dry-run mutated legacy roles')
+                cleaned = json.loads(command(prefix + ['install', *flags], project).stdout)
+                cleanup_info = cleaned.get('legacy_codex_cleanup', {})
+                if (agents_dir / 'ui_researcher.toml').exists():
+                    raise AssertionError('Unmodified legacy Codex role was not cleaned')
+                if (agents_dir / 'ui_integrator.toml').read_bytes() != mod_role_edited:
+                    raise AssertionError('User-modified legacy Codex role was not preserved')
+                if (agents_dir / 'personal.toml').read_text(encoding='utf-8') != 'name = "personal"\n':
+                    raise AssertionError('Unmanaged personal Codex role was touched')
+                if config.read_text(encoding='utf-8') != 'model = "existing-user-setting"\n':
+                    raise AssertionError('Legacy Codex config cleanup altered user settings')
+                if 'config.toml' not in cleanup_info.get('removed', []) or not any(
+                    r['path'] == 'agents/ui_integrator.toml' for r in cleanup_info.get('retained', [])
+                ):
+                    raise AssertionError('Legacy Codex cleanup report incomplete: ' + json.dumps(cleanup_info))
                 command(prefix + ['uninstall', *flags], project)
-                if not native_role.is_file():
-                    raise AssertionError('An unowned standalone Codex registration was removed')
-                command([sys.executable, str(native), 'uninstall', '--project', str(project)], project)
             if agent == 'antigravity':
-                # Verify Antigravity global scope (~/.gemini/config/skills/ui-spec) in an isolated home.
+                # Verify Antigravity global scope (~/.agents/skills/ui-spec) and legacy ~/.gemini shadow cleanup.
                 fake_home = base / 'antigravity-home'
                 fake_home.mkdir()
                 ag_env = dict(os.environ, HOME=str(fake_home), USERPROFILE=str(fake_home))
-                ag_global = fake_home / '.gemini/config/skills/ui-spec'
+                ag_global = fake_home / '.agents/skills/ui-spec'
+                legacy_shadow = fake_home / '.gemini/config/skills/ui-spec'
+                legacy_shadow.mkdir(parents=True)
+                (legacy_shadow / 'SKILL.md').write_text('---\nname: ui-spec\n---\n# edited legacy shadow\n', encoding='utf-8')
+                dry_ag = subprocess.run(
+                    prefix + ['install', '--agent', 'antigravity', '--global', '--dry-run'],
+                    cwd=project, env=ag_env, text=True, encoding='utf-8', capture_output=True, timeout=90,
+                )
+                if dry_ag.returncode != 0:
+                    raise AssertionError(f'Antigravity global dry-run failed:\n{dry_ag.stdout}\n{dry_ag.stderr}')
+                dry_payload = json.loads(dry_ag.stdout)
+                if dry_payload.get('legacy_shadow_cleanup', {}).get('path') != str(legacy_shadow) or not legacy_shadow.exists():
+                    raise AssertionError('Antigravity dry-run failed to preview or preserve legacy shadow copy')
                 for sub_args in (
                     ['install', '--agent', 'antigravity', '--global'],
                     ['status', '--agent', 'antigravity', '--global'],
@@ -135,12 +191,26 @@ def run() -> dict[str, object]:
                     )
                     if proc.returncode != 0:
                         raise AssertionError(f'Antigravity global {sub_args[0]} failed:\n{proc.stdout}\n{proc.stderr}')
+                    parsed = json.loads(proc.stdout)
+                    if sub_args[0] == 'install':
+                        if parsed.get('legacy_shadow_removed') != str(legacy_shadow) or legacy_shadow.exists():
+                            raise AssertionError('Antigravity global install did not remove legacy ~/.gemini shadow copy')
                     if sub_args[0] == 'status':
-                        st = json.loads(proc.stdout)
-                        if st['status'] != 'current' or st['skill_files'] != len(expected) or not (ag_global / 'SKILL.md').is_file():
-                            raise AssertionError('Antigravity global install did not populate ~/.gemini/config/skills/ui-spec')
+                        if parsed['status'] != 'current' or parsed['skill_files'] != len(expected) or not (ag_global / 'SKILL.md').is_file():
+                            raise AssertionError('Antigravity global install did not populate ~/.agents/skills/ui-spec')
+                        if 'legacy_shadow_path' in parsed:
+                            raise AssertionError('Removed shadow path still reported in status')
                 if ag_global.exists():
                     raise AssertionError('Antigravity global uninstall left Skill files behind')
+                # Verify status reports legacy_shadow_path when a shadow copy reappears.
+                legacy_shadow.mkdir(parents=True)
+                (legacy_shadow / 'SKILL.md').write_text('legacy\n', encoding='utf-8')
+                st_shadow = subprocess.run(
+                    prefix + ['status', '--agent', 'antigravity', '--global'],
+                    cwd=project, env=ag_env, text=True, encoding='utf-8', capture_output=True, timeout=90,
+                )
+                if st_shadow.returncode != 0 or json.loads(st_shadow.stdout).get('legacy_shadow_path') != str(legacy_shadow):
+                    raise AssertionError('Antigravity status did not detect legacy ~/.gemini shadow copy')
             project_checks.append(agent)
         # The legacy Skills CLI has no ownership receipt. It may have copied
         # ordinary files or linked a shared Skill through a Windows Junction.

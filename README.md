@@ -27,9 +27,9 @@ For Codex installation in your user scope, or for a safe migration from the old 
 npx --yes ui-spec-studio@latest install --agent codex --global --migrate
 ```
 
-Use `--migrate` only when an unmanaged Skill already exists; it backs up the old directory and restores it on uninstall. The installer also offers an interactive migration choice. For an immutable fallback without npm registry resolution, use the [pinned GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.22.0). Avoid the mutable GitHub `releases/latest/download/*.tgz` address as an `npx` package specifier; it can select a stale cache entry.
+Use `--migrate` only when an unmanaged Skill already exists; it backs up the old directory and restores it on uninstall. The installer also offers an interactive migration choice. For an immutable fallback without npm registry resolution, use the [pinned GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.23.0). Avoid the mutable GitHub `releases/latest/download/*.tgz` address as an `npx` package specifier; it can select a stale cache entry.
 
-The installer uses a guided terminal flow with live verification, host-specific registration and reversible migration of older Skills CLI installations. A pre-existing unowned Skill is **not** silently replaced: interactive users can select a backed-up migration; headless users may explicitly pass `--migrate`. The original installation is restored on uninstall. For Chinese prompts, append `--lang zh`.
+The installer uses a guided terminal flow with live SHA-256 verification and reversible migration of older Skills CLI installations (**Node.js 20+ only**, no Python runtime or custom-agent adapter required). Both Antigravity and Codex install to `.agents/skills/ui-spec` (project) and `~/.agents/skills/ui-spec` (`--global`), automatically cleaning up higher-precedence legacy `~/.gemini/config/skills/ui-spec` shadow copies on Antigravity global installs and safely removing unmodified legacy managed Codex custom roles while preserving user edits. A pre-existing unowned Skill is **not** silently replaced: interactive users can select a backed-up migration; headless users may explicitly pass `--migrate`. The original installation is restored on uninstall. For Chinese prompts, append `--lang zh`.
 
 Then give your coding agent a goal; a finished design brief is optional:
 
@@ -40,6 +40,16 @@ and build the first reviewable SPEC. Show the result and the evidence behind it.
 ```
 
 After reviewing, **“Approved, continue”** carries the accepted direction into the next useful work. **“Use ui-spec: finish”** connects an accepted design to its actual content, behavior and delivery boundary. [Installation and agent options](docs/INSTALL.md) · [Multi-round guide](docs/GUIDE.md)
+
+## Unified built-in subagent delegation and zero-adapter installation
+
+Version **1.23** eliminates host-specific custom subagent adapters across every supported tool while aligning Antigravity with `.agents/skills`:
+
+- **Built-in subagents reading Skill references directly (42 portable files):** `references/delegation.md` focuses cleanly on main-agent orchestration through the **host's existing built-in subagents**, paired with four focused second-person worker playbooks under `skills/ui-spec/references/roles/` (`researcher.md`, `integrator.md`, `challenger.md`, `experience-observer.md`). Both the main agent and delegated workers keep unconditional full reading of all eight common references while avoiding custom-agent quota multipliers and multi-adapter drift.
+- **Antigravity `.agents/skills` alignment & shadow cleanup:** Installs Antigravity into `.agents/skills/ui-spec` (project) and `~/.agents/skills/ui-spec` (`--global`), detecting and cleaning up older `~/.gemini/config/skills/ui-spec` copies so they cannot shadow the updated Skill.
+- **Zero-Python installer & legacy Codex cleanup:** Retires `integrations/codex/` and `ui-spec-codex-*.zip`; upgrades and uninstalls safely clean unmodified legacy managed Codex roles in pure Node.js while preserving personal settings byte-for-byte.
+
+[v1.23 review & content-integrity disposition](docs/REVIEW-v1.23.0.md) · [v1.23.0 release notes](docs/releases/v1.23.0.md)
 
 ## Sustain multi-session and brownfield development
 
@@ -59,7 +69,7 @@ Version **1.21** upgrades the skill across wide discovery, deep reuse and operat
 - **Wide high-craft discovery (80 live-verified leads):** a 4-tier discovery ladder and Generic-Default Rejection Floor paired with an expanded [80-entry resource catalog](skills/ui-spec/references/resource-catalog.md) (100% neutral `craft_profile` coverage) and an upgraded stack-aware, word-boundary `find_resources.py` helper.
 - **Deep reuse & craft-elevating improvement:** five explicitly permitted operations—de-templating, canonical token-plane & cascade harmonization, rendering-fidelity & ergonomic repair, inspected-source architectural porting (license-checked), and state/accessibility completion—cleanly bounded against default-deny `W1`–`W3` original construction.
 - **Operational UI design taste:** diagnostic AI-slop failure signatures (without dogmatic bans), six operational craft calibrations, dedicated optical dark/light re-authoring, tactile motion personality, a Taste-Critique -> Upgrade -> Re-Inspect loop, and Target-Demo vs. Integrated-App visual delta verification.
-- **Lean runtime & consolidated delegation:** `SKILL.md` trimmed by 53% with multi-agent delegation centralized into conditional [delegation guidance](skills/ui-spec/references/delegation.md) (38 portable Skill files) and aligned across all four Codex roles.
+- **Lean runtime & consolidated delegation:** `SKILL.md` trimmed by 53% with multi-agent delegation centralized into conditional [delegation guidance](skills/ui-spec/references/delegation.md).
 
 [v1.21 review & content-integrity disposition](docs/REVIEW-v1.21.0.md) · [v1.21.0 release notes](docs/releases/v1.21.0.md)
 
@@ -67,9 +77,9 @@ Version **1.21** upgrades the skill across wide discovery, deep reuse and operat
 
 The main agent owns the complete product goal, formal UI SPEC, source selection and final visual review. Independent specialists can explore consequential questions, inspect actual examples and return the candidates, evidence and unresolved differences that matter for the next decision. Clearly bounded integration can be delegated once its source and design are settled.
 
-The standalone release installer installs the Skill without cloning GitHub. Its [Codex adapter](integrations/codex/README.md) installs four roles with the same command: `ui_researcher`, `ui_integrator`, `ui_challenger` and `ui_experience_observer`. The main agent calls them when useful; the portable Skill also supports direct work by one agent. Roles inherit the host's available models, tools and permissions.
+The standalone release installer ships one portable Skill without cloning GitHub or installing custom agent adapters. When delegation helps, the main agent invokes the host's existing built-in subagents pointing directly to the four Skill role references ([researcher](skills/ui-spec/references/roles/researcher.md), [integrator](skills/ui-spec/references/roles/integrator.md), [challenger](skills/ui-spec/references/roles/challenger.md), [observer](skills/ui-spec/references/roles/experience-observer.md)) alongside all eight common references; the portable Skill also supports direct single-agent execution. Workers inherit the host's available models, tools, baseline billing rate and permissions.
 
-[Installation and natural delegation](integrations/codex/README.md) · [Delegation reference](skills/ui-spec/references/delegation.md) · [v1.20 evidence and limits](docs/REVIEW-v1.20.0.md)
+[Installation options](docs/INSTALL.md) · [Delegation reference](skills/ui-spec/references/delegation.md) · [v1.23 review](docs/REVIEW-v1.23.0.md) · [v1.20 evidence and limits](docs/REVIEW-v1.20.0.md)
 
 ## Mature foundations, bounded originality
 
@@ -236,17 +246,17 @@ Before substantive work, the agent reads **eight common references in full**: [w
 ## Install, inspect, maintain
 
 ```bash
-# Install Skill and native Codex roles from the lightweight release package
-npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-installer.tgz" install --agent codex
+# Install the portable Skill from the pinned lightweight release package
+npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz" install --agent codex
 
-# Pin this installer to an immutable release version
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-installer.tgz install --agent codex
+# Pin this installer to an immutable release version (for any supported host)
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent antigravity
 
-# Standard Skills CLI: install only the portable Skill ZIP (not native roles)
-npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-1.22.0.zip --skill ui-spec -a codex
+# Standard Skills CLI: install the portable Skill ZIP directly
+npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-1.23.0.zip --skill ui-spec -a codex
 ```
 
-The unified installer also supports Claude Code, Cursor and OpenCode through `--agent`; Codex alone activates the separately registered four-role adapter. Core guidance is Markdown; optional record helpers require Python 3.10+ and the standard library. [Offline installation and updates](docs/INSTALL.md).
+The unified installer supports **Codex, Claude Code, Cursor, OpenCode and Antigravity** through `--agent` with **Node.js 20+ only**—one portable Skill everywhere, with no custom subagent adapters or Python install dependency. Core guidance is Markdown; optional local record helpers use Python 3.10+ and the standard library. [Offline installation and updates](docs/INSTALL.md).
 
 Package checks cover references, helpers, installation paths and reproducible archives. The publication checks exercise the bilingual README, its responsive images and rendered layouts. A consuming project's design quality and connected behavior have their own verification evidence. [Assurance scope](docs/EVALUATION.md) · [CI](https://github.com/D1ChangGeng/UI-Spec-Studio/actions/workflows/validate.yml) · [Changelog](CHANGELOG.md)
 

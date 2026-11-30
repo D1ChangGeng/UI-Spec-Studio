@@ -27,9 +27,9 @@ npx --yes ui-spec-studio@latest
 npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang zh
 ```
 
-`--migrate` 会备份旧安装并在卸载时恢复；没有旧版未托管目录时，不需要此参数。交互终端也可直接选择备份迁移。作为独立备用渠道，仍保留 [v1.22.0 固定版本的 GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.22.0)，但不要用 GitHub `releases/latest/download/*.tgz` 作为 `npx` 地址，以免命中旧缓存。
+`--migrate` 会备份旧安装并在卸载时恢复；没有旧版未托管目录时，不需要此参数。交互终端也可直接选择备份迁移。作为独立备用渠道，仍保留 [v1.23.0 固定版本的 GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.23.0)，但不要用 GitHub `releases/latest/download/*.tgz` 作为 `npx` 地址，以免命中旧缓存。
 
-安装器采用分步终端向导，显示文件校验、宿主检测、安装与注册进展。检测到旧版 `skills add` 安装时，可选择**备份后升级**；不会直接覆盖原目录，卸载时可恢复旧安装。无人值守环境可以显式添加 `--migrate`；需要中文交互可添加 `--lang zh`。
+安装器采用分步终端向导，显示文件校验、宿主选择与安装进展（**仅需 Node.js 20+**，不再依赖 Python 或自定义子 Agent 适配器）。Antigravity 与 Codex 均统一安装至 `.agents/skills/ui-spec`（项目级）和 `~/.agents/skills/ui-spec`（`--global`）：Antigravity 全局安装会自动清理更高优先级的旧版 `~/.gemini/config/skills/ui-spec` 防遮蔽目录；Codex 更新或卸载会以纯 Node 安全清理未改动的旧版托管自定义角色，并逐字节保留用户配置。检测到旧版 `skills add` 安装时，可选择**备份后升级**，卸载时可恢复旧安装。无人值守环境可以显式添加 `--migrate`；需要中文交互可添加 `--lang zh`。
 
 随后向编程 Agent 说明目标即可，设计方向可以由 Agent 主动研究：
 
@@ -40,6 +40,16 @@ npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang 
 ```
 
 审阅通过后，只需说 **「本轮通过，继续」**，Agent 就会沿已确认的方向推进下一项有价值的工作；使用 **「ui-spec: finish」**，则会将已确认的设计接入真实内容、功能或作品的发布环境。[安装与宿主选项](docs/INSTALL.md) · [多轮使用指南](docs/GUIDE.md)
+
+## 统一内置子 Agent 委派与零适配器纯 Skill 安装
+
+**v1.23** 在全部受支持宿主上统一收口为单一便携 Skill 分发，不再维护或安装自定义子 Agent，并将 Antigravity 全局路径对齐至 `.agents/skills`：
+
+- **内置子 Agent 读取 Skill 角色参考（42 个便携文件）：** [委派总纲](skills/ui-spec/references/delegation.md)专注面向主 Agent 的编排判断，自然引导调用**宿主既有的内置子 Agent**直接从磁盘读取四份专职角色参考（[研究员](skills/ui-spec/references/roles/researcher.md)、[集成者](skills/ui-spec/references/roles/integrator.md)、[挑战者](skills/ui-spec/references/roles/challenger.md)、[体验观察员](skills/ui-spec/references/roles/experience-observer.md)）及全部八份通用参考，既保持上下文干净与提示词杠杆，又避免部分宿主自定义 Agent 触发高额额度倍率。
+- **Antigravity `.agents/skills` 对齐与防遮蔽清理：** 项目级与 `--global` 统一落位于 `.agents/skills/ui-spec` 与 `~/.agents/skills/ui-spec`，并在全局安装/卸载时自动清理旧版 `~/.gemini/config/skills/ui-spec` 避免遮蔽新版。
+- **纯 Node 零 Python 安装器与旧版 Codex 清理：** 正式退役 `integrations/codex/` 与 `ui-spec-codex-*.zip`，安装器不再需要 Python 3.11+；旧版 Codex 托管角色与配置块在升级或卸载时自动安全清理，不改动用户的个人配置。
+
+[v1.23 评审与内容完整性记录](docs/REVIEW-v1.23.0.md) · [v1.23.0 发布说明](docs/releases/v1.23.0.md)
 
 ## 面向真实长期开发的可持续多轮迭代
 
@@ -54,12 +64,12 @@ npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang 
 
 ## 广泛搜寻高品位资源，深化复用改造，校准设计品味
 
-**v1.21** 在不削弱原有安全、连续性与中性工具边界的前提下，系统调优了整套 Skill 与 Codex 四角色适配器：
+**v1.21** 在不削弱原有安全、连续性与中性工具边界的前提下，系统调优了整套 Skill：
 
 - **高品位 UI 资源广泛发现（80 项实核线索）：** 建立四层发现阶梯与“平庸默认拒绝底线”，将[本地资源目录](skills/ui-spec/references/resource-catalog.md)扩充至 **80** 项（100% 附带中性 `craft_profile`），并升级 `find_resources.py` 支持跨框架/多运行时技术栈过滤与词边界精准检索。
 - **深度复用与工艺提升改造：** 明确定义五类允许的深度复用操作——去模板化、规范 Token 平面与多源层叠和谐化、已采纳组件的渲染保真与人体工学修复、经源码与许可证核查的架构移植与减重、以及状态与无障碍完整化——并与 `W1`–`W3` 默认禁止原创边界清晰区隔。
 - **可落地的 UI 设计品味校准：** 引入 6 类诊断式 AI 平庸失真特征（不设教条式风格禁令）、6 项可操作工艺校准、明暗模式光学重绘、触感化动效性格、“品味审视 -> 升级 -> 复检”闭环，以及“目标 Demo 对比集成应用”的视觉落差验证。
-- **精简入口与集中委派参考：** `SKILL.md` 体积精简 53%，将分散的委派说明统一收口至条件加载的[多 Agent 委派参考](skills/ui-spec/references/delegation.md)（共 38 个可移植文件），并同步升级四类 Codex 角色。
+- **精简入口与集中委派参考：** `SKILL.md` 体积精简 53%，将分散的委派说明统一收口至条件加载的[委派参考](skills/ui-spec/references/delegation.md)。
 
 [v1.21 评审与内容完整性记录](docs/REVIEW-v1.21.0.md) · [v1.21.0 发布说明](docs/releases/v1.21.0.md)
 
@@ -67,9 +77,9 @@ npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang 
 
 主 Agent 持有完整产品目标、正式 UI SPEC、最终资源选择与关键视觉验收。独立研究员可以深入调查重要问题，实际观察成熟案例，返回能够影响下一步判断的候选、证据与未决差异；来源和设计已经确定的有界集成也可以委派。
 
-轻量级独立安装器无需克隆 GitHub 仓库即可安装 Skill；同一命令还能通过 [Codex 适配器](integrations/codex/README.md)注册四类角色：`ui_researcher`、`ui_integrator`、`ui_challenger` 和 `ui_experience_observer`。主 Agent 按实际价值调用，通用 Skill 也支持单 Agent 直接工作。模型、工具与权限来自实际运行环境。
+轻量级独立安装器无需克隆 GitHub 仓库，也不再安装任何宿主自定义子 Agent 适配器。需要独立上下文或并行探索时，主 Agent 直接调用宿主既有的内置子 Agent，引导其从磁盘读取对应的 Skill 角色参考（[研究员](skills/ui-spec/references/roles/researcher.md)、[集成者](skills/ui-spec/references/roles/integrator.md)、[挑战者](skills/ui-spec/references/roles/challenger.md)、[体验观察员](skills/ui-spec/references/roles/experience-observer.md)）及全部八份通用参考；通用 Skill 也完整支持单 Agent 直接工作。模型、工具、计费基线与权限均来自实际运行环境。
 
-[安装与自然语言委派](integrations/codex/README.md) · [委派参考](skills/ui-spec/references/delegation.md) · [v1.20 版本证据与限制](docs/REVIEW-v1.20.0.md)
+[安装与宿主选项](docs/INSTALL.md) · [委派参考](skills/ui-spec/references/delegation.md) · [v1.23 评审](docs/REVIEW-v1.23.0.md) · [v1.20 版本证据与限制](docs/REVIEW-v1.20.0.md)
 
 ## 成熟成果承接视觉品质，原创遵守明确边界
 
@@ -222,14 +232,14 @@ Agent 需要判断**用户应该理解什么、信息由哪里承担、怎样自
 ## 安装、验证与维护
 
 ```bash
-# 固定版本安装
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-installer.tgz install --agent codex
+# 固定版本安装轻量安装器（可通过 --agent 切换任意受支持宿主）
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent codex
 
-# 固定正式发布版本
-npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-1.22.0.zip --skill ui-spec -a codex
+# 固定正式发布版本安装纯便携 Skill ZIP
+npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-1.23.0.zip --skill ui-spec -a codex
 ```
 
-统一安装器也支持 Claude Code、Cursor 和 OpenCode（通过 `--agent`）；Codex 的原生四角色适配器由同一命令处理。核心参考以 Markdown 提供；可选记录工具使用 Python 3.10+ 标准库。[离线安装与更新](docs/INSTALL.md)。
+统一安装器通过 `--agent` 支持 **Codex、Claude Code、Cursor、OpenCode 和 Antigravity**，仅需 **Node.js 20+**，全宿主分发同一份便携 Skill，不再安装任何自定义子 Agent 适配器。核心参考以 Markdown 提供；可选本地记录辅助工具使用 Python 3.10+ 标准库。[离线安装与更新](docs/INSTALL.md)。
 
 工程检查覆盖文件引用、辅助工具、安装路径及可复现打包；发布检查覆盖双语 README、响应式图片和实际页面渲染。具体产品的设计品质与业务接线效果由该项目的实际验证决定。[验证与保证范围](docs/EVALUATION.md) · [CI](https://github.com/D1ChangGeng/UI-Spec-Studio/actions/workflows/validate.yml) · [版本记录](CHANGELOG.md)
 

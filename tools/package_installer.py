@@ -51,9 +51,15 @@ def build_installer(root: Path = ROOT, output_dir: Path | None = None) -> Path:
         items[f'adapters/{name}/LICENSE'] = (root / 'LICENSE').read_bytes()
     if not any(path == 'skill/SKILL.md' for path in items):
         raise ValueError('Skill entry missing')
-    for role in ('ui_researcher', 'ui_integrator', 'ui_challenger', 'ui_experience_observer'):
-        if f'adapters/codex/agents/{role}.toml' not in items:
-            raise ValueError(f'Missing Codex role: {role}')
+    for rel in (
+        'skill/references/delegation.md',
+        'skill/references/roles/researcher.md',
+        'skill/references/roles/integrator.md',
+        'skill/references/roles/challenger.md',
+        'skill/references/roles/experience-observer.md',
+    ):
+        if rel not in items:
+            raise ValueError(f'Missing portable delegation reference: {rel}')
     for harness in registry['harnesses'].values():
         adapter = harness.get('adapter')
         if adapter and adapter['entry'] not in items:

@@ -101,29 +101,23 @@ class PublicationTests(unittest.TestCase):
             self.assertIn("## ", text)
         self.assertTrue((ROOT / "docs/CONTENT-INTEGRITY.md").is_file())
 
-    def test_published_standalone_adapter_installs_its_four_verified_roles(self):
+    def test_published_archives_omit_custom_adapter_and_bundle_portable_roles(self):
         with tempfile.TemporaryDirectory() as temporary:
             base=Path(temporary).resolve()
             outputs=package.build(ROOT,base/'dist',include_evidence=False)
             version=(ROOT/'VERSION').read_text().strip()
-            adapter=next(p for p in outputs if p.name==f'ui-spec-codex-{version}.zip')
+            names=[p.name for p in outputs]
+            self.assertNotIn(f'ui-spec-codex-{version}.zip',names)
+            skill_zip=next(p for p in outputs if p.name==f'ui-spec-{version}.zip')
+            installer_tgz=next(p for p in outputs if p.name=='ui-spec-installer.tgz')
             checksums=(base/'dist/SHA256SUMS.txt').read_text()
-            self.assertIn(f'{hashlib.sha256(adapter.read_bytes()).hexdigest()}  {adapter.name}\n',checksums)
-            with zipfile.ZipFile(adapter) as archive:
-                archive.extractall(base/'extracted')
-                self.assertEqual(archive.read('ui-spec-codex/LICENSE'),(ROOT/'LICENSE').read_bytes())
-            standalone=base/'extracted/ui-spec-codex'
-            project=base/'consumer'
-            result=subprocess.run([sys.executable,str(standalone/'install.py'),'install','--project',str(project)],
-                                  cwd=base,capture_output=True,text=True,check=False)
-            self.assertEqual(result.returncode,0,result.stderr+result.stdout)
-            manifest=json.loads((standalone/'manifest.json').read_text())
-            self.assertEqual(set(manifest['roles']),{'ui_researcher','ui_integrator','ui_challenger','ui_experience_observer'})
-            for role,entry in manifest['roles'].items():
-                actual=project/'.codex'/entry['path']
-                self.assertTrue(entry['default_install'])
-                self.assertEqual(hashlib.sha256(actual.read_bytes()).hexdigest(),entry['sha256'])
-            self.assertTrue((standalone/'launch.py').is_file())
+            for asset in (skill_zip,installer_tgz):
+                self.assertIn(f'{hashlib.sha256(asset.read_bytes()).hexdigest()}  {asset.name}\n',checksums)
+            with zipfile.ZipFile(skill_zip) as archive:
+                archived=set(archive.namelist())
+                self.assertEqual(len(archived),42)
+                for role in ('researcher','integrator','challenger','experience-observer'):
+                    self.assertIn(f'ui-spec/references/roles/{role}.md',archived)
 
     def test_runtime_covers_design_and_medium(self):
         entry=(ROOT/'skills/ui-spec/SKILL.md').read_text(encoding='utf-8')

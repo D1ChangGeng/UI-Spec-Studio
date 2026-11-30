@@ -2,13 +2,13 @@
 
 ## Official npm installer (recommended)
 
-The official `ui-spec-studio` npm package was first publicly verified at version `1.20.3`, through registry readback, the actual npm-named CLI and SHA-512 comparison with the immutable GitHub Release. The `latest` dist-tag resolves the currently published version; each newer version, including `1.22.0`, requires its own release and public integrity acceptance. The **canonical, version-independent** terminal entry point is:
+The official `ui-spec-studio` npm package was first publicly verified at version `1.20.3`, through registry readback, the actual npm-named CLI and SHA-512 comparison with the immutable GitHub Release. The `latest` dist-tag resolves the currently published version; each newer version, including `1.23.0`, requires its own release and public integrity acceptance. The **canonical, version-independent** terminal entry point is:
 
 ```powershell
 npx --yes ui-spec-studio@latest
 ```
 
-The installer selects a coding Harness interactively; without `--global`, the default scope is the current project. The archive contains only the portable `ui-spec` Skill and the necessary native Harness integration, not the several-gigabyte GitHub source repository. Node.js 20+ is required; the Codex native adapter additionally requires Python 3.11+. The optional `@clack/prompts` dependency provides the interactive terminal presentation, while non-TTY sessions keep machine-readable output.
+The installer selects a coding Harness interactively; without `--global`, the default scope is the current project. The archive contains only the 42-file portable `ui-spec` Skill (including focused built-in subagent role references), not the several-gigabyte GitHub source repository. **Only Node.js 20+ is required** across all five tools—no custom subagent adapters or Python runtime are required for installation. The optional `@clack/prompts` dependency provides the interactive terminal presentation, while non-TTY sessions keep machine-readable output.
 
 For explicit Harness-specific project installation:
 
@@ -20,20 +20,20 @@ npx --yes ui-spec-studio@latest install --agent opencode
 npx --yes ui-spec-studio@latest install --agent antigravity
 ```
 
-The Codex adapter installs four native roles: `ui_researcher`, `ui_integrator`, `ui_challenger`, and `ui_experience_observer`. They are registered but not launched by installation. For Antigravity, project scope installs to `.agents/skills/ui-spec` and `--global` installs to `~/.gemini/config/skills/ui-spec` (shared across Antigravity App, Antigravity IDE, and Antigravity CLI).
+Both **Antigravity** and **Codex** install to `.agents/skills/ui-spec` (project scope) and `~/.agents/skills/ui-spec` (`--global`), aligning with Antigravity App `v2.36.0+` global `.agents/skills` discovery. Because Antigravity gives `~/.gemini` precedence over `~/.agents/skills`, `--agent antigravity --global` detects any older `~/.gemini/config/skills/ui-spec` copy (`status` reports it, `--dry-run` previews cleanup, and `install`/`uninstall` removes it cleanly inside verified path boundaries) so it cannot shadow the active version. For **Codex**, installing, upgrading or uninstalling automatically cleans up unmodified legacy managed `.codex/agents/ui_*.toml` files and the managed block in `.codex/config.toml` in pure Node.js while preserving user-modified files and unrelated settings byte-for-byte.
 
 Use `--global` for the host's **user scope** or `--project PATH` for a specific consumer project; never combine them. `--dry-run` previews the action without writing; `status` and `uninstall` must use the same Harness and scope as the original installation:
 
 ```powershell
-npx --yes ui-spec-studio@latest install --agent codex --global --dry-run
-npx --yes ui-spec-studio@latest status --agent codex --global
-npx --yes ui-spec-studio@latest install --agent codex --global --upgrade
-npx --yes ui-spec-studio@latest uninstall --agent codex --global
+npx --yes ui-spec-studio@latest install --agent antigravity --global --dry-run
+npx --yes ui-spec-studio@latest status --agent antigravity --global
+npx --yes ui-spec-studio@latest install --agent antigravity --global --upgrade
+npx --yes ui-spec-studio@latest uninstall --agent antigravity --global
 ```
 
 ### Existing Skills CLI installation / migration
 
-An older installation in `C:\Users\<username>\.agents\skills\ui-spec` may have no unified-installer ownership receipt. This is normal if it was installed with `npx skills add`; **do not manually delete the directory**. On Windows, to migrate it into a managed user-scoped Codex installation:
+An older installation in `C:\Users\<username>\.agents\skills\ui-spec` may have no unified-installer ownership receipt. This is normal if it was installed with `npx skills add`; **do not manually delete the directory**. On Windows, to migrate it into a managed user-scoped installation:
 
 ```powershell
 npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang zh
@@ -47,35 +47,36 @@ A safe preview is available:
 npx --yes ui-spec-studio@latest install --agent codex --global --migrate --dry-run
 ```
 
-The packaged manifest verifies every file with SHA-256, staged files are checked before replacement, and native Harness registrations remain separately guarded. Do not run the same installer in multiple terminals against the same Skill directory.
+The packaged manifest verifies every file with SHA-256 and staged files are checked before atomic replacement. Do not run the same installer in multiple terminals against the same Skill directory.
 
 ### Immutable GitHub Release fallback
 
 If npm registry resolution is unavailable, use the **specific public release**, not the mutable `releases/latest/download/ui-spec-installer.tgz` URL. npm can reuse stale cached bytes for an unchanged tarball URL:
 
 ```powershell
-npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-installer.tgz" install --agent codex --global --migrate
+npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz" install --agent antigravity --global
+npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz" install --agent codex --global --migrate
 ```
 
 The fixed-version release is a standard npm-executable tarball. Avoid `npx skills add D1ChangGeng/UI-Spec-Studio --skill ui-spec` as the recommended installation; some Skills CLI versions first clone the entire multi-gigabyte repository.
 
-## Standard Skills CLI compatibility: portable Skill only
+## Standard Skills CLI compatibility: portable Skill ZIP
 
 For a host that already manages Skill installation through the [Skills CLI](https://skills.sh/docs/cli), install the independent release ZIP (not the source repository) explicitly:
 
 ```bash
-npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-1.22.0.zip --skill ui-spec -a codex
+npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-1.23.0.zip --skill ui-spec -a codex
 ```
 
-This installs the **portable Skill alone**, not the four Codex native agents. The Codex adapter is separately available as `ui-spec-codex-1.22.0.zip` for manual installation. Do not use both installers against an already managed Skill directory without first examining ownership receipts; neither will silently take over a copy managed by the other.
+The portable Skill ZIP contains the exact same 42-file Skill (including `references/delegation.md` and `references/roles/*.md`) installed by `ui-spec-studio`. Do not use both installers against an already managed Skill directory without first examining ownership receipts; neither will silently take over a copy managed by the other.
 
 For a fixed independent-installer version rather than the latest release:
 
 ```bash
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-installer.tgz install --agent codex
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent codex
 ```
 
-The GitHub fallback package is a standard npm executable tarball. The **separately named official npm distribution** requires npm registry ownership and a one-time bootstrap; GitHub repository permission alone does not authorize npm publication. Other Harness adapter modules can be declared in `installer/harnesses.json` and bundled under `integrations/` without adding host-specific logic to the Skill instructions.
+The GitHub fallback package is a standard npm executable tarball. The **separately named official npm distribution** requires npm registry ownership and a one-time bootstrap; GitHub repository permission alone does not authorize npm publication.
 
 ## Offline copy from the source bundle
 
@@ -147,11 +148,12 @@ A standard skill format is a portability mechanism. Actual host invocation, brow
 ## Fixed version
 
 ```bash
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.22.0/ui-spec-installer.tgz install --agent codex
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent antigravity --global
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent codex
 ```
 
 Inspect installed files before applying upgrades to a customized local copy. The
-portable skill directory contains the full runtime text and helpers; user guides
+portable skill directory contains the full runtime text (42 files) and helpers; user guides
 and maintainer tooling live in the complete repository bundle.
 
 ## Optional local resource lookup
@@ -212,14 +214,6 @@ Unfilled templates contain no inferred viewport/locale/theme or research action.
 `check_file_integrity.py` independently compares a requested local SHA-256; its
 match/mismatch applies only to those bytes.
 
-## Optional adaptive research support
+## Optional built-in subagent collaboration
 
-The portable Skill still works with a single agent. See [the Codex adapter](../integrations/codex/README.md) for explicit installation of all four roles, natural delegation, model/GUI limitations and safe upgrade/uninstall. Role installation does not install or authenticate Codex and does not change permissions. See [the v1.22.0 source-lineage review](REVIEW-v1.22.0.md), [the v1.21.0 review](REVIEW-v1.21.0.md) and [the earlier v1.20.0 study review](REVIEW-v1.20.0.md) for current and historical evidence boundaries.
-
-When the host does not load the installed project registrations, the adapter's optional Python 3.11+ launcher registers the installed roles for one Codex invocation:
-
-```bash
-python integrations/codex/launch.py --project /path/to/product
-```
-
-The launcher enables native multi-agent support for that invocation and preserves the host's model, authentication and sandbox choices. `--dry-run` prints the exact argument array without starting Codex or writing files; `--` forwards native Codex arguments. The adapter guide documents file checks, rejected conflicting options and the requirement for a native custom-role selector in the chosen host/model interface.
+The portable Skill works directly with a single agent and also supports optional multi-agent collaboration across Codex, Claude Code, Cursor, OpenCode and Antigravity through **the host's existing built-in subagents** paired with [delegation guidance](../skills/ui-spec/references/delegation.md) and the four role references under `skills/ui-spec/references/roles/` (`researcher.md`, `integrator.md`, `challenger.md`, `experience-observer.md`). No custom subagent adapters, host registrations or Python runtimes are installed or required. See [the v1.23.0 review](REVIEW-v1.23.0.md), [the v1.22.0 source-lineage review](REVIEW-v1.22.0.md), [the v1.21.0 review](REVIEW-v1.21.0.md) and [the earlier v1.20.0 study review](REVIEW-v1.20.0.md) for current and historical evidence boundaries.

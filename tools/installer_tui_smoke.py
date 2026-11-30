@@ -109,8 +109,10 @@ def guided_install(package: Path, project: Path, *, timeout: float = 35, lang: s
             raise AssertionError('Harness/scope wizard failed: ' + text[-3000:])
         if not (project / '.agents/skills/ui-spec/SKILL.md').is_file():
             raise AssertionError('Guided project scope did not install the Skill')
-        if not (project / '.codex/agents/ui_researcher.toml').is_file():
-            raise AssertionError('Guided Harness selection omitted native Codex integration')
+        if not (project / '.agents/skills/ui-spec/references/roles/researcher.md').is_file():
+            raise AssertionError('Guided install omitted portable specialist role references')
+        if (project / '.codex/agents').exists():
+            raise AssertionError('Guided install unexpectedly created retired custom Codex agents')
         return text
     finally:
         os.close(master)

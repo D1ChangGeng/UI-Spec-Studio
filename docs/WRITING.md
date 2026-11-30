@@ -319,3 +319,21 @@ dependencies (primary changed slice, coexistence seams, high-risk extremum
 consumers) while keeping valid engineering fixes and default-deny W1–W3 provenance
 separate and inspectable. Do not encode mechanical pass/fail thresholds or
 bureaucratic approval gates into prose or neutral structural records.
+
+## Write natural built-in delegation and role-perspective guidance
+
+Separate orchestration prose from specialist execution prose so each reader sees
+only the guidance that sharpens its decisions. Write `references/delegation.md`
+for the **main agent**—explaining the causal reasons to delegate through the host's
+existing built-in subagents (native toolsets, sandbox boundaries, baseline host
+resource rates and authoritative disk reads over compressed summaries) instead of
+registering or dynamically defining custom subagent types, and matching capability
+classes without hardcoding vendor-specific tool commands or custom agent IDs.
+
+Write each focused playbook under `references/roles/` in direct second-person
+working language for the **delegated built-in worker** carrying that lens, keeping
+unconditional full reading of all eight common references, clear authority
+boundaries and high-signal return expectations in one clean, non-redundant file.
+Never rely on separate host-adapter prompts outside the portable Skill to carry
+runtime design rules.
+

@@ -241,4 +241,7 @@ jobs:
         run: |
           npx --yes "https://github.com/${GITHUB_REPOSITORY}/releases/download/v$(cat VERSION)/ui-spec-installer.tgz" install --agent codex --project "$RUNNER_TEMP/ui-spec-release-install"
           test -f "$RUNNER_TEMP/ui-spec-release-install/.agents/skills/ui-spec/SKILL.md"
-          test -f "$RUNNER_TEMP/ui-spec-release-install/.codex/agents/ui_researcher.toml"
+          test -f "$RUNNER_TEMP/ui-spec-release-install/.agents/skills/ui-spec/references/roles/researcher.md"
+          test ! -d "$RUNNER_TEMP/ui-spec-release-install/.codex/agents"
+          npx --yes "https://github.com/${GITHUB_REPOSITORY}/releases/download/v$(cat VERSION)/ui-spec-installer.tgz" install --agent antigravity --project "$RUNNER_TEMP/ui-spec-antigravity-install"
+          test -f "$RUNNER_TEMP/ui-spec-antigravity-install/.agents/skills/ui-spec/SKILL.md"
