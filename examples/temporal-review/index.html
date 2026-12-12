@@ -40,13 +40,16 @@
           <textarea id="note-text" rows="4" aria-describedby="note-hint note-limit"></textarea>
           <p id="note-limit" class="hint input-limit" aria-live="polite" aria-atomic="true"></p>
           <div class="save-actions"><button id="save" class="primary" type="button" data-i18n="save">Save note</button><span class="hint" data-i18n="localOnly">Only in this browser</span></div>
-          <div id="status-area" class="status-area"><p id="status" role="status" aria-live="polite"></p><button id="retry" class="secondary" type="button" hidden></button></div>
+          <div id="status-area" class="status-area"><progress id="save-progress" aria-labelledby="status" hidden></progress><p id="status" role="status" aria-live="polite"></p><button id="retry" class="secondary" type="button" hidden></button></div>
         </section>
       </div>
     </section>
     <section id="collection" aria-labelledby="collection-title" hidden>
       <div class="intro"><p class="eyebrow" data-i18n="eyebrow">Research / Local demo</p><h1 id="collection-title" tabindex="-1" data-i18n="savedNotes">Saved note</h1></div>
-      <p id="collection-status" class="collection-status" role="status" aria-live="polite"></p>
+      <div class="collection-feedback">
+        <progress id="collection-progress" aria-labelledby="collection-status" hidden></progress>
+        <p id="collection-status" class="collection-status" role="status" aria-live="polite"></p>
+      </div>
       <div id="saved-card" class="saved-card"><p id="saved-kicker" class="card-kicker" data-i18n="localOnly">Only in this browser</p><h2 id="saved-title"></h2><p id="saved-text"></p></div>
       <button id="return" class="secondary" type="button" data-i18n="return">Return to editing</button>
     </section>

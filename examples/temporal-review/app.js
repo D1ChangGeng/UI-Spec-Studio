@@ -15,6 +15,16 @@
   const t = key => COPY[locale][key];
   $('note-text').value = 'Compare city demand patterns and check which evidence supports each explanation.';
 
+  function updateSave() {
+    const busy = pending !== null;
+    const unavailable = !storageReady || $('note-text').value.length > 600;
+    // A pending write guards the action without discarding the button's focus.
+    $('save').disabled = unavailable;
+    $('save').setAttribute('aria-disabled', String(unavailable || busy));
+    $('save').setAttribute('aria-busy', String(busy));
+    $('save-progress').hidden = !busy;
+    $('collection-progress').hidden = !busy;
+  }
   function announce(next) {
     status = next;
     const retryFocused = document.activeElement === $('retry');
@@ -24,8 +34,7 @@
     $('retry').hidden = !actions[next];
     if (actions[next]) $('retry').textContent = t(actions[next]);
     if (retryFocused && $('retry').hidden) $('note-text').focus();
-    $('save').disabled = pending !== null || !storageReady || $('note-text').value.length > 600;
-    $('save').setAttribute('aria-busy', String(pending !== null));
+    updateSave();
     collection();
   }
   function preview() {
@@ -35,7 +44,7 @@
     $('note-limit').textContent = t(over ? 'lengthExceeded' : 'lengthCount').replace('{count}', text.length);
     $('note-limit').dataset.overLimit = String(over);
     $('note-text').setAttribute('aria-invalid', String(over));
-    $('save').disabled = pending !== null || !storageReady || over;
+    updateSave();
   }
   function collection() {
     const record = saved || pending?.record;

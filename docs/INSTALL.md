@@ -2,13 +2,13 @@
 
 ## Official npm installer (recommended)
 
-The official `ui-spec-studio` npm package was first publicly verified at version `1.20.3`, through registry readback, the actual npm-named CLI and SHA-512 comparison with the immutable GitHub Release. The `latest` dist-tag resolves the currently published version; each newer version, including `1.23.0`, requires its own release and public integrity acceptance. The **canonical, version-independent** terminal entry point is:
+The official `ui-spec-studio` npm package was first publicly verified at version `1.20.3`, through registry readback, the actual npm-named CLI and SHA-512 comparison with the immutable GitHub Release. The `latest` dist-tag resolves the currently published version; each newer version, including `1.24.0`, requires its own release and public integrity acceptance. The **canonical, version-independent** terminal entry point is:
 
 ```powershell
 npx --yes ui-spec-studio@latest
 ```
 
-The installer selects a coding Harness interactively; without `--global`, the default scope is the current project. The archive contains only the 42-file portable `ui-spec` Skill (including focused built-in subagent role references), not the several-gigabyte GitHub source repository. **Only Node.js 20+ is required** across all five tools—no custom subagent adapters or Python runtime are required for installation. The optional `@clack/prompts` dependency provides the interactive terminal presentation, while non-TTY sessions keep machine-readable output.
+The installer selects a coding Harness interactively; without `--global`, the default scope is the current project. The installer built from this candidate bundles all 50 portable `ui-spec` files, including the focused role references. File counts for published versions may differ. **Only Node.js 20+ is required** across all five tools—no custom subagent adapters or Python runtime are required for installation. The optional `@clack/prompts` dependency provides the interactive terminal presentation, while non-TTY sessions keep machine-readable output.
 
 For explicit Harness-specific project installation:
 
@@ -54,8 +54,8 @@ The packaged manifest verifies every file with SHA-256 and staged files are chec
 If npm registry resolution is unavailable, use the **specific public release**, not the mutable `releases/latest/download/ui-spec-installer.tgz` URL. npm can reuse stale cached bytes for an unchanged tarball URL:
 
 ```powershell
-npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz" install --agent antigravity --global
-npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz" install --agent codex --global --migrate
+npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz" install --agent antigravity --global
+npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz" install --agent codex --global --migrate
 ```
 
 The fixed-version release is a standard npm-executable tarball. Avoid `npx skills add D1ChangGeng/UI-Spec-Studio --skill ui-spec` as the recommended installation; some Skills CLI versions first clone the entire multi-gigabyte repository.
@@ -65,15 +65,15 @@ The fixed-version release is a standard npm-executable tarball. Avoid `npx skill
 For a host that already manages Skill installation through the [Skills CLI](https://skills.sh/docs/cli), install the independent release ZIP (not the source repository) explicitly:
 
 ```bash
-npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-1.23.0.zip --skill ui-spec -a codex
+npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-1.24.0.zip --skill ui-spec -a codex
 ```
 
-The portable Skill ZIP contains the exact same 42-file Skill (including `references/delegation.md` and `references/roles/*.md`) installed by `ui-spec-studio`. Do not use both installers against an already managed Skill directory without first examining ownership receipts; neither will silently take over a copy managed by the other.
+The portable Skill ZIP contains the exact same 50-file Skill (including `references/delegation.md` and `references/roles/*.md`) installed by `ui-spec-studio`. Do not use both installers against an already managed Skill directory without first examining ownership receipts; neither will silently take over a copy managed by the other.
 
 For a fixed independent-installer version rather than the latest release:
 
 ```bash
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent codex
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz install --agent codex
 ```
 
 The GitHub fallback package is a standard npm executable tarball. The **separately named official npm distribution** requires npm registry ownership and a one-time bootstrap; GitHub repository permission alone does not authorize npm publication.
@@ -148,12 +148,12 @@ A standard skill format is a portability mechanism. Actual host invocation, brow
 ## Fixed version
 
 ```bash
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent antigravity --global
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent codex
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz install --agent antigravity --global
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz install --agent codex
 ```
 
 Inspect installed files before applying upgrades to a customized local copy. The
-portable skill directory contains the full runtime text (42 files) and helpers; user guides
+portable skill directory contains the full runtime text (50 files) and helpers; user guides
 and maintainer tooling live in the complete repository bundle.
 
 ## Optional local resource lookup
@@ -217,3 +217,16 @@ match/mismatch applies only to those bytes.
 ## Optional built-in subagent collaboration
 
 The portable Skill works directly with a single agent and also supports optional multi-agent collaboration across Codex, Claude Code, Cursor, OpenCode and Antigravity through **the host's existing built-in subagents** paired with [delegation guidance](../skills/ui-spec/references/delegation.md) and the four role references under `skills/ui-spec/references/roles/` (`researcher.md`, `integrator.md`, `challenger.md`, `experience-observer.md`). No custom subagent adapters, host registrations or Python runtimes are installed or required. See [the v1.23.0 review](REVIEW-v1.23.0.md), [the v1.22.0 source-lineage review](REVIEW-v1.22.0.md), [the v1.21.0 review](REVIEW-v1.21.0.md) and [the earlier v1.20.0 study review](REVIEW-v1.20.0.md) for current and historical evidence boundaries.
+
+## Test a local candidate
+
+Use this path to test a local checkout. The npm `latest` command selects the public package. The fixed URLs above select the v1.24.0 release.
+
+From the repository root run `python tools/package.py` for the release archives, or `python tools/package_installer.py` for the small installer alone. Copy `dist/ui-spec-installer.tgz` into a test project. With Node.js 20 or later, preview the project-local install and then run it in that project.
+
+```bash
+npx --yes ./ui-spec-installer.tgz install --agent codex --dry-run
+npx --yes ./ui-spec-installer.tgz install --agent codex
+```
+
+For a portable copy, extract `dist/ui-spec-1.24.0.zip` as a unit into a fresh supported skills directory. Verify `ui-spec/SKILL.md`, `ui-spec/CONSTITUTION.md` and `ui-spec/references/scenario-routing.md` in the installed tree. Do not overlay an unmanaged copy with local edits. Use the documented migration options where appropriate.

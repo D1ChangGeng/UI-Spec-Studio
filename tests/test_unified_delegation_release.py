@@ -22,8 +22,9 @@ from source_continuity import (
     runtime_v120,
     runtime_v121,
     runtime_v122,
+    runtime_v123,
 )
-from test_tools import ROOT, load, package
+from test_tools import ROOT, load
 
 packager = load("package_installer_v123", ROOT / "tools/package_installer.py")
 
@@ -76,11 +77,8 @@ class UnifiedDelegationContinuityTests(unittest.TestCase):
         )
 
     def test_exact_42_file_inventory_and_dispositions(self):
-        current = {
-            p.relative_to(ROOT).as_posix()
-            for p in package.source_files(ROOT)
-            if p.is_relative_to(ROOT / "skills/ui-spec")
-        }
+        successor = json.loads((ROOT / "docs/evidence/v1.24.0/continuity.json").read_text(encoding="utf-8"))
+        current = {row["path"] for row in successor["files"]}
         prior_declared = [row["path"] for row in self.ledger["files"]]
         added_declared = [row["path"] for row in self.ledger["added_files"]]
         self.assertEqual(len(prior_declared), 38)
@@ -104,7 +102,7 @@ class UnifiedDelegationContinuityTests(unittest.TestCase):
         self.assertEqual(self.ledger["prior_runtime_version"], "1.22.0")
         self.assertEqual(self.ledger["candidate_version"], "1.23.0")
         for row in self.ledger["added_files"]:
-            live = (ROOT / row["path"]).read_bytes()
+            live = runtime_v123(ROOT, row["path"])
             with self.subTest(added=row["path"]):
                 self.assertEqual(sha256_bytes(live), row["current_sha256"])
                 self.assertEqual(len(live), row["current_bytes"])
@@ -114,7 +112,7 @@ class UnifiedDelegationContinuityTests(unittest.TestCase):
         for row in self.ledger["files"]:
             rel = row["path"]
             with self.subTest(path=rel):
-                live = (ROOT / rel).read_bytes()
+                live = runtime_v123(ROOT, rel)
                 self.assertEqual(sha256_bytes(live), row["current_sha256"])
                 self.assertEqual(len(live), row["current_bytes"])
                 prior_v122 = runtime_v122(ROOT, rel)
@@ -142,7 +140,7 @@ class UnifiedDelegationContinuityTests(unittest.TestCase):
         by_path = {row["path"]: row for row in self.ledger["files"]}
         for rel in (*EIGHT_COMMON_REFERENCES, *BYTE_LOCKED_HELPERS_AND_ASSETS):
             with self.subTest(path=rel):
-                self.assertEqual((ROOT / rel).read_bytes(), runtime_v122(ROOT, rel))
+                self.assertEqual(runtime_v123(ROOT, rel), runtime_v122(ROOT, rel))
                 self.assertEqual(by_path[rel]["disposition"], "unchanged")
                 self.assertEqual(by_path[rel]["inverse_edits"], [])
 
@@ -163,7 +161,7 @@ class UnifiedDelegationRuntimeContractTests(unittest.TestCase):
         self.assertLess(len(skill_bytes), 25_000)
         skill_text = skill_bytes.decode("utf-8")
         frontmatter, body = skill_text.split("---", 2)[1:]
-        self.assertIn('version: "1.23.0"', frontmatter)
+        self.assertIn(f'version: "{(ROOT / "VERSION").read_text().strip()}"', frontmatter)
         body_norm = norm_ws(body)
         self.assertIn("built-in subagents", body_norm)
         self.assertIn("references/roles/", body)
@@ -354,9 +352,9 @@ class UnifiedInstallerAndRetirementTests(unittest.TestCase):
             self.assertTrue((fake_home / ".agents/skills/ui-spec/SKILL.md").is_file())
 
     def test_maintainer_docs_and_v123_release_surfaces_are_synchronized(self):
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.23.0")
+        self.assertIn(b'version: "1.23.0"', runtime_v123(ROOT, "skills/ui-spec/SKILL.md"))
         pkg = json.loads((ROOT / "installer/package.json").read_text(encoding="utf-8"))
-        self.assertEqual(pkg["version"], "1.23.0")
+        self.assertEqual(pkg["version"], (ROOT / "VERSION").read_text().strip())
         self.assertIn(
             "## Version 1.23: unified built-in subagent delegation and Antigravity .agents alignment",
             (ROOT / "AGENTS.md").read_text(encoding="utf-8"),

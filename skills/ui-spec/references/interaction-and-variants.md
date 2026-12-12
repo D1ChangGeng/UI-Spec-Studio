@@ -28,6 +28,8 @@ Apply [default-deny original UI construction](component-sourcing.md#default-deny
 
 ## Control semantics and focus
 
+Use the relevant [control pattern and error path](interaction-contracts.md#control-behavior) and [accessible operating conditions](adaptive-design.md#establish-accessible-operating-conditions). Check focus during the action as well as after it. When the user initiates a save by keyboard, disabling the focused button can drop focus before success or failure arrives. Keep a guarded, focusable action or deliberately move to an available control, then avoid stealing focus if the person continues editing.
+
 Use native elements or suitable accessible primitives. Name icon-only controls and provide usable targets; hover hints supplement names and touch. Follow each control pattern's focus entry, movement, dismissal and return. When a control disappears, disables itself or closes, never leave keyboard focus stranded on `BODY` or trapped inside a hidden dialog or off-screen panel — after Stop, Save failure, cancellation, item deletion or modal/drawer dismissal, move focus explicitly to the originating trigger, the logical next item or the visible recovery control.
 
 Separate their responsibilities: native controls can carry their platform-provided visual treatment when it fits the target, while unstyled primitives supply semantics, focus and state. A custom visual layer around a primitive still needs its mature visual foundation; using an accessible dependency does not satisfy the whole component's design-source obligation.
@@ -158,6 +160,8 @@ When old and new component families coexist during [staged foundation migrations
 Inspect these boundary transitions directly as part of [migration seam regression](verification.md#scope-regression-across-shared-migrations-and-evolving-code) before advancing to wider rollout waves.
 
 ## Preserve the primary loop and perceived responsiveness
+
+For perceptible waits use [the feedback decision table](interaction-contracts.md#choose-feedback-by-what-is-known). A generic loading string alone leaves the scope and cost of a wait unclear. Use stable skeletons for predictable first-load structure, local busy treatment for uncertain work, measured progress for known totals and retained valid content during refresh. Fast results can appear directly. Pair visual feedback with accessible meaning, truthful outcomes and safe recovery. Exercise cancellation, stale completions and reduced motion.
 
 Identify the continuing operation: conversation preserves its composer; editing preserves the object and selection; task work preserves filters and progress. Supporting evidence or artifacts retain a clear return to that primary work.
 

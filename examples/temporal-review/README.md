@@ -9,7 +9,9 @@ The visible disclosure identifies the 900 ms preview delay. Saving reaches real
 browser Storage. The card expresses preview intent independently of that save.
 The saved-note view keeps an existing persisted version visible during a newer
 save; the first in-flight save shows an explicitly labelled provisional snapshot.
-A newer draft remains editable.
+A newer draft remains editable. The guarded Save button retains keyboard focus
+while writing. Labeled, indeterminate progress follows the operation into the
+saved-note view. Reduced motion leaves the status legible without a moving track.
 
 ## Run the example
 

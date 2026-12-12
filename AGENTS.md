@@ -380,5 +380,8 @@ byte-for-byte). Maintain 10-hop inverse continuity through
 intact, and keep local deterministic verification strictly separate from live host
 session trials and post-merge public release readback.
 
+## Version 1.24 application decisions
 
+Preserve the eight common references, the conditional [application guide](skills/ui-spec/references/scenario-routing.md) and its six linked specialties. Keep risk, source authority, state ownership, visible feedback and a discriminating retest connected. Test alternate decisions under changed conditions and preserve applicable accepted work. Keep examples and browser fixtures out of runtime packages. Check the 50-file distribution against the v1.24 continuity ledger and retain the previous release evidence. Keep actual browser observations distinct from structural checks, agent comparisons and owner approval.
 
+Maintain the [design constitution](skills/ui-spec/CONSTITUTION.md) as a required decision document. Preserve actionable failures, legitimate boundary cases and positive craft expectations. Keep the [casebook](docs/constitution/CASES.md) and provenance outside the installed tree. Structural tests verify distribution and traceability only. Update the source review and inverse ledger when installed guidance changes.

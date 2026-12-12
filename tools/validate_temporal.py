@@ -76,6 +76,7 @@ SNAPSHOT = r"""() => {
     retry_visible: byId('retry').getClientRects().length > 0,
     status_visible: byId('status').getClientRects().length > 0,
     save_disabled: byId('save').disabled,
+    visible_progress: [...document.querySelectorAll('progress')].filter(p => p.getClientRects().length).map(p => p.id),
     front_inert: byId('card-front').inert, back_inert: byId('card-back').inert
   };
 }"""
@@ -214,6 +215,12 @@ def validate(output: Path, browser_path: str | None = None, video: bool = True) 
                                     begin = page.evaluate('performance.now()')
                                     if kind == 'click':
                                         page.locator(target).click()
+                                        if target == '#save':
+                                            action = page.locator('#save')
+                                            expect(action).to_be_focused()
+                                            expect(action).to_have_attribute('aria-disabled', 'true')
+                                            expect(action).to_have_attribute('aria-busy', 'true')
+                                            expect(page.get_by_role('progressbar', name=page.locator('#status').inner_text())).to_be_visible()
                                     elif kind == 'fill':
                                         page.locator(target).fill(value)
                                     elif kind == 'key':
@@ -292,6 +299,8 @@ def validate(output: Path, browser_path: str | None = None, video: bool = True) 
                             note='The first save remains pending after navigation: its provisional snapshot is labelled and actual Storage stays empty until completion.')
                         first_pending = [f['after'] for f in first_save['frames'] if f['after']['view'] == 'collection' and f['after']['status'] == 'saving']
                         assert first_pending
+                        assert all(s['visible_progress'] == ['collection-progress'] for s in first_pending)
+                        expect(page.get_by_role('progressbar')).to_have_count(0)
                         assert all(s['storage']['state'] == 'empty' and s['collection_status'] and s['saved_text'] == initial for s in first_pending)
                         assert all(s['saved_kicker'] == ('Save in progress' if variant == 'desktop' else '正在保存') for s in first_pending)
                         assert stored()['text'] == initial
@@ -308,6 +317,8 @@ def validate(output: Path, browser_path: str | None = None, video: bool = True) 
                         assert {'saving','earlier'} <= states
                         existing_pending = [f['after'] for f in wait['frames'] if f['after']['view'] == 'collection' and f['after']['status'] == 'saving']
                         assert existing_pending
+                        assert all(s['visible_progress'] == ['collection-progress'] for s in existing_pending)
+                        expect(page.get_by_role('progressbar')).to_have_count(0)
                         assert all(s['storage']['text'] == initial and s['saved_text'] == initial and s['collection_status'] for s in existing_pending)
                         assert stored()['text'] == draft
                         expect(page.locator('#note-text')).to_have_value(edit)
@@ -321,6 +332,9 @@ def validate(output: Path, browser_path: str | None = None, video: bool = True) 
                             note='Harness injects a named Storage write failure; the prior persisted value remains.')
                         assert failed['frames'][-1]['after']['status'] == 'failed'
                         assert stored()['text'] == draft
+                        expect(page.locator('#save')).to_be_focused()
+                        expect(page.locator('#save')).to_be_enabled()
+                        expect(page.get_by_role('progressbar')).to_have_count(0)
                         expect(page.locator('#note-text')).to_have_value(edit)
                         recovered = episode('retry-save', 1250,
                             [(0,'restore-write',None,None),(0,'click','#retry',None)],

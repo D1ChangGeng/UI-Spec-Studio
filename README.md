@@ -41,6 +41,20 @@ and build the first reviewable SPEC. Show the result and the evidence behind it.
 
 After reviewing, **“Approved, continue”** carries the accepted direction into the next useful work. **“Use ui-spec: finish”** connects an accepted design to its actual content, behavior and delivery boundary. [Installation and agent options](docs/INSTALL.md) · [Multi-round guide](docs/GUIDE.md)
 
+## When to reject a design
+
+The [design constitution](skills/ui-spec/CONSTITUTION.md) applies at selection, implementation and review. A card that obscures a comparison needs repair. A card that keeps a caption with its image may be exactly right. Preserve what works, reject the specific failure and check what gives the result its character. The Chinese [casebook](docs/constitution/CASES.md), [18 product studies](docs/constitution/PRODUCTS.md) and [12 critiques of archived examples](docs/constitution/COUNTEREXAMPLES.md) show how these decisions work. The [cross-product analysis](docs/constitution/SOFTWARE.md) follows what should stay recognizable and what must change as people switch objects, views and roles.
+
+## How the task changes the interface
+
+A customer checking a late shipment needs a delivery estimate, a package-level exception and a way to get help. A dispatcher working with the same shipments needs aligned deadlines, a persistent selection and a way to retry only the orders that failed. [Follow both paths](skills/ui-spec/references/scenario-routing.md#follow-one-choice-into-code-and-back) from the first decision through a failed update.
+
+Version **1.24** connects [application patterns](skills/ui-spec/references/application-patterns.md) with [domain conventions](skills/ui-spec/references/domain-conventions.md), [adaptive design](skills/ui-spec/references/adaptive-design.md) and [feedback](skills/ui-spec/references/interaction-contracts.md). The [engineering guide](skills/ui-spec/references/frontend-engineering.md) gives state and effects clear owners. [Failure probes](skills/ui-spec/references/quality-recovery.md) help reproduce the wrong outcome, repair the cause and repeat the task.
+
+Try asking the agent to improve a specific path, such as “Keep the latest draft editable during save. Test a slow write, a failed retry and switching languages with the keyboard.”
+
+[1.24.0 review and evidence](docs/REVIEW-v1.24.0.md) · [Release notes](docs/releases/v1.24.0.md) · [Build from source](docs/INSTALL.md#test-a-local-candidate)
+
 ## Unified built-in subagent delegation and zero-adapter installation
 
 Version **1.23** eliminates host-specific custom subagent adapters across every supported tool while aligning Antigravity with `.agents/skills`:
@@ -245,15 +259,17 @@ Before substantive work, the agent reads **eight common references in full**: [w
 
 ## Install, inspect, maintain
 
+Use the commands below to pin [v1.24.0](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.24.0). You can also [build from source](docs/INSTALL.md#test-a-local-candidate).
+
 ```bash
 # Install the portable Skill from the pinned lightweight release package
-npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz" install --agent codex
+npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz" install --agent codex
 
 # Pin this installer to an immutable release version (for any supported host)
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent antigravity
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz install --agent antigravity
 
 # Standard Skills CLI: install the portable Skill ZIP directly
-npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-1.23.0.zip --skill ui-spec -a codex
+npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-1.24.0.zip --skill ui-spec -a codex
 ```
 
 The unified installer supports **Codex, Claude Code, Cursor, OpenCode and Antigravity** through `--agent` with **Node.js 20+ only**—one portable Skill everywhere, with no custom subagent adapters or Python install dependency. Core guidance is Markdown; optional local record helpers use Python 3.10+ and the standard library. [Offline installation and updates](docs/INSTALL.md).

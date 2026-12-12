@@ -175,17 +175,17 @@ class V121CatalogAndLookupTests(unittest.TestCase):
 
 
 class V121SkillConsolidationAndGuidanceTests(unittest.TestCase):
-    def test_portable_skill_has_42_files_and_delegation_in_zip(self):
+    def test_portable_skill_has_50_files_and_delegation_in_zip(self):
         portable = [
             p for p in (ROOT / "skills/ui-spec").rglob("*")
             if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
         ]
-        self.assertEqual(len(portable), 42)
+        self.assertEqual(len(portable), 50)
         with tempfile.TemporaryDirectory() as td:
             outputs = package.build(ROOT, Path(td), include_evidence=False)
             with zipfile.ZipFile(outputs[1]) as archive:
                 names = set(archive.namelist())
-                self.assertEqual(len(names), 42)
+                self.assertEqual(len(names), 50)
                 self.assertIn("ui-spec/references/delegation.md", names)
                 for role in ("researcher", "integrator", "challenger", "experience-observer"):
                     self.assertIn(f"ui-spec/references/roles/{role}.md", names)

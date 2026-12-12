@@ -405,3 +405,7 @@ As rounds accumulate, `Current Design Model` stays proportional to `O(active pro
 ## Optional built-in subagent collaboration
 
 The portable Skill works seamlessly with a single agent and also supports optional multi-agent collaboration across Codex, Claude Code, Cursor, OpenCode and Antigravity using **the host's existing built-in subagents** paired with [delegation guidance](../skills/ui-spec/references/delegation.md) and the four focused role references (`references/roles/{researcher,integrator,challenger,experience-observer}.md`)—with no custom subagent adapters, no extra host registration and no Python installation dependency. See [the v1.23.0 review](REVIEW-v1.23.0.md), [the v1.22.0 source-lineage review](REVIEW-v1.22.0.md), [the v1.21.0 review](REVIEW-v1.21.0.md) and [the earlier v1.20.0 study review](REVIEW-v1.20.0.md) for current and historical evidence boundaries.
+
+## Working from an application task
+
+Start with the [task and its deciding conditions](../skills/ui-spec/references/scenario-routing.md). For a small fix, supply the failing action and the context to preserve. For a new product, describe the audience and a realistic outcome. An example is “Help a dispatcher reassign late deliveries on a phone. Keep the selected shipments and recover when only part of the batch succeeds.” The agent can infer the appropriate surface, compare alternatives and test the consequence of an interrupted action. Inspect what was observed in the integrated product and what remains a hypothesis. See [the candidate review](REVIEW-v1.24.0.md).

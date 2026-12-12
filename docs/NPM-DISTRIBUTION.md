@@ -2,7 +2,9 @@
 
 ## Current authoritative status
 
-**Current verified official release: `ui-spec-studio@1.20.5`.** The package was published directly from the verified GitHub Actions OIDC Trusted Publisher on 2026-11-02, with signed build provenance and public SHA-512 parity against the immutable GitHub Release asset. The same [npm workflow](https://github.com/D1ChangGeng/UI-Spec-Studio/actions/runs/41429988499) passed its second attempt after the initial post-publish CLI read returned stale npm `latest` metadata. The initial manual-bootstrap release `1.20.3` remains independently verified. On 2026-11-02, GitHub Actions [npm candidate verification](https://github.com/D1ChangGeng/UI-Spec-Studio/actions/runs/41397846037) independently confirmed the public registry package identity, byte-for-byte SHA-512 parity with the **v1.20.3 GitHub Release** installer, successful `npx --yes ui-spec-studio@latest` installation, all 37 Skill files, four Codex roles, and reversible migration/restoration of an unmanaged copy.
+Check [the public registry](https://registry.npmjs.org/ui-spec-studio/latest) for the current `latest` version and compare its integrity with the matching [GitHub release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases).
+
+**First verified trusted publication of `ui-spec-studio@1.20.5`.** The package was published directly from the verified GitHub Actions OIDC Trusted Publisher on 2026-11-02, with signed build provenance and public SHA-512 parity against the immutable GitHub Release asset. The same [npm workflow](https://github.com/D1ChangGeng/UI-Spec-Studio/actions/runs/41429988499) passed its second attempt after the initial post-publish CLI read returned stale npm `latest` metadata. The initial manual-bootstrap release `1.20.3` remains independently verified. On 2026-11-02, GitHub Actions [npm candidate verification](https://github.com/D1ChangGeng/UI-Spec-Studio/actions/runs/41397846037) independently confirmed the public registry package identity, byte-for-byte SHA-512 parity with the **v1.20.3 GitHub Release** installer, successful `npx --yes ui-spec-studio@latest` installation, all 37 Skill files, four Codex roles, and reversible migration/restoration of an unmanaged copy.
 
 The initial npm first-publish command succeeded but its immediate `npm view` returned a transient 404 while the registry processed the new package. A subsequent public readback and actual `npx` execution succeeded. **Do not republish the same package version.** `tools/bootstrap-npm.ps1` now detects an already-published byte-identical version and accepts it without a registry write. After a new first publish, it retries registry verification and distinguishes accepted publication from eventual public readback.
 
@@ -12,10 +14,10 @@ The permanent, version-independent user command is:
 npx --yes ui-spec-studio@latest
 ```
 
-A fixed GitHub Release URL remains an immutable fallback. Do not use `releases/latest/download/ui-spec-installer.tgz` as an npm package specifier: npm may reuse stale cached bytes for its unchanged URL.
+A fixed GitHub Release URL becomes available once that version is published. For an unpublished candidate, use the [local installer](INSTALL.md#test-a-local-candidate). Do not use `releases/latest/download/ui-spec-installer.tgz` as an npm package specifier: npm may reuse stale cached bytes for its unchanged URL.
 
 ```powershell
-npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz" install --agent codex --global --migrate
+npx --yes "https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz" install --agent codex --global --migrate
 ```
 
 ### Legacy Windows installation migration
@@ -98,7 +100,7 @@ The official public installer is now the primary entry point in both READMEs. Th
 
 1. Public npm registry reports the expected `ui-spec-studio@VERSION` and `dist-tags.latest`, and the published `repository` identity is correct.
 2. The public npm tarball integrity matches the reviewed GitHub candidate (or any explicitly reviewed alternative with provenance).
-3. On a clean project, `npx --yes ui-spec-studio@latest` installs the complete portable Skill (42 files in `v1.23+`, including focused built-in subagent role references) with zero custom-agent adapters or Python dependency.
+3. On a clean project, `npx --yes ui-spec-studio@latest` installs the complete portable Skill (50 files in `v1.24.0`, including focused built-in subagent role references) with zero custom-agent adapters or Python dependency.
 4. On Windows, the **npm-named** command safely migrates an older unowned Codex Skill with original backup and uninstall restoration.
 5. Cross-platform installer and actual terminal UX CI passes; the install path never clones the full repository.
 6. Both READMEs and `docs/INSTALL.md` use the same canonical npm entry point.

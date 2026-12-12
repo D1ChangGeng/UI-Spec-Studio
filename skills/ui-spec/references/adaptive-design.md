@@ -1,0 +1,57 @@
+# Compose for the task and its environment
+
+Use this alongside [visual principles](principles.md) to assess mature sources, configure them and inspect the integrated surface. A visual symptom may come from the wrong representation, content or behavior. Diagnose that before changing decoration. Preserve the [source and authorization boundary](component-sourcing.md#default-deny-original-ui-construction).
+
+## Make a visual decision before tuning tokens
+
+Name what must be recognized immediately, what must be compared at the same time and where attention should land after an action. Use real content and the actual viewing distance. Inspect the whole frame, then the relationships carrying those answers.
+
+| Intent | Relationship to seek in a candidate | What would make it fail |
+|---|---|---|
+| Build confidence in an unfamiliar product | A distinctive subject, clear promise, evidence at readable scale and a credible action. Align type and crop around the subject. | Headline and stock decoration compete, the actual product is too small to judge or the action omits a condition |
+| Read and understand | A durable text measure, consistent baseline rhythm, distinguishable heading levels, captions near their subjects and quiet navigation | A wide column exhausts scanning, sticky chrome blocks anchors or every paragraph is a separate panel |
+| Compare under time pressure | Persistent identifiers, shared axes or column edges, aligned units, stable row rhythm, selective emphasis on exceptions | Repeated containers break alignment, every cell is a badge or a live resort moves the pointer target |
+| Concentrate on a creative object | The canvas, document or media dominates. Tools form stable groups around the selection. A strong visual identity can live in typography, controls and material. | Promotional chrome competes with the work, transient tools hide the selection or focus disappears on dark imagery |
+| Decide under risk | Action, object, consequence, uncertainty and edit path form a visible group. Status and danger remain distinguishable from brand accent. | Terms are visually demoted, the recipient is truncated, two opposing actions share visual weight or color carries the only warning |
+
+Compare materially different directions with equivalent content. Read the first fixation, the next likely scan and the action destination as a design hypothesis. A screenshot cannot establish actual eye tracking. When every section shouts, first remove duplicate copy or repeated labels, align shared edges and narrow the range of emphasis. When a surface feels blank, examine scale, subject, sample data, line length and missing structure before adding ornament. Retain intentional negative space. Inspect both a quiet resting frame and a populated exception.
+
+### Keep visual relationships editable
+
+- Map the adopted type ramp to actual roles. Verify loaded font and script coverage, cap or ideograph height, line wrap, ascenders, diacritics and fallback metrics. A display face may suit a short editorial title and fail in a repeated tool label. Use proportional text for prose and tabular figures or aligned decimal places where comparison benefits. Check long IDs and sign, percent and unit alignment.
+- Use source spacing and alignment to express hierarchy. Related label, value and error sit closer than separate decisions. Delineate groups first through proximity, headings and shared baselines. Reserve panels, shadows and separators for boundaries with meaning, including intentionally flat publication layouts. Inspect density against target precision and scanning volume. Avoid shrinking text to fit an oversized toolbar.
+- Bind brand, neutral, selected, focus, invalid, caution, disabled and data-series roles separately. Inspect hover, focus plus selection, busy and error on their actual backgrounds and in forced colors. A bright status field may need a quieter surface and stronger text. In imagery use the source's responsive art direction, scrim or adjacent caption where contrast varies. Check the worst crop and frame. Retain informative details and authorized subjects.
+- Use one identifiable motion relationship for orientation, such as the selected item's connection to detail. Reduce repeated entrances when updates are frequent. If an interrupt leaves a hidden layer interactive, repair hit-testing and focus ownership before tuning easing. Inspect [quiet alternatives and actual time](interaction-and-variants.md#motion).
+
+## Recompose at the point of failure
+
+Measure the **usable region** inside real navigation, safe areas, split windows, zoom, software keyboard and embedded containers. Start with content minimums, preferred reading width, minimum operable targets and what must remain simultaneous. Find where those constraints collide by resizing continuously, including short heights and intermediate widths. Test just before and after **each consequential change**. A named phone width is a sample.
+
+- **Persistent to sequential.** In a queue, keep list and detail side by side while both remain useful. When one must take over, carry the selected ID, scroll anchor, filters, draft and a route back. A supporting inspector has meaning only beside its object and can become a temporary sheet. A new document or shareable detail may require a route. See [Android adaptive layouts](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) for the distinction. Verify resize while editing, rotation, Back and direct entry. Keep one active semantic instance and state owner through the swap.
+- **Prioritize and disclose.** Keep the object, main task and critical warning visible. Group secondary commands into a labeled overflow with keyboard access. A high-volume command may need visible placement even on a phone. Reflow form groups in reading order. Do not use CSS visual ordering to contradict the keyboard path. Recompose tables by importance only when row-level reading still works. Preserve aligned comparison through a labeled local scroll region when simultaneous axes matter.
+- **Fluid between changes.** Prefer intrinsic sizing, wrapping, flexible tracks and sensible bounded measure. Use container queries for reusable regions whose width varies independently and viewport or platform features for shell behavior. Inspect minimum content widths, unbreakable strings, replaced media, flex/grid min sizes, transforms, safe-area padding and portal clipping. Fix the overflowing owner. A page-wide overflow clip can erase content, focus and evidence of the bug.
+- **Protect input.** Keep focused fields, hints, validation and submit or recovery reachable above the keyboard. Recheck nested scrolling, fixed footers, keyboard navigation and focus reveal with real browser chrome. Dynamic viewport units can help with browser bars but do not guarantee virtual-keyboard clearance. Use platform insets and observed viewport behavior. Keep pinch zoom available.
+
+## Respect the platform
+
+Use the actual host's current conventions and input APIs. A compact desktop window can have a precise pointer. A wide tablet may require touch, keyboard and pen on the same surface.
+
+| Context | Adaptation and revealing check |
+|---|---|
+| Web, desktop productivity and split panes | Keep links openable, reload and history meaningful, menus and shortcuts discoverable. Check Tab, Escape, context menus, window resize, deep links, multiple tabs and OS contrast settings. |
+| Native mobile, mobile web, mini-app and WebView | Honor host back gestures and navigation stack, system permission return, safe areas, orientation and one-handed reach. Verify denied permission, background and resume, platform text enlargement and an actual soft keyboard. Browser emulation alone leaves these hardware claims open. |
+| Pen, touch, foldable and large display | Separate scroll, selection and direct manipulation. Allow reasonable imprecision. Keep paired content across a hinge where supported and the primary action away from occlusion. Try a posture or input change mid-task. |
+| TV, console and remote | Favor readable distance, persistent target focus and predictable directional neighbors. Restore focus after playback and test every edge plus Back without a pointer. [Android TV navigation](https://developer.android.com/training/tv/get-started/navigation) is one platform example. |
+| Watch, ambient display and notification | Prioritize urgency, short value and a safe quick action. Show freshness and a handoff for longer work. Verify privacy on a locked display, delayed delivery and interrupted return. |
+| Kiosk, outdoors and shared equipment | Adapt reach, glare, language, timeout warning, privacy reset and alternative inputs. Check a second user after abandonment and the real peripheral. |
+| Spatial or immersive workspace | Keep reference anchors stable, support seated and alternate input where applicable, offer recenter, comfortable motion and a usable exit. Verify occlusion, legibility at depth and device comfort on target hardware. |
+
+## Establish accessible operating conditions
+
+For web work identify the applicable standard and project target. When unspecified, use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as an engineering baseline and check relevant success criteria and exceptions. These probes cover a subset. Platform guidance, user needs or a contract may be stricter.
+
+- Check text against actual backgrounds. For AA contrast minimum, normal text needs 4.5:1 and qualifying large text 3:1, subject to exceptions. Required control, state and graphical information generally needs 3:1 against adjacent colors under non-text contrast. Check real focus, gradients and translucency. Preserve meaning without color.
+- Exercise text enlargement to 200% and reflow at the equivalent of 320 CSS px for vertically scrolling content, such as 1280 CSS px at 400% browser zoom. For horizontally scrolling content such as vertical writing check the applicable 256 CSS px height condition. Keep necessary two-dimensional content scoped to its own region. Resize and true zoom provide different evidence. Check user text spacing overrides, including increased line, paragraph, word and letter spacing where applicable.
+- Apply the 24 × 24 CSS px AA pointer-target minimum with its spacing and other exceptions. This is a conformance condition, not a comfortable target for every device. Follow applicable platform target sizes, especially for touch. Ensure focus is visible, ordered and not entirely obscured by authored content. Aim for full visibility. Support keyboard access and a non-drag single-pointer path where dragging is nonessential.
+- Inspect meaning with semantics, reduced motion, forced colors, magnification, keyboard and relevant assistive technology. Check [control and announcement contracts](interaction-contracts.md) and a real task with a screen reader where possible. A DOM snapshot cannot establish speech, comprehension or conformance.
+- Set language and [direction](https://www.w3.org/International/questions/qa-html-dir) at the right boundary. Use logical layout properties, isolate embedded identifiers and unknown-direction names, mirror directional navigation deliberately and verify numbers, product marks, timelines and media controls in context. Try mixed-script data, local date and numeral formats and text expansion with real translations. Preserve [content intent](content-design.md#localize-the-message-and-its-composition).

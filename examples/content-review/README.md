@@ -65,3 +65,7 @@ The runner checks Chinese and English, both themes and four CSS viewports (390×
 Race cases use Playwright's controlled clock so the outcome does not depend on test-machine speed. They establish state ordering, not a performance score. The optional `--in-memory` mode uses a simulated storage object and reports native persistence and startup-read checks as unverified. The default HTTP run uses actual browser storage, with explicitly injected faults for recovery cases.
 
 Passing assertions and producing screenshots establish their stated mechanics. Open the captured images to judge composition and reading rhythm. Independent end-user comprehension, production APIs and real-device/service performance retain their own evidence.
+
+## Feedback during a write
+
+The deliberately slow fixture path uses a named native indeterminate progress element. The short path acknowledges the action immediately and skips the moving indicator. The button keeps keyboard focus with an unavailable state guarded in the submit handler. Changing language updates the label without replacing the pending write. A completed write leaves focus where the person moved. The fixture delays are controlled test inputs and do not predict production latency.

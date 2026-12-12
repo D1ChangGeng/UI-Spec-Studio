@@ -41,6 +41,22 @@ npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang 
 
 审阅通过后，只需说 **「本轮通过，继续」**，Agent 就会沿已确认的方向推进下一项有价值的工作；使用 **「ui-spec: finish」**，则会将已确认的设计接入真实内容、功能或作品的发布环境。[安装与宿主选项](docs/INSTALL.md) · [多轮使用指南](docs/GUIDE.md)
 
+## 哪些设计应当退回
+
+[设计宪法](skills/ui-spec/CONSTITUTION.md)约束选型、实现和验收。不能靠精美样张掩盖虚构承诺、不可用的操作或消失的焦点。视觉上也有退回条件。例如卡片一旦切断比较就要改，能把作者和图片正确绑定时则应保留。修复缺陷之后，还要指出界面值得留下的设计品质。
+
+[十八条宪法的制定依据](docs/constitution/README.md) · [通用软件的设计判断](docs/constitution/SOFTWARE.md) · [18 款现代软件细读](docs/constitution/PRODUCTS.md) · [12 组实验反例与实测](docs/constitution/COUNTEREXAMPLES.md) · [首轮案例](docs/constitution/CASES.md)
+
+## 同一批订单，为什么需要两种界面
+
+顾客查看延误订单，首先要知道哪个包裹受影响、预计何时送达、能否改约。调度员面对同一批订单，需要对齐截止时间，批量改约后保留已成功的结果，只重试可恢复的失败项。[完整推演](skills/ui-spec/references/scenario-routing.md#follow-one-choice-into-code-and-back)展示了任务差异如何改变布局、状态归属和验收方式。
+
+**1.24** 将[应用形态](skills/ui-spec/references/application-patterns.md)与[行业惯例](skills/ui-spec/references/domain-conventions.md)、[设备与视觉适配](skills/ui-spec/references/adaptive-design.md)、[操作和反馈](skills/ui-spec/references/interaction-contracts.md)结合。[前端工程指南](skills/ui-spec/references/frontend-engineering.md)说明状态和副作用由谁管理，[故障复查方法](skills/ui-spec/references/quality-recovery.md)帮助定位、修复并重放出错的操作。
+
+可以直接给出具体任务，例如「保存笔记期间允许继续输入，用键盘测试慢速写入、失败重试和切换语言。确认之前的保存结果不会覆盖新草稿。」
+
+[1.24.0 审查与验证边界](docs/REVIEW-v1.24.0.md) · [版本说明](docs/releases/v1.24.0.md) · [从源码构建](docs/INSTALL.md#test-a-local-candidate)
+
 ## 统一内置子 Agent 委派与零适配器纯 Skill 安装
 
 **v1.23** 在全部受支持宿主上统一收口为单一便携 Skill 分发，不再维护或安装自定义子 Agent，并将 Antigravity 全局路径对齐至 `.agents/skills`：
@@ -231,12 +247,14 @@ Agent 需要判断**用户应该理解什么、信息由哪里承担、怎样自
 
 ## 安装、验证与维护
 
+以下命令固定安装 [v1.24.0](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.24.0)。也可以[从源码构建](docs/INSTALL.md#test-a-local-candidate)。
+
 ```bash
 # 固定版本安装轻量安装器（可通过 --agent 切换任意受支持宿主）
-npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-installer.tgz install --agent codex
+npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-installer.tgz install --agent codex
 
 # 固定正式发布版本安装纯便携 Skill ZIP
-npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.23.0/ui-spec-1.23.0.zip --skill ui-spec -a codex
+npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-1.24.0.zip --skill ui-spec -a codex
 ```
 
 统一安装器通过 `--agent` 支持 **Codex、Claude Code、Cursor、OpenCode 和 Antigravity**，仅需 **Node.js 20+**，全宿主分发同一份便携 Skill，不再安装任何自定义子 Agent 适配器。核心参考以 Markdown 提供；可选本地记录辅助工具使用 Python 3.10+ 标准库。[离线安装与更新](docs/INSTALL.md)。

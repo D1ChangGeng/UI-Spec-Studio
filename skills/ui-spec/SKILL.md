@@ -1,11 +1,11 @@
 ---
 name: ui-spec
-description: "Design coherent screen experiences and connect approved designs to real behavior. For product UI, UI SPECs, READMEs, docs, diagrams, visual media; intent-grounded research, experience alignment, evidence planning, visual exploration, candidate comparison, art direction, expressive contrast, perceptual/temporal inspection, default-deny original UI construction with scoped W1-W3 authorization, mature-resource adoption, local trials, asset engineering, brand/type/2D/3D/media craft, content design, UX writing, multilingual type, responsive/a11y review, complete states, theme/language variants, performance, real integration, cross-session resumption, living SPEC horizon, brownfield drift reconciliation, staged shared-system migrations, sustainable record compaction. Expand analogies into experience questions; combine text/visual/behavioral evidence by impact and uncertainty. Leads goal or continuation via init, iterate, audit, finish and optional shape, preserving independent expression and verifying actual use."
+description: "Design, build, debug and audit modern apps, UI SPECs, READMEs, docs, diagrams and visual media. Infer tasks, domain conventions and platform needs. Adapt forms, dashboards, commerce, editors, AI and hybrid journeys. Use intent-grounded research, evidence planning, visual exploration and candidate comparison. Apply art direction, expressive contrast, mature reuse, local trials, asset engineering, brand, type, 2D/3D, content design, UX writing and multilingual typography. Default-deny original UI construction with scoped W1-W3 authorization. Cover feedback, recovery, accessibility, responsive layouts, motion, theme and locale variants, frontend architecture, state, performance, real integration, testing and perceptual/temporal review. Resume across sessions, manage the SPEC horizon, reconcile brownfield drift, migrate shared systems and compact records. Expand analogies by impact and uncertainty. Use init, iterate, audit, finish and optional shape. Preserve independent expression and verify actual use."
 license: MIT
 compatibility: "A coding agent with project-file access. Implementation needs project execution; visual review needs browser and image-inspection tools. Network access supports reference research. Optional record helpers require Python 3.10+."
 metadata:
   author: D1ChangGeng
-  version: "1.23.0"
+  version: "1.24.0"
 ---
 
 # UI Spec Studio
@@ -34,6 +34,8 @@ Apply the same discipline across product UI, UI SPECs, `README` files, documenta
 
 ## Reading contract
 
+**Read the [Design constitution](CONSTITUTION.md) in full before design work.** Apply it during selection, implementation and audit. Include it in every specialist design brief.
+
 Before substantive UI SPEC planning, implementation or review, **read all eight common references in full**. They form one complementary professional foundation; reading all eight together supplies connected judgment before unforeseen layout, sourcing, asset, content or verification tensions arise. Use the host's file-reading capability and continue truncated reads until complete; reuse already-loaded current text in the same session, and re-read whenever content is unavailable or uncertain.
 
 ### Eight common references (read in full)
@@ -55,6 +57,7 @@ Read these as the task requires:
 
 | Resource | When to read or use |
 |---|---|
+| [Application decisions](references/scenario-routing.md) | For application work, identify the user's task, risk and environment before choosing a surface. Follow the relevant pattern, domain, adaptive design, interaction, engineering and verification sections. Challenge the choice with a realistic failure, repair its cause within scope and repeat the task. |
 | [Integration](references/integration.md) | **required for `finish`** and any work involving real data, authority, persistence or consequential business behavior |
 | [Design evidence map](references/evidence-map.md) | When establishing or revising consequential L0–L5 coverage, decisions, shared dependencies or provenance claims |
 | [Evidence-to-action rules](references/evidence-actions.md) | Before expanding a consequential commitment or deciding how an open high-impact gap governs the next action |

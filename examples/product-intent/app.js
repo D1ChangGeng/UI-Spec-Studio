@@ -5,17 +5,25 @@
   const root = document.documentElement;
   let timer = null;
   let activeRequest = 0;
-  let lastQuestion = '';
   let returnFocus = null;
+  let retryTarget = null;
+  let draftRevision = 0;
   function cancel(message) {
     activeRequest += 1;
     clearTimeout(timer);
     timer = null;
+    const wasOnStop = document.activeElement === $('stop');
     document.querySelector('.pending')?.remove();
+    if (retryTarget) retryTarget.hidden = false;
+    retryTarget = null;
+    for (const button of $('thread').querySelectorAll('.error button')) button.disabled = false;
+    $('thread').setAttribute('aria-busy', 'false');
     $('stop').hidden = true;
     $('send').hidden = false;
     $('send').disabled = !$('question').value.trim();
-    if (message) $('feedback').textContent = message;
+    $('feedback').classList.remove('sr-only');
+    $('feedback').textContent = message || '';
+    if (wasOnStop) $('question').focus();
   }
   function openDialog(dialog) {
     returnFocus = document.activeElement;
@@ -67,34 +75,64 @@
     if (root.dataset.model === 'documents') openNote(button.textContent.split('今天')[0].trim());
     else { resetConversation(); $('question').value = button.dataset.topic; $('send').disabled = false; }
   });
-  $('question').addEventListener('input', () => { $('send').disabled = !$('question').value.trim(); });
+  $('question').addEventListener('input', () => {
+    draftRevision += 1;
+    $('send').disabled = !$('question').value.trim();
+  });
   $('question').addEventListener('keydown', (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.isComposing && $('stop').hidden) {
       event.preventDefault(); $('composer').requestSubmit();
     }
   });
-  function submit(question, repeated = false) {
+  function submit(question, retrying = null, submittedRevision = draftRevision) {
+    if (!$('stop').hidden) return;
+    const fromButton = document.activeElement === $('send') || retrying?.contains(document.activeElement);
     cancel();
     const token = activeRequest;
-    lastQuestion = question; root.classList.add('has-result');
+    root.classList.add('has-result');
     document.querySelector('.welcome').hidden = true; $('suggestions').hidden = true;
     $('thread').hidden = false; $('feedback').textContent = '';
-    if (!repeated) {
+    if (!retrying) {
       const user = document.createElement('div'); user.className = 'message user'; user.textContent = question; $('thread').append(user);
     }
-    const pending = document.createElement('p'); pending.className = 'pending'; pending.setAttribute('role', 'status'); pending.textContent = '正在组织示例结果…'; $('thread').append(pending);
-    $('thread').scrollTop = $('thread').scrollHeight;
-    $('send').hidden = true; $('stop').hidden = false;
     const mode = $('response').value;
+    const pending = document.createElement('p');
+    pending.className = 'pending';
+    const message = '正在组织示例结果…';
+    $('thread').setAttribute('aria-busy', 'true');
+    $('feedback').textContent = message;
+    $('feedback').classList.add('sr-only');
+    if (mode === 'slow') {
+      const progress = document.createElement('progress');
+      progress.setAttribute('aria-label', message);
+      pending.append(progress);
+    }
+    pending.append(message);
+    // A retry stays next to its original question even after newer turns.
+    if (retrying) {
+      retryTarget = retrying;
+      retrying.before(pending);
+      retrying.hidden = true;
+      pending.scrollIntoView({block: 'nearest'});
+    } else {
+      $('thread').append(pending);
+      $('thread').scrollTop = $('thread').scrollHeight;
+    }
+    for (const button of $('thread').querySelectorAll('.error button')) button.disabled = true;
+    $('send').hidden = true; $('stop').hidden = false;
+    if (fromButton) $('question').focus();
     timer = setTimeout(() => {
       if (token !== activeRequest) return;
       const thread = $('thread');
       const followLatest = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 48;
-      cancel();
       const answer = document.createElement('article'); answer.className = 'message answer';
       if (mode === 'error') {
         answer.classList.add('error'); answer.textContent = '演示请求失败。问题已保留，可重试。';
-        const retry = document.createElement('button'); retry.textContent = '重试'; retry.onclick = () => { answer.remove(); submit(question, true); }; answer.append(retry);
+        const retry = document.createElement('button');
+        retry.textContent = '重试';
+        // Retrying an older turn must not claim a new draft with identical text.
+        retry.onclick = () => submit(question, answer, submittedRevision);
+        answer.append(retry);
       } else {
         const label = document.createElement('span'); label.className = 'response-label'; label.textContent = 'STUDY · 演示回答'; answer.append(label);
         const amount = mode === 'long' ? 10 : 2;
@@ -104,10 +142,13 @@
           answer.append(p);
         }
         const source = document.createElement('button'); source.className = 'source-button'; source.textContent = '查看演示来源 01'; source.onclick = () => openDialog($('source-dialog')); answer.append(source);
-        if ($('question').value.trim() === question) $('question').value = '';
-        $('send').disabled = !$('question').value.trim();
+        if (submittedRevision === draftRevision && $('question').value.trim() === question) {
+          $('question').value = '';
+        }
       }
-      $('thread').append(answer);
+      retrying?.remove();
+      pending.replaceWith(answer);
+      cancel();
       if (followLatest) thread.scrollTop = thread.scrollHeight;
       $('feedback').textContent = mode === 'error' ? '可调整模拟响应后重试。' : '示例结果已就绪，可继续追问。';
     }, mode === 'slow' ? 1800 : 180);

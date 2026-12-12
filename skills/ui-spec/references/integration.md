@@ -34,6 +34,8 @@ Determine actual product maturity. In an unreleased build, evolve current code a
 
 ## 2. Establish the behavior contract
 
+For implementation, use [frontend engineering](frontend-engineering.md) to choose rendering and component boundaries, scope state by lifetime, handle stale reads and uncertain writes, protect data and measure cost. Map the actual authority's outcomes to [distinct user remedies](interaction-contracts.md#distinguish-outcomes-with-different-remedies). Prove the critical contract in a representative path before repeating it across the application.
+
 Trace each meaningful action:
 
 `Visible control → UI intent/state → application action → trusted owner → persisted or computed result → feedback and recovery`

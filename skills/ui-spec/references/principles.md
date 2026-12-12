@@ -22,6 +22,8 @@
 
 ## Understand the strength of each statement
 
+Use the [design constitution](../CONSTITUTION.md) for the decision when a failure signature appears. A decorative wrapper that severs a comparison needs repair even when its tokens match the system. A deliberate boundary that keeps a caption with its subject should survive the same critique. Require an identifiable positive quality in either solution.
+
 **Invariants — requirements:** readable content, comprehensible hierarchy, valid task paths, accessible controls, visible focus, accurate state, stable shared structure, coherent feedback, truthful claims, inspectable evidence and trusted business boundaries.
 
 **Implementation invariant:** apply [default-deny original UI construction](component-sourcing.md#default-deny-original-ui-construction) across every visible design responsibility governed by this reference. Use the perceptual methods, calibrations and visual grammar below to discover, compare, configure, harmonize and adapt mature work or faithfully translate a complete approved design. Original visual construction requires a qualifying, narrowly authorized [W1–W3 exception](component-sourcing.md#closed-original-construction-allowlist); knowing a craft calibration, viewing a screenshot or recognizing a simple shape does not supply that permission.
@@ -43,6 +45,8 @@ Develop independent expression through mature resource selection, source-backed 
 Coordinate strong focal elements and supporting echoes. Repair concrete failures in contrast, reachability, motion or resource cost while preserving confirmed expression. Reposition, mask, pause during input or change delivery where evidence supports it. A necessary direction change is explicit. [Verification](verification.md) assesses experience validity and expressive completion independently.
 
 ## Define a positive, inspectable craft target
+
+Use [adaptive design](adaptive-design.md) when deciding what must stay visible together, what can move and what must remain recognizable on return. Choose a visual hierarchy for the task, then challenge it with real density, another input and an exception state. Treat measurements, example widths and decorative treatments below as context-dependent diagnostics. Reaching a familiar proportion is little help if it separates a critical value from its label or hides an action at zoom.
 
 State what the finished design should make understandable and what distinct character it should communicate. Identify a reference or a local probe for each defining quality, keeping its content, viewport, medium and actual observation conditions visible. Compare the organization and principal relationships before ornament; inspect identity-bearing details before making minor aesthetic corrections. A mechanically valid layout may still lack a convincing organizing idea, while an expressive composition may still obscure a user's next action.
 
