@@ -43,7 +43,7 @@ After reviewing, **“Approved, continue”** carries the accepted direction int
 
 ## When to reject a design
 
-The [design constitution](skills/ui-spec/CONSTITUTION.md) applies at selection, implementation and review. A card that obscures a comparison needs repair. A card that keeps a caption with its image may be exactly right. Preserve what works, reject the specific failure and check what gives the result its character. See the [casebook and counterexamples in Chinese](docs/constitution/CASES.md).
+The [design constitution](skills/ui-spec/CONSTITUTION.md) applies at selection, implementation and review. A card that obscures a comparison needs repair. A card that keeps a caption with its image may be exactly right. Preserve what works, reject the specific failure and check what gives the result its character. The Chinese [casebook](docs/constitution/CASES.md), [18 product studies](docs/constitution/PRODUCTS.md) and [12 critiques of archived examples](docs/constitution/COUNTEREXAMPLES.md) show how these decisions work.
 
 ## How the task changes the interface
 

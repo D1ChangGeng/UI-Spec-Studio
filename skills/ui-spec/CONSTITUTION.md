@@ -89,6 +89,54 @@ Compare equivalent elements side by side and in context. Check contrast on actua
 
 Observe the condition most likely to break the relationship. Try real content growth, a layout boundary, an interrupted transition, a keyboard, return navigation or a late update. Keep orientation and meaningful control through the change. A purposeful interruption may protect a transaction. Verify the way back.
 
+## Craft under repeated use
+
+Use these articles when their conditions arise. Compare the work at the same scale and stage as the reference. An empty start screen, a populated session and a release illustration answer different questions. Set aside the device frame, tutorial arrows, magnifier, promotional backdrop and compositing effects. Inspect what a person actually reads and operates. A successful behavior fixture can be a poor visual reference. A familiar product can contain a weak treatment.
+
+### C13 Give space back after arrival
+
+**Reject the introduction that never ends.** In a returning workspace, do not stack a house brand, slogan, explanatory banner, mode title, breadcrumb, section number and empty welcome above the thing already in progress. Reject dashboards that spend the best reading area explaining what the visible tools already say. Keep research controls and implementation notes out of product navigation.
+
+Return to an existing item. Trace the path from its name to the first editable line, result or decision. Temporarily suppress one redundant layer. Look for recovered space, a displaced control and a missing clue at both narrow and wide sizes. Keep the location, switch, risk disclosure or teaching step that prevents a real mistake. A quiet title and space around a deliberately chosen work can be the experience.
+
+### C14 Keep the eye on the same line
+
+**Reject rows that have to be decoded again on every pass.** A folder, tiny status ring, avatar and check can occupy identical boxes and still pull the text in different directions. Do not let optional icons, extra badges, hover tools, selection borders or changing counts push names and actions sideways.
+
+Follow the visible ink. Compare a round glyph with a square one, align a two-line title to its marker and group its explanation beneath the text. Keep repeated trailing facts easy to find across rows. Test a missing marker, mixed scripts, a count gaining a digit and focus moving down the list. Tune size, stroke, offset, spacing and contrast at the shared component. Preserve usable hit areas, visible focus and legible secondary text. Intentional indent should explain ancestry.
+
+### C15 Show what shares a working surface
+
+**Reject equal floating containers for a continuous task.** Do not lift every pane off the background, round every seam or give navigation, canvas, selection and popup the same shadow. Conversely, do not erase the edge that tells people which pane owns a command, which value belongs to a plot or where scrolling happens.
+
+Read the boundaries from the task. A timeline can share a time position with a viewer. Price and indicator panes can share time while keeping separate units. Preserve that alignment through resizing. Anchor a transient picker to the property it changes. Open it over the most crowded item, dismiss it and find that item again. A separate surface is justified by a change of scope, depth or manipulation.
+
+### C16 Keep the answer readable and the draft distinct
+
+**Reject a conversation made of interchangeable message cards.** Do not give a short request, a long answer, its citations, a nested quote, a failed attempt and the current draft identical visual mass. Avoid repeating the same avatar, heading, boxed paragraph and action strip at every line. Never let a growing composer silently cover the evidence needed for the reply.
+
+Read one dense exchange. Give the answer a steady text edge and a clear rhythm through paragraphs, lists, code and quotations. Keep retry at the failed turn. Distinguish a submitted copy from an editable draft without discarding either. Check several lines of input, an attachment, an open citation and the on-screen keyboard together. Keep frequent actions near the input and occasional tools discoverable. Multi-person channels still need clear authorship.
+
+### C17 Expose the exception inside ongoing work
+
+**Reject both an opaque “working” spectacle and an undifferentiated wall of tool output.** Do not repeat the entire log as a checklist, a progress card and a side panel. Never bury a blocked step, changed file, approval scope or failed operation in collapsed routine detail, or suggest that an activity trace proves success.
+
+Separate what has happened, what is happening and what needs a decision. One quiet indented result can explain a completed read. Show a change against its file and a decision against the affected action. Keep detailed evidence reachable. With simultaneous tasks, distinguish similarly named sessions, interrupt one and return from another. Check that the status, permission, stop control and outcome still belong to the right task. An audit console may legitimately foreground the full trace.
+
+### C18 Make character survive real content
+
+**Reject borrowed atmosphere that vanishes when the demo ends.** A muted palette, ornamental emblem, dramatic display face, bright gradient or immaculate empty state cannot supply the missing craft of an ordinary item. Do not import keynote lighting, poster margins or a marketing crop into the operating surface by default. Do not bleach away a product's strongest visual idea in pursuit of a tidy shell.
+
+Follow an expressive choice into a second state. A travel map can become a personal route history. A focus character can embody elapsed effort. A restrained tool may earn its character through exceptionally stable type, precise selection and quiet changes of emphasis. Replace the perfect example with an awkward title, mundane data or different media. Locate the exact detail that still makes the product distinctive. Protect it while repairing anything that competes with the work. A ceremonial completion can deliberately break the everyday rhythm.
+
+## Resolve apparently conflicting examples
+
+Apply the relationship you observed in the relevant version. These comparisons illustrate the decisions. They confer no authority to copy a product or assume its behavior.
+
+- **Keep a useful seam.** Linear's quieter navigation can lose dividers because indentation, the selected row and the text edge already separate the items. Notion's adjacent date columns can need hairlines. TradingView can use a common time position across otherwise separate plots. Remove one boundary and check which item, value or instant becomes harder to identify.
+- **Choose the unit people return to.** ChatGPT can let the answer read like a document. A Claude Code terminal trace needs a short result under the action that produced it. Parallel Antigravity sessions need distinct local titles. T3 Code can justify a repeated status when one occurrence locates a task and another names the work inside it. Switching the reading unit should change the composition.
+- **Try to disprove the improvement.** In a study interface, hiding explanatory copy freed two lines on a narrow screen. At desktop width the switch and copy had shared a row. The same removal gained no height and moved the switch across the screen. Removing the entire band lost a required mode. Preserve the switch and judge each layout separately. Never certify a cleaner screenshot while ignoring the displaced task.
+
 ## A clean result still has to be good
 
 Being free of violations is insufficient. For the chosen direction, point to what makes this rendition worth keeping. A title and crop can establish an unmistakable editorial voice. A quiet, dense tool can make a complicated comparison feel immediate. An expressive environment can give an ordinary action character without taking it over.
