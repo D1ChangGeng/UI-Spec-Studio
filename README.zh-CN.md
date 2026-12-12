@@ -27,7 +27,15 @@ npx --yes ui-spec-studio@latest
 npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang zh
 ```
 
-`--migrate` 会备份旧安装并在卸载时恢复；没有旧版未托管目录时，不需要此参数。交互终端也可直接选择备份迁移。作为独立备用渠道，仍保留 [v1.23.0 固定版本的 GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.23.0)，但不要用 GitHub `releases/latest/download/*.tgz` 作为 `npx` 地址，以免命中旧缓存。
+仅在迁移未托管的旧安装时使用 `--migrate`。安装器会先备份旧目录，卸载时再恢复。也可以在向导里选择备份迁移。
+
+若 Codex 中的 Skill 已由本安装器管理，请在项目目录运行以下升级命令。全局安装请加上 `--global`。
+
+```bash
+npx --yes ui-spec-studio@latest install --agent codex --upgrade
+```
+
+需要固定版本时，可直接从 [v1.24.0 的 GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.24.0) 下载。请勿将 GitHub 的 `releases/latest/download/*.tgz` 用作 `npx` 地址，以免命中旧缓存。
 
 安装器采用分步终端向导，显示文件校验、宿主选择与安装进展（**仅需 Node.js 20+**，不再依赖 Python 或自定义子 Agent 适配器）。Antigravity 与 Codex 均统一安装至 `.agents/skills/ui-spec`（项目级）和 `~/.agents/skills/ui-spec`（`--global`）：Antigravity 全局安装会自动清理更高优先级的旧版 `~/.gemini/config/skills/ui-spec` 防遮蔽目录；Codex 更新或卸载会以纯 Node 安全清理未改动的旧版托管自定义角色，并逐字节保留用户配置。检测到旧版 `skills add` 安装时，可选择**备份后升级**，卸载时可恢复旧安装。无人值守环境可以显式添加 `--migrate`；需要中文交互可添加 `--lang zh`。
 
