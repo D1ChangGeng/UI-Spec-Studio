@@ -27,7 +27,15 @@ For Codex installation in your user scope, or for a safe migration from the old 
 npx --yes ui-spec-studio@latest install --agent codex --global --migrate
 ```
 
-Use `--migrate` only when an unmanaged Skill already exists; it backs up the old directory and restores it on uninstall. The installer also offers an interactive migration choice. For an immutable fallback without npm registry resolution, use the [pinned GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.23.0). Avoid the mutable GitHub `releases/latest/download/*.tgz` address as an `npx` package specifier; it can select a stale cache entry.
+Use `--migrate` for an unmanaged installation. The installer backs up the old directory and restores it on uninstall. You can also choose migration in the guided installer.
+
+To upgrade a managed Codex installation, run this command in the project. Add `--global` for a user-wide installation.
+
+```bash
+npx --yes ui-spec-studio@latest install --agent codex --upgrade
+```
+
+For a fixed download without npm registry resolution, use the [v1.24.0 GitHub Release](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.24.0). Avoid the mutable GitHub `releases/latest/download/*.tgz` address in `npx` commands because it can select a stale cache entry.
 
 The installer uses a guided terminal flow with live SHA-256 verification and reversible migration of older Skills CLI installations (**Node.js 20+ only**, no Python runtime or custom-agent adapter required). Both Antigravity and Codex install to `.agents/skills/ui-spec` (project) and `~/.agents/skills/ui-spec` (`--global`), automatically cleaning up higher-precedence legacy `~/.gemini/config/skills/ui-spec` shadow copies on Antigravity global installs and safely removing unmodified legacy managed Codex custom roles while preserving user edits. A pre-existing unowned Skill is **not** silently replaced: interactive users can select a backed-up migration; headless users may explicitly pass `--migrate`. The original installation is restored on uninstall. For Chinese prompts, append `--lang zh`.
 
