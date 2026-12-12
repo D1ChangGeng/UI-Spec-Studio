@@ -8,7 +8,7 @@ The official `ui-spec-studio` npm package was first publicly verified at version
 npx --yes ui-spec-studio@latest
 ```
 
-The installer selects a coding Harness interactively; without `--global`, the default scope is the current project. The installer built from this candidate bundles all 49 portable `ui-spec` files, including the focused role references. File counts for published versions may differ. **Only Node.js 20+ is required** across all five tools—no custom subagent adapters or Python runtime are required for installation. The optional `@clack/prompts` dependency provides the interactive terminal presentation, while non-TTY sessions keep machine-readable output.
+The installer selects a coding Harness interactively; without `--global`, the default scope is the current project. The installer built from this candidate bundles all 50 portable `ui-spec` files, including the focused role references. File counts for published versions may differ. **Only Node.js 20+ is required** across all five tools—no custom subagent adapters or Python runtime are required for installation. The optional `@clack/prompts` dependency provides the interactive terminal presentation, while non-TTY sessions keep machine-readable output.
 
 For explicit Harness-specific project installation:
 
@@ -68,7 +68,7 @@ For a host that already manages Skill installation through the [Skills CLI](http
 npx skills add https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.0/ui-spec-1.24.0.zip --skill ui-spec -a codex
 ```
 
-The portable Skill ZIP contains the exact same 49-file Skill (including `references/delegation.md` and `references/roles/*.md`) installed by `ui-spec-studio`. Do not use both installers against an already managed Skill directory without first examining ownership receipts; neither will silently take over a copy managed by the other.
+The portable Skill ZIP contains the exact same 50-file Skill (including `references/delegation.md` and `references/roles/*.md`) installed by `ui-spec-studio`. Do not use both installers against an already managed Skill directory without first examining ownership receipts; neither will silently take over a copy managed by the other.
 
 For a fixed independent-installer version rather than the latest release:
 
@@ -153,7 +153,7 @@ npx --yes https://github.com/D1ChangGeng/UI-Spec-Studio/releases/download/v1.24.
 ```
 
 Inspect installed files before applying upgrades to a customized local copy. The
-portable skill directory contains the full runtime text (49 files) and helpers; user guides
+portable skill directory contains the full runtime text (50 files) and helpers; user guides
 and maintainer tooling live in the complete repository bundle.
 
 ## Optional local resource lookup
@@ -229,4 +229,4 @@ npx --yes ./ui-spec-installer.tgz install --agent codex --dry-run
 npx --yes ./ui-spec-installer.tgz install --agent codex
 ```
 
-For a portable copy, extract `dist/ui-spec-1.24.0.zip` as a unit into a fresh supported skills directory. Verify `ui-spec/SKILL.md` and `ui-spec/references/scenario-routing.md` in the installed tree. Do not overlay an unmanaged copy with local edits. Use the documented migration options where appropriate.
+For a portable copy, extract `dist/ui-spec-1.24.0.zip` as a unit into a fresh supported skills directory. Verify `ui-spec/SKILL.md`, `ui-spec/CONSTITUTION.md` and `ui-spec/references/scenario-routing.md` in the installed tree. Do not overlay an unmanaged copy with local edits. Use the documented migration options where appropriate.

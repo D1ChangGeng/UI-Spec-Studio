@@ -19,9 +19,9 @@
     {
       "path": "skills/ui-spec/SKILL.md",
       "prior_sha256": "b0a270f23cd39d1a297dbc406e24a870ac0ab961145d6550a71965658f973e25",
-      "current_sha256": "05b6c946439293de4b7016122561886d2fa7b76c31dee6e5f8ff9436cd246535",
+      "current_sha256": "2583d7fdebcedd4465e9cf2208bab09312fd8305c691d735a171eed09faf3e75",
       "prior_bytes": 24412,
-      "current_bytes": 24767,
+      "current_bytes": 24946,
       "disposition": "scoped-revision",
       "reason": "See docs/REVIEW-v1.24.0.md for scope and semantic review.",
       "inverse_edits": [
@@ -38,8 +38,14 @@
           "prior_text": "  version: \"1.23.0\"\n"
         },
         {
-          "current_start_line": 57,
-          "current_end_line": 58,
+          "current_start_line": 36,
+          "current_end_line": 38,
+          "current_fragment_sha256": "102042de631f343173234cd46dd70298ca67521829075ab7c2a1ce179e2acc9d",
+          "prior_text": ""
+        },
+        {
+          "current_start_line": 59,
+          "current_end_line": 60,
           "current_fragment_sha256": "a495c38d99e22e8082e23a97cf6cb692158f3706f8bbb994170a01263a5d6c04",
           "prior_text": ""
         }
@@ -329,15 +335,21 @@
     {
       "path": "skills/ui-spec/references/principles.md",
       "prior_sha256": "f0aadaf7afa463ab49fb2a20029a0be60e13ca4dc71127fbb78180f21b521a9f",
-      "current_sha256": "39d1c9afd01678de289f30618ebff1ce15847c04266fbf2cad91b05ea5d3d58e",
+      "current_sha256": "eaad56403a9d6ca56a03baf1d9519f94b6c9f003570c8cd962bee9776ff80ae4",
       "prior_bytes": 44437,
-      "current_bytes": 44924,
+      "current_bytes": 45279,
       "disposition": "insertions-only",
       "reason": "See docs/REVIEW-v1.24.0.md for scope and semantic review.",
       "inverse_edits": [
         {
-          "current_start_line": 45,
-          "current_end_line": 47,
+          "current_start_line": 24,
+          "current_end_line": 26,
+          "current_fragment_sha256": "d03d2fa1b9a133db5c15b6ea96f24ba1aeb86d654b2dab8a97fa0efee9ad4a4c",
+          "prior_text": ""
+        },
+        {
+          "current_start_line": 47,
+          "current_end_line": 49,
           "current_fragment_sha256": "b0f882183495e6460093c1d5f22da2973e78cb802d36fb376e1eeffc4ee4d517",
           "prior_text": ""
         }
@@ -406,16 +418,16 @@
     {
       "path": "skills/ui-spec/references/verification.md",
       "prior_sha256": "f9f4c1617b989abecc142ff8142df69824c3b0c545179a226879e2b6a1b56eee",
-      "current_sha256": "d8aaf8edf2c019b950e4a61a252dc8cd5ce0526576736f3310e481e2e18c851e",
+      "current_sha256": "118acb09ffd75404aa6c1355550378304539da14bd3c490be14ede74ed1d9862",
       "prior_bytes": 35478,
-      "current_bytes": 36073,
+      "current_bytes": 36492,
       "disposition": "insertions-only",
       "reason": "See docs/REVIEW-v1.24.0.md for scope and semantic review.",
       "inverse_edits": [
         {
           "current_start_line": 143,
-          "current_end_line": 145,
-          "current_fragment_sha256": "2e4e0f4beb46fc020f174d75bf6d0be8e85aa1480374dfa7236a0ab0b708e3a9",
+          "current_end_line": 147,
+          "current_fragment_sha256": "1278a5619c2f3f2d4227b11822eecbb9f5561b09f10a72666b6940bcfc388645",
           "prior_text": ""
         }
       ]
@@ -440,21 +452,21 @@
     {
       "path": "skills/ui-spec/references/workflow.md",
       "prior_sha256": "d0ed20d9d6ff874576114516a1ed7fd3d3db792ece9950149d1a537d43e9350c",
-      "current_sha256": "dd78dd8455659f250ffaa89d02964941b79baee7f03f191492102d91bce3c664",
+      "current_sha256": "90e6a2bdda42ceb79027bb3649de757b6cc4c73b17e2d3d53c8df447fd06951a",
       "prior_bytes": 37087,
-      "current_bytes": 38206,
+      "current_bytes": 38672,
       "disposition": "insertions-only",
       "reason": "See docs/REVIEW-v1.24.0.md for scope and semantic review.",
       "inverse_edits": [
         {
           "current_start_line": 17,
-          "current_end_line": 19,
-          "current_fragment_sha256": "1ce6d147db3d03dcad354260ad7076554fdedf86a49755be90fe33f12d7a60d9",
+          "current_end_line": 21,
+          "current_fragment_sha256": "55f004b74f6673897b1423788070232e8b114143f1c08bc23bc13ac07a5b38dc",
           "prior_text": ""
         },
         {
-          "current_start_line": 116,
-          "current_end_line": 118,
+          "current_start_line": 118,
+          "current_end_line": 120,
           "current_fragment_sha256": "1a4d4a7b500ea7a4d5a0ba381404d7d22e9525a6c02c96cfa1de3083ea055d12",
           "prior_text": ""
         }
@@ -522,6 +534,13 @@
     }
   ],
   "added_files": [
+    {
+      "path": "skills/ui-spec/CONSTITUTION.md",
+      "current_sha256": "39118ebf965304aea92d37bc656c264d057baa3cfdbf075081d08bf513f397fd",
+      "current_bytes": 12913,
+      "disposition": "added",
+      "reason": "Design constitution"
+    },
     {
       "path": "skills/ui-spec/references/adaptive-design.md",
       "current_sha256": "23b1e1294ca550eff6995f20d9407baf3ba552af97425e0b5873071c6c05cd80",

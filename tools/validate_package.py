@@ -73,7 +73,9 @@ APPLICATION = (
 )
 REQUIRED += [f"skills/ui-spec/references/{name}.md" for name in APPLICATION]
 REQUIRED += ["docs/REVIEW-v1.24.0.md", "docs/evidence/v1.24.0/continuity.json",
-             "tests/test_application_decisions.py"]
+             "tests/test_application_decisions.py", "tests/test_constitution.py",
+             "skills/ui-spec/CONSTITUTION.md", "docs/constitution/README.md",
+             "docs/constitution/CASES.md", "docs/evidence/v1.24.0/constitution-sources.json"]
 IGNORED = {".git", "dist", "node_modules", "__pycache__", ".pytest_cache"}
 
 
@@ -154,6 +156,8 @@ def validate(root: Path = ROOT) -> list[str]:
             errors.append("Description must have 1–1024 characters")
         if len(scalar("compatibility")) > 500:
             errors.append("Compatibility must have <= 500 characters")
+    if "](CONSTITUTION.md)" not in text:
+        errors.append("The Skill entry must link its installed design constitution")
     # The entry is a navigational document, not a hard information-volume ceiling.
     # Move detailed methods into installed references without deleting their content.
     for name in COMMON:

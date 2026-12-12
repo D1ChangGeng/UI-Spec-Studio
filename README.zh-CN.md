@@ -41,6 +41,12 @@ npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang 
 
 审阅通过后，只需说 **「本轮通过，继续」**，Agent 就会沿已确认的方向推进下一项有价值的工作；使用 **「ui-spec: finish」**，则会将已确认的设计接入真实内容、功能或作品的发布环境。[安装与宿主选项](docs/INSTALL.md) · [多轮使用指南](docs/GUIDE.md)
 
+## 哪些设计应当退回
+
+[设计宪法](skills/ui-spec/CONSTITUTION.md)约束选型、实现和验收。不能靠精美样张掩盖虚构承诺、不可用的操作或消失的焦点。视觉上也有退回条件。例如卡片一旦切断比较就要改，能把作者和图片正确绑定时则应保留。修复缺陷之后，还要指出界面值得留下的设计品质。
+
+[中文条文与制定依据](docs/constitution/README.md) · [48 组对照与 12 道反例](docs/constitution/CASES.md)
+
 ## 同一批订单，为什么需要两种界面
 
 顾客查看延误订单，首先要知道哪个包裹受影响、预计何时送达、能否改约。调度员面对同一批订单，需要对齐截止时间，批量改约后保留已成功的结果，只重试可恢复的失败项。[完整推演](skills/ui-spec/references/scenario-routing.md#follow-one-choice-into-code-and-back)展示了任务差异如何改变布局、状态归属和验收方式。

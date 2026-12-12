@@ -34,6 +34,8 @@ Apply the same discipline across product UI, UI SPECs, `README` files, documenta
 
 ## Reading contract
 
+**Read the [Design constitution](CONSTITUTION.md) in full before design work.** Apply it during selection, implementation and audit. Include it in every specialist design brief.
+
 Before substantive UI SPEC planning, implementation or review, **read all eight common references in full**. They form one complementary professional foundation; reading all eight together supplies connected judgment before unforeseen layout, sourcing, asset, content or verification tensions arise. Use the host's file-reading capability and continue truncated reads until complete; reuse already-loaded current text in the same session, and re-read whenever content is unavailable or uncertain.
 
 ### Eight common references (read in full)

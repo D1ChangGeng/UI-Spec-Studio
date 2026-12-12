@@ -16,6 +16,8 @@
 
 ## Operate on the current scope
 
+Apply the [design constitution](../CONSTITUTION.md) inside the current operation. Before selecting a source, identify the treatment most likely to betray this task or its intended character. Reject a known failure before copying it. On the first populated result, check that relationship and the positive quality worth carrying forward. When resuming or delegating, preserve the decision and the condition that would reopen it. Keep unrelated approved work moving.
+
 For application work, use [scenario routing](scenario-routing.md) inside these operations. At entry or when a constraint changes, identify the user's role, working object, next decision, cost of error and return path. At selection, compare the dominant pattern with a credible alternative under the same domain and platform constraints. During implementation trace a visible action through its owner, failure and recovery. At audit or finish try a condition that could overturn the choice. A focused repair can inherit the settled model and go straight to its failing interaction. Keep the same goal, records and approval scope.
 
 The main path is `init → iterate → finish`; `audit` runs throughout and optional `shape` resolves consequential uncertainty wherever it appears. Resume or combine operations from current evidence: a local refinement can finish in one round, while an approved product can enter integration directly.

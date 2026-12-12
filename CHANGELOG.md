@@ -2,6 +2,8 @@
 
 ## 1.24.0 — Unreleased
 
+- Apply a [design constitution](skills/ui-spec/CONSTITUTION.md) before adopting a treatment and when examining the integrated result. [Forty-eight comparisons and twelve counterexamples](docs/constitution/CASES.md) explain the decisions and their limits.
+
 - Connect a user's task, role and cost of error to familiar application patterns, domain constraints and adaptive visual decisions. Seven installed specialist references support hybrid and unfamiliar work.
 - Distinguish feedback for immediate results, structural loading, refresh, measurable progress, streams and unknown commitments. Trace the visual and accessible state through rendering, data ownership, safe recovery and regression.
 - Exercise keyboard focus during save and Stop, progress across locales and views, interrupted retry, same-text drafts and answer order in the existing Chromium studies.

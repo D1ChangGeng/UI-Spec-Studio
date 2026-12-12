@@ -24,7 +24,7 @@ python -m unittest discover -s tests -v
 python tools/package.py
 ```
 
-The build produces a full source ZIP, standalone 49-file skill ZIP,
+The build produces a full source ZIP, standalone 50-file skill ZIP,
 portable zero-Python npm installer tarball, per-file inventory and SHA-256 checksums in `dist/`.
 The installer tarball uses sorted fixed-metadata gzip/tar entries with an internal
 SHA-256 file manifest. ZIP entries use fixed timestamps,

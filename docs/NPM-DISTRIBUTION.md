@@ -98,7 +98,7 @@ The official public installer is now the primary entry point in both READMEs. Th
 
 1. Public npm registry reports the expected `ui-spec-studio@VERSION` and `dist-tags.latest`, and the published `repository` identity is correct.
 2. The public npm tarball integrity matches the reviewed GitHub candidate (or any explicitly reviewed alternative with provenance).
-3. On a clean project, `npx --yes ui-spec-studio@latest` installs the complete portable Skill (49 files in `v1.24.0`, including focused built-in subagent role references) with zero custom-agent adapters or Python dependency.
+3. On a clean project, `npx --yes ui-spec-studio@latest` installs the complete portable Skill (50 files in `v1.24.0`, including focused built-in subagent role references) with zero custom-agent adapters or Python dependency.
 4. On Windows, the **npm-named** command safely migrates an older unowned Codex Skill with original backup and uninstall restoration.
 5. Cross-platform installer and actual terminal UX CI passes; the install path never clones the full repository.
 6. Both READMEs and `docs/INSTALL.md` use the same canonical npm entry point.

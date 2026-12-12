@@ -22,6 +22,8 @@
 
 ## Understand the strength of each statement
 
+Use the [design constitution](../CONSTITUTION.md) for the decision when a failure signature appears. A decorative wrapper that severs a comparison needs repair even when its tokens match the system. A deliberate boundary that keeps a caption with its subject should survive the same critique. Require an identifiable positive quality in either solution.
+
 **Invariants — requirements:** readable content, comprehensible hierarchy, valid task paths, accessible controls, visible focus, accurate state, stable shared structure, coherent feedback, truthful claims, inspectable evidence and trusted business boundaries.
 
 **Implementation invariant:** apply [default-deny original UI construction](component-sourcing.md#default-deny-original-ui-construction) across every visible design responsibility governed by this reference. Use the perceptual methods, calibrations and visual grammar below to discover, compare, configure, harmonize and adapt mature work or faithfully translate a complete approved design. Original visual construction requires a qualifying, narrowly authorized [W1–W3 exception](component-sourcing.md#closed-original-construction-allowlist); knowing a craft calibration, viewing a screenshot or recognizing a simple shape does not supply that permission.

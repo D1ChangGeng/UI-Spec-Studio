@@ -41,12 +41,13 @@ class ApplicationContinuityTests(unittest.TestCase):
         self.assertEqual(set(validator.APPLICATION), SPECIALTIES)
         before = ledger["files"]
         added = ledger["added_files"]
-        self.assertEqual((len(before), len(added)), (42, 7))
+        self.assertEqual((len(before), len(added)), (42, 8))
         self.assertEqual({r["path"] for r in added},
-                         {f"skills/ui-spec/references/{name}.md" for name in SPECIALTIES})
+                         {f"skills/ui-spec/references/{name}.md" for name in SPECIALTIES}
+                         | {"skills/ui-spec/CONSTITUTION.md"})
         actual = {p.relative_to(ROOT).as_posix() for p in package.source_files(ROOT)
                   if p.is_relative_to(ROOT / SKILL)}
-        self.assertEqual(len(actual), 49)
+        self.assertEqual(len(actual), 50)
         self.assertEqual({r["path"] for r in before + added}, actual)
         extended = {f"skills/ui-spec/references/{name}.md"
                     for name in (*validator.COMMON, "integration")}
@@ -106,7 +107,7 @@ class ApplicationContinuityTests(unittest.TestCase):
             with zipfile.ZipFile(outputs[1]) as archive, tarfile.open(outputs[2]) as installer:
                 payload = "package/payload/skill/"
                 names = [item.name[len(payload):] for item in installer if item.name.startswith(payload)]
-                self.assertEqual(len(names), 49)
+                self.assertEqual(len(names), 50)
                 self.assertCountEqual(("ui-spec/" + name for name in names), archive.namelist())
                 for name in names:
                     expected = (ROOT / SKILL / name).read_bytes()

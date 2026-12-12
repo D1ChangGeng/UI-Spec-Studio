@@ -141,6 +141,8 @@ Assess **experience validity** and **expressive completion** independently: can 
 
 ## Findings and repair
 
+Apply the [design constitution](../CONSTITUTION.md) to the affected claim. Distinguish an observed violation from a plausible risk and a justified departure. Say which relationship failed, what must be kept and what observation would change the decision. Recheck the correction at the original scale and through the affected action. A clean scan or an attractive replacement cannot close a separate unsupported claim.
+
 For application work choose [tests by the claim at risk](quality-recovery.md#choose-the-test-by-what-could-be-wrong). Provoke a credible failure at its owner, observe it through the real control and check the resulting data and focus. Diagnose the earliest broken relationship. When authorized to edit, fix it and repeat the same reproducer, return path and affected neighbor. Inspect the updated render before closing a visual finding. In review-only work report the evidence, impact and discriminating retest. See [diagnostic examples](quality-recovery.md#diagnose-at-the-responsible-layer).
 
 Connect viewed state/interval, phenomenon, task/perceptual effect, intent, cause to test, repair and recheck. Prioritize blocked tasks, hidden controls, shared defects and consequential composition, craft or continuity failures. Locate the weak relationship before tweaking local coordinates—repair structure, meaning or source selection before tuning parameters.

@@ -41,6 +41,10 @@ and build the first reviewable SPEC. Show the result and the evidence behind it.
 
 After reviewing, **“Approved, continue”** carries the accepted direction into the next useful work. **“Use ui-spec: finish”** connects an accepted design to its actual content, behavior and delivery boundary. [Installation and agent options](docs/INSTALL.md) · [Multi-round guide](docs/GUIDE.md)
 
+## When to reject a design
+
+The [design constitution](skills/ui-spec/CONSTITUTION.md) applies at selection, implementation and review. A card that obscures a comparison needs repair. A card that keeps a caption with its image may be exactly right. Preserve what works, reject the specific failure and check what gives the result its character. See the [casebook and counterexamples in Chinese](docs/constitution/CASES.md).
+
 ## How the task changes the interface
 
 A customer checking a late shipment needs a delivery estimate, a package-level exception and a way to get help. A dispatcher working with the same shipments needs aligned deadlines, a persistent selection and a way to retry only the orders that failed. [Follow both paths](skills/ui-spec/references/scenario-routing.md#follow-one-choice-into-code-and-back) from the first decision through a failed update.
