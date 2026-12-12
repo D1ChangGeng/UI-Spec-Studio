@@ -55,7 +55,7 @@ npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang 
 
 可以直接给出具体任务，例如「保存笔记期间允许继续输入，用键盘测试慢速写入、失败重试和切换语言。确认之前的保存结果不会覆盖新草稿。」
 
-[1.24.0 审查与验证边界](docs/REVIEW-v1.24.0.md) · [版本说明](docs/releases/v1.24.0.md) · [本地验证候选版](docs/INSTALL.md#test-a-local-candidate)
+[1.24.0 审查与验证边界](docs/REVIEW-v1.24.0.md) · [版本说明](docs/releases/v1.24.0.md) · [从源码构建](docs/INSTALL.md#test-a-local-candidate)
 
 ## 统一内置子 Agent 委派与零适配器纯 Skill 安装
 
@@ -247,7 +247,7 @@ Agent 需要判断**用户应该理解什么、信息由哪里承担、怎样自
 
 ## 安装、验证与维护
 
-以下固定版本命令在 v1.24.0 发布后可用。当前候选版可用[本地构建](docs/INSTALL.md#test-a-local-candidate)验证。
+以下命令固定安装 [v1.24.0](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.24.0)。也可以[从源码构建](docs/INSTALL.md#test-a-local-candidate)。
 
 ```bash
 # 固定版本安装轻量安装器（可通过 --agent 切换任意受支持宿主）

@@ -220,7 +220,7 @@ The portable Skill works directly with a single agent and also supports optional
 
 ## Test a local candidate
 
-Use this path before a tagged build is available. The npm `latest` command selects the public package. Examples pinned to v1.24.0 require that release to exist.
+Use this path to test a local checkout. The npm `latest` command selects the public package. The fixed URLs above select the v1.24.0 release.
 
 From the repository root run `python tools/package.py` for the release archives, or `python tools/package_installer.py` for the small installer alone. Copy `dist/ui-spec-installer.tgz` into a test project. With Node.js 20 or later, preview the project-local install and then run it in that project.
 

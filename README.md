@@ -53,7 +53,7 @@ Version **1.24** connects [application patterns](skills/ui-spec/references/appli
 
 Try asking the agent to improve a specific path, such as “Keep the latest draft editable during save. Test a slow write, a failed retry and switching languages with the keyboard.”
 
-[1.24.0 review and evidence](docs/REVIEW-v1.24.0.md) · [Release notes](docs/releases/v1.24.0.md) · [Local candidate](docs/INSTALL.md#test-a-local-candidate)
+[1.24.0 review and evidence](docs/REVIEW-v1.24.0.md) · [Release notes](docs/releases/v1.24.0.md) · [Build from source](docs/INSTALL.md#test-a-local-candidate)
 
 ## Unified built-in subagent delegation and zero-adapter installation
 
@@ -259,7 +259,7 @@ Before substantive work, the agent reads **eight common references in full**: [w
 
 ## Install, inspect, maintain
 
-The pinned commands below apply once v1.24.0 is published. To try the candidate locally, use the [source build](docs/INSTALL.md#test-a-local-candidate).
+Use the commands below to pin [v1.24.0](https://github.com/D1ChangGeng/UI-Spec-Studio/releases/tag/v1.24.0). You can also [build from source](docs/INSTALL.md#test-a-local-candidate).
 
 ```bash
 # Install the portable Skill from the pinned lightweight release package
