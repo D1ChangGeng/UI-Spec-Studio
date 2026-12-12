@@ -200,6 +200,86 @@ class ConstitutionTests(unittest.TestCase):
             self.assertEqual(less["mode"]["x"] == full["mode"]["x"], width == 390)
             self.assertEqual(less["entry"]["y"], full["entry"]["y"])
 
+    def test_cross_product_review_routes_both_ways(self):
+        guide = (SKILL / "references/scenario-routing.md").read_text(encoding="utf-8")
+        review = (DOCS / "SOFTWARE.md").read_text(encoding="utf-8")
+        self.assertIn("references/scenario-routing.md#compare-neighboring-states", self.rules)
+        self.assertIn("## Compare neighboring states", guide)
+        self.assertIn("../CONSTITUTION.md#judge-the-software-across-changes", guide)
+        self.assertIn("## Judge the software across changes", self.rules)
+        references = set(re.findall(r"\]\(PRODUCTS.md#(p\d+)\)", review))
+        self.assertEqual(references, {k.lower() for k in self.studies["products"]})
+        self.assertEqual(references, set(re.findall(r'<a id="(p\d+)"></a>', self.products)))
+        self.assertEqual(set(re.findall(r"\bC\d\d\b", review)), set(ARTICLES))
+        for target in re.findall(r"\]\(([^)]+)\)", review):
+            url = urlsplit(target)
+            if url.scheme:
+                self.assertEqual(url.scheme, "https")
+                continue
+            path = DOCS / url.path if url.path else DOCS / "SOFTWARE.md"
+            self.assertTrue(path.exists(), target)
+            if url.fragment:
+                body = path.read_text(encoding="utf-8")
+                self.assertTrue(f'id="{url.fragment}"' in body or any(
+                    line.lstrip("# ").lower().replace(" ", "-") == url.fragment
+                    for line in body.splitlines() if line.startswith("#")), target)
+
+    def test_reentry_archive_links_observations_to_original_frames(self):
+        directory = SOURCES.parent / "reentry"
+        trial = json.loads((directory / "reentry.json").read_text(encoding="utf-8"))
+        review = (DOCS / "SOFTWARE.md").read_text(encoding="utf-8")
+        self.assertEqual(trial["fixture"], "examples/product-intent")
+        self.assertEqual(trial["scriptSha256"], hashlib.sha256((ROOT / "tools/probe_reentry.py").read_bytes()).hexdigest())
+        for name, digest in trial["inputs"].items():
+            self.assertEqual(hashlib.sha256((ROOT / trial["fixture"] / name).read_bytes()).hexdigest(), digest)
+        images = {}
+        for run in trial["runs"]:
+            for event in run["events"]:
+                if "image" not in event:
+                    continue
+                name = event["image"]
+                self.assertNotIn(name, images)
+                payload = (directory / name).read_bytes()
+                self.assertEqual(hashlib.sha256(payload).hexdigest(), event["sha256"])
+                self.assertEqual(payload[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(int.from_bytes(payload[16:20], "big"), run["width"])
+                self.assertEqual(int.from_bytes(payload[20:24], "big"), run["height"])
+                images[name] = event["sha256"]
+        self.assertEqual(len(images), 8)
+        self.assertEqual(set(images), {p.name for p in directory.glob("*.png")})
+        self.assertEqual(set(images), set(re.findall(r"/reentry/([\w-]+\.png)", review)))
+
+    def test_reentry_archive_separates_identity_and_keyboard_evidence(self):
+        # These assertions audit the recorded experiment. The probe itself accepts changed behavior.
+        trial = json.loads((SOURCES.parent / "reentry/reentry.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(trial["runs"]), 6)
+        markers = trial["markers"]
+        for width in (390, 1280):
+            runs = {r["case"]: r["events"] for r in trial["runs"] if r["width"] == width}
+            reads = {case: {e["row"]: e for e in events if e["action"] == "reopen"}
+                     for case, events in runs.items()}
+            self.assertEqual(set(reads), {"single", "second", "same-title"})
+            for events in runs.values():
+                reload_at = [i for i, event in enumerate(events) if event["action"] == "reload"]
+                self.assertEqual(len(reload_at), 1)
+                self.assertEqual({e["row"] for e in events[reload_at[0]:] if e["action"] == "reopen"}, {"A", "B"})
+            entry = reads["single"]["A"]
+            self.assertEqual(entry["body"], markers["A"])
+            self.assertEqual(reads["second"]["B"]["body"], markers["B"])
+            default = reads["single"]["B"]["body"]
+            self.assertNotIn(default, markers.values())
+            self.assertEqual(reads["second"]["A"]["body"], default)
+            self.assertEqual(reads["same-title"]["A"]["body"], default)
+            self.assertEqual(reads["same-title"]["B"]["body"], markers["A"])
+            saved = [e for e in runs["same-title"] if e["action"] == "save"]
+            self.assertEqual([(e["row"], e["title"]) for e in saved], [("A", reads["single"]["B"]["title"])])
+            after = next(e for e in runs["single"] if e["action"] == "after-tabs")
+            self.assertEqual((entry["focus"], after["focus"]), ("note-title", "save-note"))
+            bottom = entry["main"]["y"] + entry["main"]["height"]
+            self.assertLess(bottom, entry["save-note"]["y"])
+            self.assertLessEqual(after["save-note"]["y"] + after["save-note"]["height"], bottom)
+            self.assertGreaterEqual(after["save-note"]["y"], after["main"]["y"])
+
 
 if __name__ == "__main__":
     unittest.main()

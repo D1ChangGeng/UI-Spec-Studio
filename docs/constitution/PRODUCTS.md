@@ -1,6 +1,6 @@
 # 现代软件的界面细节
 
-[十八条宪法](README.md) · [实验反例](COUNTEREXAMPLES.md) · [来源与指纹](../evidence/v1.24.0/workspaces/sources.json)
+[十八条宪法](README.md) · [跨产品分析](SOFTWARE.md) · [实验反例](COUNTEREXAMPLES.md) · [来源与指纹](../evidence/v1.24.0/workspaces/sources.json)
 
 这次重点看已经开始工作的界面。读者可以先看同一问题的两种解法。看完 [Linear](#p01) 再看 [Notion](#p02)，想想为什么一个可以拿掉横线，另一个需要细密的网格。看完 [Claude Code](#p03) 再看 [ChatGPT](#p04)，判断什么时候应该像终端，什么时候需要像一页排过版的文章。最后把 [TradingView](#p07) 和 [Focus Friend](#p17) 放在一起，看表达性应该出现在哪里。
 

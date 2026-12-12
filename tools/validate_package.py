@@ -78,7 +78,9 @@ REQUIRED += ["docs/REVIEW-v1.24.0.md", "docs/evidence/v1.24.0/continuity.json",
              "docs/constitution/CASES.md", "docs/evidence/v1.24.0/constitution-sources.json",
              "docs/constitution/PRODUCTS.md", "docs/constitution/COUNTEREXAMPLES.md",
              "docs/evidence/v1.24.0/workspaces/sources.json",
-             "docs/evidence/v1.24.0/workspaces/geometry.json", "tools/probe_workspace.py"]
+             "docs/evidence/v1.24.0/workspaces/geometry.json", "tools/probe_workspace.py",
+             "docs/constitution/SOFTWARE.md", "tools/probe_reentry.py",
+             "docs/evidence/v1.24.0/reentry/reentry.json"]
 IGNORED = {".git", "dist", "node_modules", "__pycache__", ".pytest_cache"}
 
 

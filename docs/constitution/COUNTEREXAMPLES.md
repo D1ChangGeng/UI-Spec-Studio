@@ -1,6 +1,6 @@
 # 用实验界面检验宪法
 
-[产品细读](PRODUCTS.md) · [条文](README.md) · [执行版](../../skills/ui-spec/CONSTITUTION.md) · [来源](../evidence/v1.24.0/workspaces/sources.json)
+[产品细读](PRODUCTS.md) · [同名与返回实验](SOFTWARE.md#study) · [条文](README.md) · [执行版](../../skills/ui-spec/CONSTITUTION.md) · [来源](../evidence/v1.24.0/workspaces/sources.json)
 
 **评审对象是把这些做法移到日常产品里会产生什么问题。** 其中有本仓库为验证焦点、动效和重试制作的示例，也有过去实验中的独立 Agent 产物。前者允许露出实验条件，后者有各自的任务约束。这次专门挑出不应被继承的地方，保留可以继承的品质。文中的改法是待检验的建议，只有明确记录的操作与测量属于实测。
 

@@ -20,6 +20,43 @@ Choose by differences that change the work.
 
 Locate the largest plausible mistake before choosing chrome. Test a credible competing model on the **same populated task and stress condition**. Identify the fact that would switch the choice. If approval and matching evidence already settle it, inherit that part. A small defect may need only its affected state and adjacent consumer.
 
+## Compare neighboring states
+
+Use the [constitution across changes](../CONSTITUTION.md#judge-the-software-across-changes) when borrowing a pattern or joining screens. Take two real moments close enough to confuse. Ask what should still look familiar, which difference should be noticed first and what must stop carrying over. Change one condition at a time to find the cause. Combine them where states can collide.
+
+### Choose what deserves a place
+
+- **Repeated orientation.** Give destinations people return to a dependable address. Let the changing content carry more detail than its surroundings. In a collection, align the clue that distinguishes near neighbors. Reserve room for a count or hover action without shifting that clue. Open a deep link and test whether the surrounding context can be recovered without retracing arrival.
+- **Simultaneous work.** Keep the evidence and the thing it explains in view together when decisions require repeated cross-checks. Align what corresponds, such as a playhead and an edit point. Independent threads may share a header line while their bodies grow separately. If one becomes a full editing task, give it room, a name and a route back.
+- **Brief assistance.** Anchor a picker to the selection or insertion point it serves. Preserve the target through dismissal and insertion. If it covers the evidence, move it or open a dedicated step with the minimum context to decide. A watch glance or one-shot action may need only the result and a next move.
+- **Command scope.** Put a local command near its owner. Expose the affected set with batch controls. If a shortcut, gesture or command menu bypasses this context, make the same target knowable there. Promote scarce but time-critical intervention ahead of frequent secondary work. Frequency alone cannot decide visibility.
+
+Follow one repeated verb through the product. For Search, distinguish switching destinations, filtering this collection and finding a match inside the open document. Keep the familiar affordance. Reveal the active scope before typing or committing, keep the query with its results and make clearing it return to the expected place. A single search with an explicit scope can do this. Avoid inventing levels that the product does not have. Try the shortcut from inside the editor and enter again from a result link.
+
+### Give the composition a readable rhythm
+
+Inspect the whole window, then the repeated unit, then a live change. At a distance, check which task owns the largest uninterrupted area and whether that task warrants it. An image may need a broad dark surround. A list may need a continuous field of aligned names. At reading size group a wrapped title with its own detail more closely than with the next item. Align icons to the text they identify. Use tabular numerals and stable unit positions where people compare columns of values. Try releasing a repeated border or moving a strong fill from every row to the current exception. Keep the boundary if removing it makes adjacent facts run together.
+
+In motion, keep a target still while someone is reaching for it. Let a newly available tool appear in reserved space or a nearby layer that spares the evidence. Keep elevation and dismissal consistent with what is temporarily above the work. A change that matters after the movement ends needs a lasting cue. Compare at rest again. If a quiet area has lost all character, refine the type, crop, edges or cadence of the actual work before adding another surface.
+
+### Decide what moves with the user
+
+| Change | Preserve or translate | Reconsider or release | Try to break the decision |
+|---|---|---|---|
+| Same object, different representation | Identity and the useful point, such as the same passage or instant | Controls, scale and density tied to the old representation | Switch while zoomed or under a narrow split. Find that point again without relying on a pixel offset. |
+| Same view, different object | Scan order, stable landmarks and the appropriate query | Bind the editor, pending work and feedback to their own records. Protect each draft within its permitted lifetime. | Rename one item to match another where allowed. Edit both, return and compare the stored contents with the visible and announced targets. |
+| Same content, different purpose | A recognizable subject, term or visual motif | Reassign emphasis from finding to editing, monitoring to intervening, or using to celebrating | Put routine data back after the high point. Check what gives the ordinary state its character and what should recede. |
+| Same list, changed membership | A surviving item or useful neighbor and a way to inspect scope | Reconcile selection with the actual query contract. Expose hidden selected items or clear them with appropriate notice. | Make the active item leave a filter. Distinguish removal, changed match, stale data and lost access using authorized evidence. |
+| Same appearance, different audience or authority | Safe orientation and only context still allowed | Revalidate reads, actions, previews, local copies and late results at the boundary | Reopen a link as another permitted test role. Confirm the data boundary and distinguish a private view change, a shared edit and access itself. |
+
+### Test the visual distinctions in use
+
+For example, in a hypothetical photo library, keep album A open, mark two frames for export, then move keyboard focus to an unmarked third frame. A persistent album marker, checked thumbnails, a visible focus outline and a count at Export answer four different questions. Confirm the accessible names and states and which files would actually leave. A single-choice picker where focus intentionally selects can use a simpler treatment. Test a long caption and a missing thumbnail before relying on the crop alone.
+
+Now switch from a grid to a lightbox. Keep the same photo recognizable, let the image take over and retain a discoverable return to the filtered grid. A personal sort, removing a photo from a shared album and deleting the original can sit near each other yet affect different people and assets. Use the real contract to name each result. If the photo leaves the album, restore a useful neighbor and explain the change within the viewer's rights. Never imply the original was deleted solely because the tile vanished.
+
+Compare the populated states in place. Look for a shifting text edge, a newly dominant empty band, competing marks, an obscured target or a result detached from its source. Observe the transition at normal speed and with reduced motion where applicable. Then verify the affected IDs, revision, focus and [actual effect](integration.md). Fix misleading emphasis in the composition, a false target in [state ownership](frontend-engineering.md#state-by-lifetime) and a stale result in [reconciliation](frontend-engineering.md#mutations-and-reconciliation). Repeat the smallest discriminating change before reusing the pattern.
+
 ## Read by decision
 
 | Question that remains open | Use the applicable material |

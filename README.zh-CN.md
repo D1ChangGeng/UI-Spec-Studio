@@ -45,7 +45,7 @@ npx --yes ui-spec-studio@latest install --agent codex --global --migrate --lang 
 
 [设计宪法](skills/ui-spec/CONSTITUTION.md)约束选型、实现和验收。不能靠精美样张掩盖虚构承诺、不可用的操作或消失的焦点。视觉上也有退回条件。例如卡片一旦切断比较就要改，能把作者和图片正确绑定时则应保留。修复缺陷之后，还要指出界面值得留下的设计品质。
 
-[十八条宪法的制定依据](docs/constitution/README.md) · [18 款现代软件细读](docs/constitution/PRODUCTS.md) · [12 组实验反例与实测](docs/constitution/COUNTEREXAMPLES.md) · [首轮案例](docs/constitution/CASES.md)
+[十八条宪法的制定依据](docs/constitution/README.md) · [通用软件的设计判断](docs/constitution/SOFTWARE.md) · [18 款现代软件细读](docs/constitution/PRODUCTS.md) · [12 组实验反例与实测](docs/constitution/COUNTEREXAMPLES.md) · [首轮案例](docs/constitution/CASES.md)
 
 ## 同一批订单，为什么需要两种界面
 

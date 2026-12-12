@@ -13,6 +13,17 @@ Treat familiar signs of weak work as reasons to inspect the relationship. A repe
 
 During selection, eliminate known violations before investing in a direction. During implementation, check the first populated result before copying the pattern. During review, judge the integrated surface and a revealing change of condition. Use existing decisions, records and permissions. No separate report, score, approval round or quota of design devices is required.
 
+## Judge the software across changes
+
+Apply the articles to adjacent moments of the same work. **Reject a transition that makes the same work look unrelated or different consequences look interchangeable.** Individually polished screens can still fail together.
+
+- **Keep landmarks dependable.** Preserve the edge, order, term or landmark people use again. Reject gratuitous jumps as a count grows, a tool appears or work completes. When the job changes, redistribute space. Carry the recognizable subject into the new arrangement. A full editor need not resemble its picker.
+- **Let differences be read together.** Reject a single highlight that has to mean open, selected for action and keyboard focus when those states can diverge. Show simultaneous states on different cues with matching accessible semantics. Keep the quiet parts legible. Give the smallest consequential difference enough presence to be seen beside its nearest rival.
+- **Show what a command affects.** Reject a local-looking command that silently changes a wider set, another person's view or their access. Separate a change in presentation from a change to the underlying work. The trigger, affected set, actual effect and result must agree even when a panel closes.
+- **Return to the right work.** Reject a return that looks familiar while pointing at another item, version or audience. A row leaving a filter does not prove deletion. A retained preview does not prove permission. Recover still-valid work and place, explain a meaningful absence and retire invalid state.
+
+When uncertain, [change one condition](references/scenario-routing.md#compare-neighboring-states) and compare what a person could predict with what actually happens. Protect visual character in the ordinary repeated state as well as the exceptional one. Use only the comparisons the work supports.
+
 ## Non-negotiable outcomes
 
 ### C01 Tell the truth about the product
