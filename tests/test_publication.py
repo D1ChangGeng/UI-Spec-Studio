@@ -115,7 +115,7 @@ class PublicationTests(unittest.TestCase):
                 self.assertIn(f'{hashlib.sha256(asset.read_bytes()).hexdigest()}  {asset.name}\n',checksums)
             with zipfile.ZipFile(skill_zip) as archive:
                 archived=set(archive.namelist())
-                self.assertEqual(len(archived),42)
+                self.assertEqual(len(archived),49)
                 for role in ('researcher','integrator','challenger','experience-observer'):
                     self.assertIn(f'ui-spec/references/roles/{role}.md',archived)
 

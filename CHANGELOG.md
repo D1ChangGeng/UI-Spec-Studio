@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.24.0 — Unreleased
+
+- Connect a user's task, role and cost of error to familiar application patterns, domain constraints and adaptive visual decisions. Seven installed specialist references support hybrid and unfamiliar work.
+- Distinguish feedback for immediate results, structural loading, refresh, measurable progress, streams and unknown commitments. Trace the visual and accessible state through rendering, data ownership, safe recovery and regression.
+- Exercise keyboard focus during save and Stop, progress across locales and views, interrupted retry, same-text drafts and answer order in the existing Chromium studies.
+- Preserve the eight-reference foundation, acquisition and W1–W3 rules, unified delegation, neutral helpers and historical evidence. See [the review](docs/REVIEW-v1.24.0.md) and [release notes](docs/releases/v1.24.0.md).
+
 ## 1.23.0 — 2026-11-30
 
 - Unify multi-agent delegation across all hosts around **host built-in subagents reading Skill reference files directly from disk**, eliminating custom subagent definitions (`integrations/codex/` and `ui-spec-codex-*.zip`) to avoid host custom-agent quota multipliers and multi-adapter maintenance drift.

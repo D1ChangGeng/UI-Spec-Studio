@@ -44,6 +44,8 @@ Coordinate strong focal elements and supporting echoes. Repair concrete failures
 
 ## Define a positive, inspectable craft target
 
+Use [adaptive design](adaptive-design.md) when deciding what must stay visible together, what can move and what must remain recognizable on return. Choose a visual hierarchy for the task, then challenge it with real density, another input and an exception state. Treat measurements, example widths and decorative treatments below as context-dependent diagnostics. Reaching a familiar proportion is little help if it separates a critical value from its label or hides an action at zoom.
+
 State what the finished design should make understandable and what distinct character it should communicate. Identify a reference or a local probe for each defining quality, keeping its content, viewport, medium and actual observation conditions visible. Compare the organization and principal relationships before ornament; inspect identity-bearing details before making minor aesthetic corrections. A mechanically valid layout may still lack a convincing organizing idea, while an expressive composition may still obscure a user's next action.
 
 A [local probe](component-sourcing.md#separate-probes-from-formal-delivery) can answer a bounded research question. Its runnable appearance does not establish a mature implementation source or permission to use an original visual result in formal delivery.

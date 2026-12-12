@@ -107,3 +107,7 @@ This is a whole-page design transfer into the native fixture. Runtime integratio
 is a separate adoption decision for the consuming product's actual stack. The
 browser checks inspect the realized relationships and state paths rather than
 using attribution alone as evidence of quality.
+
+## Pending and interrupted conversations
+
+The slow response uses native indeterminate progress and a status outside the busy thread. Reduced motion keeps the label while suppressing the moving track. Keyboard activation of Send or Stop returns focus to the composer. Retrying a prior answer preserves its place in the conversation and a canceled retry restores the original recovery action. A retry keeps the original submitted revision so a later draft survives even when its text matches the old question. The browser study exercises these transitions with a controlled clock. Real generation, network latency and server cancellation remain outside this fixture.

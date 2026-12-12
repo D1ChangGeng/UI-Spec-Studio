@@ -1,0 +1,477 @@
+{
+  "scope": "Excerpt of the narrow-save-while-editing episode from tools/validate_temporal.py. Samples are observations immediately after capture. Each run has its own timing. An empty focus ID means there is no identified active control. The baseline did not instrument progress IDs.",
+  "runs": [
+    {
+      "version": "before",
+      "fixture_sha256": {
+        "examples/temporal-review/README.md": "03c1aea7a135b42af64bde2999dd68ee0eaa91e1a7a92c138da10fe274196e14",
+        "examples/temporal-review/app.js": "8cb00044e3c1ed0939a2ec1ae5f37e792b3f3beaf33518db6df2f4bc731710a0",
+        "examples/temporal-review/index.html": "25045f01f6214aedad57af2bbe9dfdbc6b5183c29dd74e7696313f9852af2327",
+        "examples/temporal-review/styles.css": "7eee394aca570e9a0d7754cde2401be9de2d0970ac5a6165705e28069c0eb231",
+        "tools/validate_temporal.py": "e1761aeb89245b506b63a7dff6205fcdcf51c74afa53bc90e86cc1079a287a54"
+      },
+      "browser": "154.0.8037.57",
+      "renderer": "local-http",
+      "name": "narrow-save-while-editing",
+      "actions": [
+        {
+          "requested_offset_ms": 0,
+          "kind": "click",
+          "target": "#save",
+          "start_ms": 5310.29999999993,
+          "end_ms": 5339.599999999977
+        },
+        {
+          "requested_offset_ms": 80,
+          "kind": "key",
+          "target": null,
+          "start_ms": 5470.599999999977,
+          "end_ms": 5473.29999999993
+        },
+        {
+          "requested_offset_ms": 280,
+          "kind": "fill",
+          "target": "#note-text",
+          "start_ms": 5603.599999999977,
+          "end_ms": 5612.599999999977
+        },
+        {
+          "requested_offset_ms": 430,
+          "kind": "click",
+          "target": "#saved-link",
+          "start_ms": 5754.79999999993,
+          "end_ms": 5774.400000000023
+        }
+      ],
+      "samples": [
+        {
+          "view": "editor",
+          "focus": "note-text",
+          "save_disabled": false,
+          "status": "edited",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "当前修改尚未保存。",
+          "draft_length": 11,
+          "offset_ms": -2.4
+        },
+        {
+          "view": "editor",
+          "focus": "",
+          "save_disabled": true,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 11,
+          "offset_ms": 64.5,
+          "file": "temporal-before.png",
+          "sha256": "db56daf121a44ac1a176ef66e985178588f5f12ba5e9ece295208017dd46b695"
+        },
+        {
+          "view": "editor",
+          "focus": "",
+          "save_disabled": true,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 11,
+          "offset_ms": 196.2
+        },
+        {
+          "view": "editor",
+          "focus": "note-text",
+          "save_disabled": true,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "offset_ms": 350.9
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": true,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "offset_ms": 496.6
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": true,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "offset_ms": 620.7
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": true,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "offset_ms": 740.6
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": true,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "offset_ms": 856.3
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "offset_ms": 982
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "offset_ms": 1106.9
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "offset_ms": 1226.9
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "offset_ms": 1359.6
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "offset_ms": 1477.9
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "fixture_sha256": {
+        "examples/temporal-review/README.md": "89cf4a137c778a922f727bd7bcbe86739a3b5533b40aeebbbf007486994e488d",
+        "examples/temporal-review/app.js": "d46d7216a56bed4686f45410505674321a466beeb5ec4f04eddba22a67dbf817",
+        "examples/temporal-review/index.html": "b582a118ed2dcac57d88fd560d8280efbf07b3f0e8c56ef046fdf6d2a0cf862e",
+        "examples/temporal-review/styles.css": "ae73814b4f0cc96dc750e4c76d7b137455751dd80c81a00f479a08ff9d827390",
+        "tools/validate_temporal.py": "b478b9c70710db0e11ef50b186a4f46ff17cc9660d549ae8bd3c56107b52bce8"
+      },
+      "browser": "154.0.8037.57",
+      "renderer": "local-http",
+      "name": "narrow-save-while-editing",
+      "actions": [
+        {
+          "requested_offset_ms": 0,
+          "kind": "click",
+          "target": "#save",
+          "start_ms": 5398.90000000014,
+          "end_ms": 5438.700000000186
+        },
+        {
+          "requested_offset_ms": 80,
+          "kind": "key",
+          "target": null,
+          "start_ms": 5569.90000000014,
+          "end_ms": 5573.40000000014
+        },
+        {
+          "requested_offset_ms": 280,
+          "kind": "fill",
+          "target": "#note-text",
+          "start_ms": 5704.800000000047,
+          "end_ms": 5715.90000000014
+        },
+        {
+          "requested_offset_ms": 430,
+          "kind": "click",
+          "target": "#saved-link",
+          "start_ms": 5856.200000000186,
+          "end_ms": 5878.600000000093
+        }
+      ],
+      "samples": [
+        {
+          "view": "editor",
+          "focus": "note-text",
+          "save_disabled": false,
+          "status": "edited",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "当前修改尚未保存。",
+          "draft_length": 11,
+          "visible_progress": [],
+          "offset_ms": -2.5
+        },
+        {
+          "view": "editor",
+          "focus": "save",
+          "save_disabled": false,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 11,
+          "visible_progress": [
+            "save-progress"
+          ],
+          "offset_ms": 77.4,
+          "file": "temporal-after.png",
+          "sha256": "e94f109b63f3d91b57aaec8323ab37fc64f14e1f7d14a78f621d5a4f379bbb70"
+        },
+        {
+          "view": "editor",
+          "focus": "save",
+          "save_disabled": false,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 11,
+          "visible_progress": [
+            "save-progress"
+          ],
+          "offset_ms": 212.1
+        },
+        {
+          "view": "editor",
+          "focus": "note-text",
+          "save_disabled": false,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "visible_progress": [
+            "save-progress"
+          ],
+          "offset_ms": 362.2
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "visible_progress": [
+            "collection-progress"
+          ],
+          "offset_ms": 509.9
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "visible_progress": [
+            "collection-progress"
+          ],
+          "offset_ms": 639.5,
+          "file": "temporal-collection.png",
+          "sha256": "ae7d67b27aace52f8873808a5b44422417bb12b7fd7821860bf33d12a3613288"
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "visible_progress": [
+            "collection-progress"
+          ],
+          "offset_ms": 773.5
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "saving",
+          "storage": {
+            "state": "readable",
+            "text": "之前保存的一条观察。"
+          },
+          "saved_text": "之前保存的一条观察。",
+          "collection_status": "正在保存新版本，下面仍显示上一次保存的内容。",
+          "draft_length": 20,
+          "visible_progress": [
+            "collection-progress"
+          ],
+          "offset_ms": 896.2
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "visible_progress": [],
+          "offset_ms": 1020.5
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "visible_progress": [],
+          "offset_ms": 1140.5
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "visible_progress": [],
+          "offset_ms": 1257.0
+        },
+        {
+          "view": "collection",
+          "focus": "collection-title",
+          "save_disabled": false,
+          "status": "earlier",
+          "storage": {
+            "state": "readable",
+            "text": "核查证据后再形成判断。"
+          },
+          "saved_text": "核查证据后再形成判断。",
+          "collection_status": "提交的版本已保存。当前修改仍需再次保存。",
+          "draft_length": 20,
+          "visible_progress": [],
+          "offset_ms": 1377.6
+        }
+      ]
+    }
+  ]
+}

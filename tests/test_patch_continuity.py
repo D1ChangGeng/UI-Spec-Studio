@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from source_continuity import runtime_v119, runtime_v120, runtime_v121, runtime_v122
+from source_continuity import runtime_v119, runtime_v120, runtime_v121, runtime_v122, runtime_v123
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,8 +141,8 @@ class PatchContinuityV123Tests(unittest.TestCase):
             shutil.copyfile(ROOT / rel, dest)
         dest_skill = self.root / SKILL
         dest_skill.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / SKILL, dest_skill)
-        shutil.copyfile(ROOT / "VERSION", self.root / "VERSION")
+        dest_skill.write_bytes(runtime_v123(ROOT, SKILL.as_posix()))
+        (self.root / "VERSION").write_text("1.23.0\n", encoding="utf-8")
         self.original_skill = dest_skill.read_bytes()
         self.expected_v122 = runtime_v122(ROOT, SKILL.as_posix())
         self.expected_v121 = runtime_v121(ROOT, SKILL.as_posix())

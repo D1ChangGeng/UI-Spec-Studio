@@ -67,6 +67,13 @@ REQUIRED += ["skills/ui-spec/references/roles/researcher.md",
              "docs/REVIEW-v1.23.0.md",
              "docs/evidence/v1.23.0/continuity.json",
              "tests/test_unified_delegation_release.py"]
+APPLICATION = (
+    "scenario-routing", "application-patterns", "domain-conventions", "adaptive-design",
+    "interaction-contracts", "frontend-engineering", "quality-recovery",
+)
+REQUIRED += [f"skills/ui-spec/references/{name}.md" for name in APPLICATION]
+REQUIRED += ["docs/REVIEW-v1.24.0.md", "docs/evidence/v1.24.0/continuity.json",
+             "tests/test_application_decisions.py"]
 IGNORED = {".git", "dist", "node_modules", "__pycache__", ".pytest_cache"}
 
 

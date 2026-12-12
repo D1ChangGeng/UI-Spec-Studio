@@ -23,7 +23,10 @@
   function t(name) { return copy[locale][name]; }
 
   function updateControls() {
-    $('save').disabled = pending !== null || storageState !== 'ready';
+    // Keep focus on the initiating button during a write. submit() gates all entry paths.
+    $('save').disabled = storageState !== 'ready';
+    $('save').setAttribute('aria-disabled', String(pending !== null || storageState !== 'ready'));
+    $('write-progress').hidden = !pending?.showProgress;
     $('save').setAttribute('aria-busy', String(pending !== null));
   }
 
@@ -125,12 +128,12 @@
     }
     clearFieldError();
     const snapshot = JSON.stringify(record);
-    const operation = {timer:null};
+    const operation = {timer:null, showProgress:$('simulate-slow').checked};
     pending = operation;
     showStatus('saving');
     updateControls();
     // These authored delays expose pending behavior; they are not latency measurements.
-    const delay = $('simulate-slow').checked ? 1000 : 140;
+    const delay = operation.showProgress ? 1000 : 140;
     operation.timer = setTimeout(() => {
       if (pending !== operation) return;
       pending = null;

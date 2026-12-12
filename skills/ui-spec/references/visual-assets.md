@@ -92,6 +92,8 @@ Choose SVG for suitable vector forms and supported raster formats for their cont
 
 ## Optical asset-to-surface integration
 
+Check [adaptive composition](adaptive-design.md#recompose-at-the-point-of-failure) against the asset's real job. A catalog image may need consistent object scale across a row. A map or clinical diagram may require every annotation to survive, making an editorial crop harmful. Reserve intrinsic space, inspect denied or delayed delivery and verify an informative fallback. Confirm symbols actually render on the target OS. A valid character code can still become a missing-glyph box.
+
 An individually strong image, diagram or icon degrades an interface when it sits pasted onto the surface without tonal, spatial or edge integration. Harmonize every placed asset against its live UI surroundings in both light and dark themes:
 
 - **Color temperature and tonal bridging:** check that photographic warmth, shadow tint and highlight intensity agree with the surrounding surface palette. Avoid dropping a stark cold studio cutout onto warm editorial paper — or a bright unframed white rectangle onto a dark charcoal canvas — without deliberate framing, tonal grading or background transparency.

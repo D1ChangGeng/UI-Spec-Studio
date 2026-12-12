@@ -170,7 +170,7 @@ class SustainableLoopRuntimeContractTests(unittest.TestCase):
         parts = skill_text.split("---", 2)
         self.assertEqual(len(parts), 3)
         frontmatter, body = parts[1], parts[2]
-        self.assertRegex(frontmatter, r'version:\s*"1\.2[23]\.\d+"')
+        self.assertRegex(frontmatter, r'version:\s*"1\.2[234]\.\d+"')
         body_norm = norm_ws(body)
         self.assertIn("read all eight common references in full", body)
         self.assertLess(
@@ -312,7 +312,7 @@ class SustainableLoopDocsAndHarnessSyncTests(unittest.TestCase):
         self.assertIn("## Version 1.22: sustainable long-term product and engineering loop", agents)
 
         model = (ROOT / "docs/MODEL.md").read_text(encoding="utf-8")
-        self.assertRegex(model, r"UI Spec Studio 1\.2[23]")
+        self.assertRegex(model, r"UI Spec Studio 1\.2[234]")
         self.assertRegex(model, r"(?m)^##\s+28\.")
 
         writing = (ROOT / "docs/WRITING.md").read_text(encoding="utf-8")

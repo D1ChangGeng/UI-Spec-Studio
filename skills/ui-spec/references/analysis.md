@@ -92,6 +92,8 @@ Let each observation determine a useful next action: explore a newly important f
 
 ## Recognize the product through its use
 
+For an application, start from [the episode and its deciding conditions](scenario-routing.md#start-with-a-prediction-that-can-fail). Match the [dominant activity](application-patterns.md) and [domain consequences](domain-conventions.md) separately. Establish which expectation is supported by observed audience habits, a platform contract, a business rule or only analogy. For hybrids, follow the object and its state across the change of mode. For an unfamiliar domain, [derive a convention](domain-conventions.md#derive-a-convention-in-an-unlisted-field) before prescribing a shell. Record the condition that would change the choice.
+
 Identify the first meaningful action, primary object, repeated action/result loop, continuation and durable outcome. Product names, feature inventories and engineering labels describe capabilities; the user's working relationships determine the interaction model. A “research workbench” can center on conversation, documents or tasks. Observe flows and read capability contracts before choosing the surface.
 
 Describe use concretely: “ask, examine a sourced answer and continue the thread,” or “edit a record and return to the filtered collection.”
